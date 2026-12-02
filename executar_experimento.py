@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # TCC_ROUTE_END_V1
+# TCC_AQUISICAO_INTERVALO_MONITOR_V1
 
 import argparse
 import json
@@ -44,9 +45,29 @@ TOPICOS = [
 ]
 
 
+# Os topicos de comando continuam sendo gravados, mas nao sao pre-requisitos
+# para iniciar a movimentacao (podem surgir somente durante a navegacao).
+TOPICOS_PRONTIDAO = (
+    "/clock", "/scan", "/odom", "/ground_truth/odom", "/imu/data",
+    "/tf", "/tf_static", "/map", "/exploration/events",
+)
+VERSAO_AQUISICAO = "intervalo_monitor_v1"
+TOPICOS_ADVERSOS = ("/raw/scan", "/raw/imu/data", "/raw/odom", "/raw/tf", "/sensor_uncertainty/status")
+
+
+def salvar_json_atomico(caminho, objeto):
+    caminho = Path(caminho)
+    temporario = caminho.with_name(caminho.name + ".tmp")
+    temporario.write_text(
+        json.dumps(objeto, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    temporario.replace(caminho)
+
+
 class MonitorExperimento(Node):
 
-    def __init__(self):
+    def __init__(self, movimentacao="fronteiras"):
         super().__init__("monitor_experimento")
 
         self.tempo_simulado = None
@@ -57,6 +78,16 @@ class MonitorExperimento(Node):
         self.rota_falhou = False
         self.rota_erro = None
         self.tempo_fim_rota = None
+        self.tempo_inicio_exploracao = None
+        self.status_incertezas = None
+        self.create_subscription(String, "/sensor_uncertainty/status", self.status_sensor_callback,
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                       durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.movimentacao = movimentacao
+        self.coletando_eventos = False
+        self.eventos_monitor = []
+        self.event_ack_pub = self.create_publisher(String, "/exploration/events_ack", 10)
+        self.erro_eventos = None
 
         self.nav_client = ActionClient(
             self,
@@ -70,9 +101,20 @@ class MonitorExperimento(Node):
         )
 
         event_qos = QoSProfile(
-            depth=10,
+            depth=1000,
             reliability=ReliabilityPolicy.RELIABLE,
             durability=DurabilityPolicy.VOLATILE,
+        )
+
+        # Anuncia o tipo do topico ANTES de iniciar a rosbag. Nao publica
+        # eventos artificiais: permite ao recorder descobrir a assinatura
+        # sem depender do nascimento do Frontier Explorer / fixed_route.
+        self.event_probe = self.create_publisher(
+            String,
+            "/exploration/events",
+            QoSProfile(depth=10,
+                       reliability=ReliabilityPolicy.RELIABLE,
+                       durability=DurabilityPolicy.VOLATILE),
         )
 
         self.create_subscription(
@@ -88,6 +130,13 @@ class MonitorExperimento(Node):
             self.event_callback,
             event_qos,
         )
+
+    def status_sensor_callback(self, msg):
+        try:
+            status = json.loads(msg.data)
+            if isinstance(status, dict): self.status_incertezas = status
+        except (ValueError, TypeError):
+            self.get_logger().warning("Status sensorial invalido")
 
     def clock_callback(self, msg):
 
@@ -107,40 +156,66 @@ class MonitorExperimento(Node):
 
     def event_callback(self, msg):
 
-        try:
-            evento = json.loads(msg.data)
-        except json.JSONDecodeError:
-            self.get_logger().warning(
-                "Evento JSON inválido."
-            )
+        if not self.coletando_eventos:
             return
 
-        nome = evento.get("event")
+        try:
+            evento = json.loads(msg.data)
+            if not isinstance(evento, dict) or not isinstance(evento.get("event"), str):
+                raise ValueError("Evento sem identificador")
+        except (ValueError, TypeError):
+            self.get_logger().warning("Evento JSON inválido.")
+            return
+
+        nome = evento["event"]
+        if nome == "EVENTS_READY_PROBE":
+            token = evento.get("token")
+            if isinstance(token, str) and token:
+                ack = String()
+                ack.data = token
+                self.event_ack_pub.publish(ack)
+            return
+        try:
+            timestamp = float(evento["timestamp"])
+            if not math.isfinite(timestamp) or timestamp < 0:
+                raise ValueError("Timestamp invalido")
+        except (KeyError, ValueError, TypeError):
+            if nome in ("GOAL_SENT", "ROUTE_COMPLETED", "ROUTE_FAILED", "ROUTE_START_TIMEOUT"):
+                self.erro_eventos = f"Evento {nome} sem timestamp simulado valido."
+            self.get_logger().warning(f"Evento {nome} sem timestamp simulado valido.")
+            return
+
+        # Registro independente dos eventos reais recebidos pelo monitor.
+        # Permite recuperar mensagens ausentes na rosbag sem sintetiza-las.
+        self.eventos_monitor.append(evento)
 
         if nome == "ROUTE_COMPLETED":
             self.rota_concluida = True
-            self.tempo_fim_rota = float(evento.get("timestamp", self.tempo_simulado))
+            self.tempo_fim_rota = timestamp
             self.get_logger().info("ROTA COMPLETA: todos os waypoints atingidos.")
         elif nome in ("ROUTE_FAILED", "ROUTE_START_TIMEOUT"):
             self.rota_falhou = True
             self.rota_erro = evento.get("reason", nome)
+            self.tempo_fim_rota = timestamp
+        elif nome == "EXPLORATION_STARTED" and self.tempo_inicio_exploracao is None:
+            self.tempo_inicio_exploracao = timestamp
 
-        self.get_logger().info(
-            f"Evento recebido: {nome}"
-        )
+        self.get_logger().info(f"Evento recebido: {nome}")
 
-        if (
-            nome == "GOAL_SENT"
-            and self.tempo_inicial is None
-        ):
-            self.tempo_inicial = evento.get(
-                "timestamp",
-                self.tempo_simulado,
-            )
-
-            self.get_logger().info(
-                "CRONÔMETRO INICIADO"
-            )
+        if nome == "GOAL_SENT" and self.tempo_inicial is None:
+            # No Frontier Explorer fornecido a contagem comeca em 1.
+            # Nao iniciar silenciosamente pelo segundo objetivo.
+            if timestamp <= 0 or (
+                evento.get("goal_id") != 1 or (self.movimentacao == "rota_fixa" and evento.get("waypoint_index") != 1)
+            ):
+                self.erro_eventos = (
+                    f"Primeiro GOAL_SENT invalido: goal_id={evento.get('goal_id')}, "
+                    f"timestamp={timestamp}."
+                )
+                return
+            self.tempo_inicial = timestamp
+            self.get_logger().info("CRONÔMETRO INICIADO")
+            self.get_logger().info(f"Inicio oficial simulado: {timestamp:.9f} s")
 
     def nav_disponivel(self):
         return self.nav_client.server_is_ready()
@@ -215,6 +290,57 @@ def aguardar_nav2(node, timeout=120):
     return False
 
 
+def aguardar_gravador(node, gravador, timeout=30.0, estabilidade=1.0, extras=()):
+    """Aguarda assinaturas do recorder no grafo ROS, nao apenas um PID.
+
+    A janela estavel permite pre-gravacao; a cobertura real dos dados e
+    conferida depois, na analise. A descoberta DDS de cada publisher real
+    ainda pode variar, por isso o monitor tambem conserva os eventos.
+    """
+    limite = time.monotonic() + timeout
+    estavel_desde = None
+    ultimo_aviso = 0.0
+    topicos = TOPICOS_PRONTIDAO + tuple(extras)
+    faltantes = list(topicos)
+    correspondencias = 0
+    while rclpy.ok():
+        if gravador.poll() is not None:
+            raise RuntimeError("Rosbag2 encerrou antes da prontidao.")
+        rclpy.spin_once(node, timeout_sec=0.2)
+        if node.erro_clock:
+            raise RuntimeError("Retrocesso do /clock durante prontidao da rosbag.")
+        faltantes = [
+            topico for topico in topicos
+            if not any(
+                info.node_name == "rosbag2_recorder"
+                for info in node.get_subscriptions_info_by_topic(topico)
+            )
+        ]
+        # O publisher de anuncio deve estar ligado ao monitor e ao recorder.
+        correspondencias = node.event_probe.get_subscription_count()
+        agora = time.monotonic()
+        pronto = not faltantes and correspondencias >= 2
+        if pronto:
+            if estavel_desde is None:
+                estavel_desde = agora
+            elif agora - estavel_desde >= estabilidade:
+                return
+        else:
+            estavel_desde = None
+        if agora >= limite:
+            break
+        if agora - ultimo_aviso >= 5.0:
+            print(f"Aguardando assinaturas rosbag2: {faltantes}; "
+                  f"matches de eventos={correspondencias}", flush=True)
+            ultimo_aviso = agora
+        # /clock chega em alta frequencia; nao consultar o grafo a cada tick.
+        time.sleep(0.05)
+    raise RuntimeError(
+        f"Prontidao da rosbag nao confirmada em {timeout:g}s reais. "
+        f"Topicos faltantes: {faltantes}; matches de eventos={correspondencias}."
+    )
+
+
 def registrar_proveniencia(workspace, sdf):
     """Registra referências da implementação sem depender do ROS.
 
@@ -242,14 +368,53 @@ def registrar_proveniencia(workspace, sdf):
         git_dirty = bool(estado.stdout.strip())
     except (OSError, subprocess.SubprocessError):
         pass
+    from ament_index_python.packages import get_package_share_directory
+    installed = {
+        'mundo_sdf': Path(get_package_share_directory('tcc_slam_description'))/'worlds'/sdf.name,
+        'modelo_xacro': Path(get_package_share_directory('tcc_slam_description'))/'urdf/tcc_robot.urdf.xacro',
+        'nav2_yaml': Path(get_package_share_directory('tcc_slam_bringup'))/'config/nav2_params.yaml',
+    }
+    for key, path in installed.items():
+        if not path.is_file() or hashes.get(key)!=hashlib.sha256(path.read_bytes()).hexdigest():
+            raise RuntimeError(f'Arquivo instalado diverge de src: {key}; recompile antes do experimento.')
+    for name, relative in [('ekf_ini','mrpt/ekf_slam.ini'),('rbpf_ini','mrpt/rbpf_slam.ini'),('rbpf_yaml','mrpt/rbpf_params.yaml')]:
+        path=Path(get_package_share_directory('tcc_slam_bringup'))/'config'/relative
+        if path.is_file(): installed[name]=path
+    graph_cfg=Path(get_package_share_directory('mrpt_graphslam_2d'))/'config/ros_laser_odometry.ini'
+    if graph_cfg.is_file(): installed['graph_ini']=graph_cfg
+    hashes_instalados={k:hashlib.sha256(v.read_bytes()).hexdigest() for k,v in installed.items()}
     return {'git_commit': git_rev, 'git_alteracoes_nao_commitadas': git_dirty,
-            'hashes_configuracao_sha256': hashes}
+            'hashes_configuracao_sha256': hashes,
+            'hashes_configuracao_instalada_sha256': hashes_instalados}
 
 
-def executar(numero, duracao, metodo, mapa, movimentacao):
+def verificar_perfil_sensorial(node, adverso, seed):
+    """Confere o perfil real do processo, nao apenas a flag do executor."""
+    from ament_index_python.packages import get_package_share_directory
+    limite = time.monotonic() + 15.0
+    while rclpy.ok() and time.monotonic() < limite:
+        rclpy.spin_once(node, timeout_sec=0.2)
+        pubs = {t: node.get_publishers_info_by_topic(t) for t in ("/scan", "/odom", "/imu/data")}
+        if adverso:
+            status = node.status_incertezas
+            if status and all(len(pubs[t])==1 and pubs[t][0].node_name=="sensor_uncertainty" for t in pubs) and all(status.get("count", {}).get(k,0)>0 for k in ("scan","imu","odom","tf_raw_odom")):
+                path=Path(get_package_share_directory('tcc_slam_uncertainty'))/'config/adverso.json'
+                sha=hashlib.sha256(path.read_bytes()).hexdigest()
+                if status.get('seed')!=seed or status.get('profile_sha256')!=sha:
+                    raise RuntimeError('Seed/hash do perfil ativo diverge do executor.')
+                return status
+        elif all(len(pubs[t])==1 and pubs[t][0].node_name=="sensor_bridge" for t in pubs):
+            if node.count_publishers('/sensor_uncertainty/status'):
+                raise RuntimeError('No de incertezas presente em experimento nominal.')
+            return None
+    raise RuntimeError('Perfil sensorial nao confirmado: publicadores ausentes, duplicados ou incompativeis.')
+
+
+def executar(numero, duracao, metodo, mapa, movimentacao, incertezas="nao", seed=1001, experimento_nominal=None):
 
     workspace = Path.home() / "tcc_slam_ws"
 
+    adverso = incertezas == "sim"
     identificador = f"{numero:03d}"
     checar_id_disponivel(workspace, numero)
     pasta_nome = nome_experimento(numero, metodo,
@@ -312,13 +477,17 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
 
     rclpy.init()
 
-    node = MonitorExperimento()
+    node = MonitorExperimento(movimentacao)
 
     gravador = None
     explorador = None
 
     arquivo_log = None
     concluido = False
+    fim_oficial = None
+    fim_observado = None
+    sem_objetivo = False
+    status_inicio = None
 
     try:
 
@@ -348,11 +517,12 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                 )
 
         print("Relógio recebido.")
+        status_inicio = verificar_perfil_sensorial(node, adverso, seed)
+        print(f"Perfil sensorial confirmado: {incertezas}; seed={seed if adverso else 'N/A'}", flush=True)
 
         # Metadata explicita; o rosbag por si so nao informa com seguranca
         # qual metodo estava ativo.
-        (pasta.parent / "manifest.json").write_text(
-            json.dumps({
+        salvar_json_atomico(pasta.parent / "manifest.json", {
                 "experimento": identificador,
                 "slam_method": metodo,
                 "duracao_configurada_s": None if movimentacao == "rota_fixa" else duracao,
@@ -362,12 +532,20 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                 "modo_experimento": movimentacao,
                 "rota_id": mapa if movimentacao == "rota_fixa" else None,
                 "rota_sha256": rota_hash,
-                "perfil_sensores": "nominal",
+                "perfil_sensores": "adverso" if adverso else "nominal",
+                "incertezas": adverso,
+                "seed_incertezas": seed if adverso else None,
+                "perfil_sensorial_sha256": status_inicio.get("profile_sha256") if adverso else None,
+                "perfil_sensorial_parametros": status_inicio.get("profile") if adverso else None,
+                "hashes_codigo_incertezas_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (workspace/"src/tcc_slam_uncertainty/tcc_slam_uncertainty").glob("*.py")} if adverso else None,
+                "status_sensorial_inicial": status_inicio,
+                "consumidores_sensores_antes_gravacao": {t: sorted({info.node_name for info in node.get_subscriptions_info_by_topic(t)}) for t in ("/scan","/odom","/imu/data")},
+                "experimento_nominal": experimento_nominal if adverso else None,
                 "nome_pasta": pasta_nome,
+                "versao_aquisicao": VERSAO_AQUISICAO,
+                "estado_execucao": "iniciado",
                 **registrar_proveniencia(workspace, sdf),
-            }, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+            })
 
         arquivo_log = open(
             pasta / "gravacao.log",
@@ -378,10 +556,14 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
             "ros2",
             "bag",
             "record",
+            "-s", "mcap",
             "--output",
             str(bag),
             "--topics",
             *TOPICOS,
+            *(TOPICOS_ADVERSOS if adverso else ()),
+            *(["/plan", "/global_costmap/costmap", "/local_costmap/costmap"] if adverso else []),
+            *(["/landmark_observations", "/data_association_viz", "/state_viz"] if metodo == "ekf" else []),
         ]
 
         print("\nIniciando rosbag2...")
@@ -391,31 +573,27 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
             arquivo_log,
         )
 
-        # Intervalo apenas para inicialização do gravador.
-        # Não faz parte da duração experimental configurada.
-        time.sleep(3)
-
-        if gravador.poll() is not None:
-            raise RuntimeError(
-                "O gravador rosbag2 encerrou inesperadamente."
-            )
-
-        print("Gravador iniciado.")
+        # Confirmacao do grafo ROS antes de iniciar a movimentacao.
+        # O tempo de prontidao nao integra a duracao experimental.
+        aguardar_gravador(node, gravador, extras=TOPICOS_ADVERSOS if adverso else ())
+        print("Gravador iniciado.", flush=True)
+        print("Gravador pronto: assinaturas essenciais confirmadas.", flush=True)
 
         if movimentacao == "rota_fixa":
             print(f"\nIniciando Rota Fixa do mapa {mapa}...")
             comando_movimentacao = [
                 "ros2", "run", "tcc_slam_exploration", "fixed_route",
-                "--ros-args", "-p", "use_sim_time:=true",
+                "--ros-args", "-p", "use_sim_time:=true", "-p", "require_event_ack:=true",
                 "-p", f"map_id:={mapa}",
             ]
         else:
             print("\nIniciando Frontier Explorer...")
             comando_movimentacao = [
                 "ros2", "run", "tcc_slam_exploration", "frontier_explorer",
-                "--ros-args", "-p", "use_sim_time:=true",
+                "--ros-args", "-p", "use_sim_time:=true", "-p", "require_event_ack:=true",
             ]
 
+        node.coletando_eventos = True
         explorador = iniciar_processo(comando_movimentacao)
 
         inicio_espera = time.monotonic()
@@ -432,6 +610,10 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                     "Retrocesso detectado no relógio simulado."
                 )
 
+            if node.erro_eventos:
+                raise RuntimeError(node.erro_eventos)
+            if gravador.poll() is not None:
+                raise RuntimeError("Rosbag2 encerrou antes do primeiro objetivo.")
             if node.rota_falhou:
                 raise RuntimeError(f"Rota fixa falhou antes de iniciar: {node.rota_erro}")
             if explorador.poll() is not None:
@@ -439,23 +621,38 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                     "Controlador de movimentacao encerrou antes do primeiro objetivo."
                 )
 
-            if time.monotonic() - inicio_espera > 120:
-                raise RuntimeError(
-                    "Nenhum GOAL_SENT recebido em 120 segundos reais."
-                )
+            # Se a exploracao adversa nao encontra NENHUM objetivo em uma
+            # janela de duracao nominal, trata-se de um resultado observado.
+            # Usa EXPLORATION_STARTED real como origem somente nesse caso.
+            if (adverso and movimentacao == "fronteiras" and
+                    node.tempo_inicio_exploracao is not None and
+                    node.tempo_simulado is not None and
+                    node.tempo_simulado >= node.tempo_inicio_exploracao + duracao and
+                    (node.tempo_inicial is None or node.tempo_inicial > node.tempo_inicio_exploracao + duracao)) :
+                sem_objetivo = True
+                node.tempo_inicial = node.tempo_inicio_exploracao
+                fim_oficial = node.tempo_inicial + duracao
+                fim_observado = node.tempo_simulado
+                concluido = True
+                print("EXPLORACAO SEM OBJETIVO durante janela completa; preservando dados.", flush=True)
+                break
+            limite_inicio = max(120., 5*duracao+60) if adverso and movimentacao=="fronteiras" else 120.
+            if time.monotonic() - inicio_espera > limite_inicio:
+                raise RuntimeError("Nenhum inicio experimental verificavel dentro do limite real.")
 
-        print(
-            f"\nExperimento {identificador} iniciado."
-        )
+        if node.erro_eventos:
+            raise RuntimeError(node.erro_eventos)
+        print(f"\nExperimento {identificador} iniciado.", flush=True)
+        print(f"inicio_simulado_s={node.tempo_inicial:.9f}", flush=True)
 
         if movimentacao == "rota_fixa":
-            print("Aguardando ROUTE_COMPLETED (sem limite de duração experimental).")
+            print("Aguardando evento terminal da rota (limites do fixed_route preservados).")
         else:
             print(f"Duração: {duracao} segundos simulados.")
 
         ultimo_relatorio = -1
 
-        while rclpy.ok():
+        while rclpy.ok() and not sem_objetivo:
 
             rclpy.spin_once(
                 node,
@@ -467,8 +664,23 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                     "Relógio simulado retrocedeu."
                 )
 
+            if node.erro_eventos:
+                raise RuntimeError(node.erro_eventos)
             if node.rota_falhou:
-                raise RuntimeError(f"Trajetoria fixa interrompida: {node.rota_erro}")
+                if not adverso or movimentacao != "rota_fixa":
+                    raise RuntimeError(f"Trajetoria fixa interrompida: {node.rota_erro}")
+                if gravador.poll() is not None or node.tempo_fim_rota is None:
+                    raise RuntimeError("Falha de aquisicao no encerramento da rota.")
+                # Intervalo real da tentativa, sem fingir ROUTE_COMPLETED.
+                fim_oficial = node.tempo_fim_rota
+                final_gravacao = time.monotonic()+1.0
+                while rclpy.ok() and time.monotonic()<final_gravacao:
+                    rclpy.spin_once(node, timeout_sec=0.1)
+                    if gravador.poll() is not None: raise RuntimeError("Gravador encerrou durante drenagem.")
+                fim_observado = node.tempo_simulado
+                concluido = True # aquisicao encerrada, nao sucesso da rota
+                print(f"FALHA FUNCIONAL DE ROTA: {node.rota_erro}; preservando intervalo.", flush=True)
+                break
             if movimentacao == "rota_fixa" and node.rota_concluida:
                 concluido = True
                 print("Todos os waypoints concluídos com sucesso.", flush=True)
@@ -476,6 +688,11 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                 final_gravacao = time.monotonic() + 1.0
                 while time.monotonic() < final_gravacao and rclpy.ok():
                     rclpy.spin_once(node, timeout_sec=0.1)
+                fim_oficial = node.tempo_fim_rota
+                fim_observado = node.tempo_simulado
+                if node.erro_clock or node.erro_eventos or node.rota_falhou or gravador.poll() is not None:
+                    concluido = False
+                    raise RuntimeError("Falha temporal ou de eventos no fim da rota.")
                 break
             if explorador.poll() is not None:
                 raise RuntimeError(
@@ -513,6 +730,8 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
                     print(f"Tempo simulado: {decorrido:.1f}/{duracao:.1f} s", flush=True)
 
             if movimentacao == "fronteiras" and decorrido >= duracao:
+                fim_oficial = node.tempo_inicial + duracao
+                fim_observado = node.tempo_simulado
                 concluido = True
                 break
 
@@ -520,30 +739,67 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
 
     finally:
 
-        encerrar_processo(explorador)
-        encerrar_processo(gravador)
-
-        if arquivo_log is not None:
-            arquivo_log.close()
-
-        node.destroy_node()
-
-        if rclpy.ok():
-            rclpy.shutdown()
+        try:
+            encerrar_processo(explorador)
+            # Drena mensagens que estavam em transito ao encerrar a
+            # movimentacao, sem estender o intervalo oficial da analise.
+            if concluido and rclpy.ok() and gravador is not None and gravador.poll() is None:
+                limite_dreno = time.monotonic() + 0.5
+                while rclpy.ok() and time.monotonic() < limite_dreno:
+                    rclpy.spin_once(node, timeout_sec=0.05)
+        finally:
+            try:
+                encerrar_processo(gravador)
+            finally:
+                if arquivo_log is not None:
+                    arquivo_log.close()
+                node.destroy_node()
+                if rclpy.ok():
+                    rclpy.shutdown()
 
     if not concluido:
         raise RuntimeError(
             "Experimento interrompido."
         )
 
-    # Guarda os metadados reais antes da analise.
+    if node.erro_eventos or node.erro_clock:
+        raise RuntimeError(node.erro_eventos or "Retrocesso do /clock no encerramento.")
+    if not (bag / "metadata.yaml").is_file():
+        raise RuntimeError("Rosbag sem metadata.yaml apos encerramento do gravador.")
+    if (node.tempo_inicial is None or fim_oficial is None or fim_observado is None
+            or not all(math.isfinite(t) for t in (node.tempo_inicial, fim_oficial, fim_observado))
+            or fim_oficial <= node.tempo_inicial):
+        raise RuntimeError("Intervalo experimental oficial invalido.")
+
+    # Guarda os timestamps reais e a copia independente de eventos ANTES
+    # da analise. Nunca inventa um evento GOAL_SENT ausente.
     manifest_path = pasta.parent / "manifest.json"
+    journal_path = pasta.parent / "eventos_monitor.json"
+    salvar_json_atomico(journal_path, {"versao": 1, "eventos": node.eventos_monitor})
     metadados = json.loads(manifest_path.read_text(encoding="utf-8"))
-    metadados["estado_execucao"] = "gravacao_concluida"
-    metadados["duracao_observada_s"] = (node.tempo_fim_rota - node.tempo_inicial
-        if movimentacao == "rota_fixa" else duracao)
-    metadados["rota_concluida"] = bool(node.rota_concluida) if movimentacao == "rota_fixa" else None
-    manifest_path.write_text(json.dumps(metadados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    metadados.update({
+        "estado_execucao": "gravacao_concluida",
+        "inicio_simulado_s": node.tempo_inicial,
+        "fim_previsto_simulado_s": fim_oficial,
+        "fim_observado_simulado_s": fim_observado,
+        "duracao_observada_s": (fim_oficial - node.tempo_inicial
+                                if movimentacao == "rota_fixa" else duracao),
+        "rota_concluida": bool(node.rota_concluida and not node.rota_falhou) if movimentacao == "rota_fixa" else None,
+        "inicio_evento_tipo": "EXPLORATION_STARTED" if sem_objetivo else "GOAL_SENT",
+        "inicio_exploracao_s": node.tempo_inicio_exploracao,
+        "resultado_operacional": ("rota_concluida_nav2" if node.rota_concluida and not node.rota_falhou else "falha_funcional") if movimentacao=="rota_fixa" else ("sem_objetivo" if sem_objetivo else "janela_concluida"),
+        "motivo_encerramento": node.rota_erro if node.rota_falhou else ("sem_objetivo" if sem_objetivo else ("ROUTE_COMPLETED" if movimentacao=="rota_fixa" else "duracao_simulada")),
+        "criterio_encerramento": "route_failed" if node.rota_falhou else metadados["criterio_encerramento"],
+        "causa_raiz": "indeterminada" if node.rota_falhou or sem_objetivo else None,
+        "status_sensorial_final": node.status_incertezas if adverso else None,
+        "ambiente_ros_domain_id": os.environ.get("ROS_DOMAIN_ID","0"),
+        "ambiente_gz_partition": os.environ.get("GZ_PARTITION"),
+        "eventos_monitor_quantidade": len(node.eventos_monitor),
+        "eventos_monitor_sha256": hashlib.sha256(journal_path.read_bytes()).hexdigest(),
+    })
+    salvar_json_atomico(manifest_path, metadados)
+    print(f"Intervalo oficial: {node.tempo_inicial:.9f} a {fim_oficial:.9f} s; "
+          f"clock final={fim_observado:.9f} s; eventos do monitor={len(node.eventos_monitor)}", flush=True)
 
     print("\nExecutando análise...")
 
@@ -558,8 +814,18 @@ def executar(numero, duracao, metodo, mapa, movimentacao):
         check=True,
     )
 
+    if adverso:
+        subprocess.run(["python3", str(workspace/"validar_incertezas.py"), str(numero)], check=True)
+        # Validador escreve em arquivo proprio; nao altera o intervalo original.
+        from experimento_paths import localizar_experimento
+        _, resdir = localizar_experimento(workspace, numero)
+        relatorio = json.loads((resdir/"validacao_sensorial.json").read_text())
+        metadados["validacao_sensorial_preliminar"] = relatorio["status"]
+        if relatorio["status"] != "ok":
+            salvar_json_atomico(manifest_path, metadados)
+            raise RuntimeError("Validacao sensorial preliminar falhou; dados preservados para diagnostico.")
     metadados["estado_execucao"] = "analisado"
-    manifest_path.write_text(json.dumps(metadados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    salvar_json_atomico(manifest_path, metadados)
     print(f"\nExperimento {identificador} concluído.")
 
 
@@ -599,7 +865,11 @@ def main():
         help="Modo de movimentacao (padrao: fronteiras).",
     )
 
+    parser.add_argument("--incertezas", choices=["sim","nao"], default="nao")
+    parser.add_argument("--seed-incertezas", type=int, default=1001)
+    parser.add_argument("--experimento-nominal", type=int, default=None)
     args = parser.parse_args()
+    if not 0 <= args.seed_incertezas < 2**32: parser.error("Seed fora de uint32")
 
     if args.numero < 0:
         parser.error(
@@ -620,6 +890,9 @@ def main():
         args.metodo,
         args.mapa,
         args.movimentacao,
+        args.incertezas,
+        args.seed_incertezas,
+        args.experimento_nominal,
     )
 
 

@@ -1,0 +1,13 @@
+COMANDO: ['ros2', 'run', 'tcc_slam_exploration', 'fixed_route', '--ros-args', '-p', 'use_sim_time:=true', '-p', 'map_id:=2', '-p', 'route_file:=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json', '-p', 'require_event_ack:=true', '-p', 'goal_timeout_sim_s:=60.0', '-p', 'route_timeout_sim_s:=300.0']
+[INFO] [1796151076.809624505] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/src/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1796151077.067577764] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1796151077.302445326] [fixed_route_runner]: Aguardando TF map -> base_link...
+[INFO] [1796151079.302569997] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1796151079.302806166] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1796151079.303492518] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1796151079.304330298] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1796151139.802394865] [fixed_route_runner]: Evento: GOAL_TIMEOUT | {'goal_id': 1, 'waypoint_index': 1, 'reason': 'goal_timeout'}
+[INFO] [1796151139.834319150] [fixed_route_runner]: Evento: ROUTE_FAILED | {'goal_id': 1, 'waypoint_index': 1, 'reason': 'goal_timeout; status terminal=5'}
+[ERROR] [1796151139.834508307] [fixed_route_runner]: goal_timeout; status terminal=5
+[ros2run]: Received signal:  Interrupt
+[ros2run]: Process exited with failure 1

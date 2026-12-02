@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # TCC_ROUTE_END_V1
+# TCC_AQUISICAO_INTERVALO_MONITOR_V1
 
 import argparse
+from collections import Counter
+import hashlib
 import json
 import math
 from html import escape
@@ -411,10 +414,8 @@ def ler_rosbag(caminho, storage_id):
          "area_livre_m2", "area_ocupada_m2"],
     )
 
-    eventos = preparar_dataframe(
-        eventos,
-        ["tempo_s", "event"],
-    )
+    eventos_brutos = eventos
+    eventos = preparar_eventos(eventos_brutos)
 
     return {
         "referencia": referencia,
@@ -423,10 +424,247 @@ def ler_rosbag(caminho, storage_id):
         "mapas": mapas,
         "mapa_final": mapa_final,
         "eventos": eventos,
+        "eventos_brutos": eventos_brutos,
         "clocks": clocks,
         "frames": frames,
         "topicos": tipos,
     }
+
+
+VERSAO_AQUISICAO = "intervalo_monitor_v1"
+
+
+def preparar_eventos(registros):
+    # Ao contrario de poses, eventos distintos podem ter o mesmo timestamp.
+    if not registros:
+        return pd.DataFrame(columns=["tempo_s", "event"])
+    return pd.DataFrame(registros).sort_values("tempo_s", kind="stable").reset_index(drop=True)
+
+
+def chave_evento(evento):
+    # tempo_s e uma coluna derivada pelo leitor, nao parte da mensagem ROS.
+    return json.dumps({k: v for k, v in evento.items() if k != "tempo_s"},
+                      sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def unir_eventos(eventos_bag, eventos_monitor):
+    """Uniao multiconjunto: evita duplicar o mesmo evento em duas fontes.
+
+    Eventos diferentes no mesmo timestamp NAO sao duplicatas. Conserva a
+    ordem do monitor em empates e inclui os eventos exclusivos da rosbag.
+    """
+    contagem_bag = Counter(chave_evento(e) for e in eventos_bag)
+    contagem_monitor = Counter(chave_evento(e) for e in eventos_monitor)
+    pendentes = contagem_monitor.copy()
+    uniao = list(eventos_monitor)
+    for evento in eventos_bag:
+        chave = chave_evento(evento)
+        if pendentes[chave]:
+            pendentes[chave] -= 1
+        else:
+            uniao.append(evento)
+    recuperados = sum((contagem_monitor - contagem_bag).values())
+    return preparar_eventos(uniao), recuperados
+
+
+def carregar_eventos_experimentais(dados, manifest_path, modo, duracao, metodo):
+    """Carrega o intervalo oficial e os eventos redundantes de novos testes.
+
+    Rosbags legadas continuam sendo lidas sem criar timestamps ou eventos.
+    Um manifest novo, incompleto ou adulterado nunca cai no modo legado.
+    """
+    eventos_bag = dados["eventos_brutos"]
+    info = {"experimento_fonte_intervalo": "rosbag_legada",
+            "qualidade_eventos_rosbag": len(eventos_bag),
+            "qualidade_eventos_monitor": 0,
+            "qualidade_eventos_recuperados_monitor": 0}
+    if manifest_path is None:
+        return dados["eventos"], None, info
+    manifest_path = Path(manifest_path)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if "versao_aquisicao" not in manifest:
+        return dados["eventos"], None, info
+    if manifest["versao_aquisicao"] != VERSAO_AQUISICAO:
+        raise RuntimeError("Versao de aquisicao do manifest nao reconhecida.")
+    if manifest.get("estado_execucao") not in ("gravacao_concluida", "analisado"):
+        raise RuntimeError("Manifest novo sem gravacao concluida.")
+    if manifest.get("modo_experimento") != modo:
+        raise RuntimeError("Modo de movimentacao diverge do manifest.")
+    if metodo != "nao_informado" and manifest.get("slam_method") != metodo:
+        raise RuntimeError("Metodo SLAM diverge do manifest.")
+    if modo == "fronteiras" and not math.isclose(
+            float(manifest["duracao_configurada_s"]), duracao, rel_tol=0, abs_tol=1e-6):
+        raise RuntimeError("Duracao configurada diverge do manifest.")
+    for campo in ("inicio_simulado_s", "fim_previsto_simulado_s", "fim_observado_simulado_s"):
+        if not math.isfinite(float(manifest[campo])):
+            raise RuntimeError(f"Timestamp invalido no manifest: {campo}.")
+    journal_path = manifest_path.parent / "eventos_monitor.json"
+    bruto = journal_path.read_bytes()
+    if hashlib.sha256(bruto).hexdigest() != manifest.get("eventos_monitor_sha256"):
+        raise RuntimeError("Registro de eventos do monitor diverge do SHA-256 do manifest.")
+    journal = json.loads(bruto)
+    if journal.get("versao") != 1 or not isinstance(journal.get("eventos"), list):
+        raise RuntimeError("Registro de eventos do monitor invalido.")
+    eventos_monitor = journal["eventos"]
+    if len(eventos_monitor) != manifest.get("eventos_monitor_quantidade"):
+        raise RuntimeError("Quantidade de eventos do monitor diverge do manifest.")
+    for evento in eventos_monitor:
+        if not isinstance(evento, dict) or not isinstance(evento.get("event"), str):
+            raise RuntimeError("Evento invalido no registro do monitor.")
+        tempo = float(evento["timestamp"])
+        if not math.isfinite(tempo) or tempo < 0:
+            raise RuntimeError("Timestamp invalido no registro do monitor.")
+        evento["tempo_s"] = tempo
+    enviados = [e for e in eventos_monitor if e["event"] == "GOAL_SENT"]
+    inicio = float(manifest["inicio_simulado_s"])
+    fim_manifest = float(manifest["fim_previsto_simulado_s"])
+    sem_objetivo = (modo == "fronteiras" and manifest.get("perfil_sensores") == "adverso"
+                   and manifest.get("inicio_evento_tipo") == "EXPLORATION_STARTED"
+                   and manifest.get("resultado_operacional") == "sem_objetivo")
+    if sem_objetivo:
+        starts = [e for e in eventos_monitor if e["event"] == "EXPLORATION_STARTED"]
+        if (not starts or not math.isclose(starts[0]["tempo_s"], inicio, rel_tol=0, abs_tol=1e-6)
+                or any(e["tempo_s"] <= fim_manifest for e in enviados)):
+            raise RuntimeError("Janela sem objetivo diverge dos eventos reais do monitor.")
+    else:
+        if not enviados or not math.isclose(enviados[0]["tempo_s"], inicio, rel_tol=0, abs_tol=1e-6):
+            raise RuntimeError("Primeiro GOAL_SENT do monitor diverge do inicio oficial.")
+        if modo == "fronteiras" and enviados[0].get("goal_id") != 1:
+            raise RuntimeError("Registro do monitor nao contem o primeiro objetivo de fronteiras.")
+    if modo == "rota_fixa":
+        if enviados[0].get("waypoint_index") != 1:
+            raise RuntimeError("Monitor nao registrou waypoint 1.")
+        falha = (manifest.get("perfil_sensores") == "adverso" and
+                 manifest.get("rota_concluida") is False and
+                 manifest.get("resultado_operacional") == "falha_funcional")
+        terminal = "ROUTE_FAILED" if falha else "ROUTE_COMPLETED"
+        finais = [e for e in eventos_monitor if e["event"] == terminal]
+        if (not (falha or manifest.get("rota_concluida") is True) or not finais or not math.isclose(
+                finais[-1]["tempo_s"], fim_manifest, rel_tol=0, abs_tol=1e-6)):
+            raise RuntimeError(f"{terminal} do monitor diverge do manifest.")
+    eventos, recuperados = unir_eventos(eventos_bag, eventos_monitor)
+    info.update({"experimento_fonte_intervalo": "manifest_monitor",
+                 "qualidade_eventos_monitor": len(eventos_monitor),
+                 "qualidade_eventos_recuperados_monitor": recuperados})
+    print(f"Eventos: rosbag={len(eventos_bag)}, monitor={len(eventos_monitor)}, "
+          f"recuperados do monitor={recuperados}, uniao={len(eventos)}")
+    return eventos, manifest, info
+
+
+def identificar_intervalo_experimental(eventos, clocks, modo, duracao,
+                                      manifest=None, referencia=None, odom=None):
+    """Usa o mesmo inicio oficial do cronometro, verificando dados reais.
+
+    No modo legado o inicio permanece sendo o primeiro GOAL_SENT gravado.
+    Os limites de fim do /clock continuam em 0,10 s (fronteiras) e 0,15 s
+    (rota fixa); a cobertura de pose usa a tolerancia de interpolacao de
+    0,50 s ja existente. A ausencia de cobertura nao pode virar sucesso.
+    """
+    if eventos.empty:
+        raise RuntimeError("Não foram encontrados eventos da exploração.")
+    primeiros = eventos[eventos["event"] == "GOAL_SENT"]
+    sem_objetivo = bool(manifest and modo == "fronteiras" and
+                       manifest.get("perfil_sensores") == "adverso" and
+                       manifest.get("resultado_operacional") == "sem_objetivo" and
+                       manifest.get("inicio_evento_tipo") == "EXPLORATION_STARTED")
+    if sem_objetivo:
+        limite = float(manifest["fim_previsto_simulado_s"])
+        if not primeiros[primeiros["tempo_s"] <= limite].empty:
+            raise RuntimeError("GOAL_SENT presente na janela declarada sem objetivos.")
+        origem = eventos[eventos["event"] == "EXPLORATION_STARTED"]
+    else:
+        origem = primeiros
+    if origem.empty:
+        raise RuntimeError("Nenhum evento de inicio verificavel encontrado.")
+    inicio_evento = float(origem["tempo_s"].min())
+    inicio = float(manifest["inicio_simulado_s"]) if manifest else inicio_evento
+    if not math.isfinite(inicio) or inicio <= 0:
+        raise RuntimeError("Inicio experimental invalido.")
+    if manifest and not math.isclose(inicio_evento, inicio, rel_tol=0, abs_tol=1e-6):
+        raise RuntimeError("Primeiro GOAL_SENT da uniao diverge do inicio oficial.")
+
+    clocks = np.asarray(clocks, dtype=float)
+    clocks = clocks[np.isfinite(clocks)]
+    clocks_validos = clocks[clocks >= inicio]
+    if len(clocks_validos) == 0:
+        raise RuntimeError("Nao ha /clock valido apos o inicio oficial.")
+    primeiro_clock = float(np.min(clocks))
+    ultimo_clock = float(np.max(clocks_validos))
+    tolerancia = 0.15 if modo == "rota_fixa" else 0.1
+
+    if modo == "rota_fixa":
+        falha = bool(manifest and manifest.get("perfil_sensores") == "adverso" and
+                     manifest.get("rota_concluida") is False and
+                     manifest.get("resultado_operacional") == "falha_funcional")
+        terminal = "ROUTE_FAILED" if falha else "ROUTE_COMPLETED"
+        oposto = "ROUTE_COMPLETED" if falha else "ROUTE_FAILED"
+        fim_eventos = eventos[eventos["event"] == terminal]
+        if fim_eventos.empty:
+            raise RuntimeError(f"Rota fixa sem {terminal} verificavel.")
+        fim_previsto = float(fim_eventos["tempo_s"].iloc[-1])
+        if not eventos[(eventos["event"] == oposto) & (eventos["tempo_s"] <= fim_previsto)].empty:
+            raise RuntimeError("Eventos terminais contraditorios na rota.")
+        if fim_previsto <= inicio:
+            raise RuntimeError(f"Evento {terminal} antes do primeiro GOAL_SENT.")
+        if ultimo_clock < fim_previsto - tolerancia:
+            raise RuntimeError(f"Rosbag terminou antes de {terminal}; intervalo incompleto.")
+        inicios = eventos[eventos["event"] == "ROUTE_STARTED"]
+        if inicios.empty or "waypoints" not in inicios.columns or "waypoint_index" not in eventos.columns:
+            raise RuntimeError("Rota sem metadados de waypoints.")
+        total = int(inicios["waypoints"].iloc[-1])
+        if total <= 0:
+            raise RuntimeError("Quantidade de waypoints invalida.")
+        if (manifest and manifest.get("rota_sha256") and
+                (manifest.get("perfil_sensores") == "adverso" or "route_sha256" in inicios.columns) and
+                inicios.iloc[-1].get("route_sha256") != manifest["rota_sha256"]):
+            raise RuntimeError("Rota executada diverge do hash do manifest.")
+        esperados = list(range(1, total+1))
+        sequencias = {}
+        for tipo in ("GOAL_SENT", "GOAL_REACHED"):
+            lista = eventos[(eventos["event"] == tipo) & (eventos["tempo_s"] >= inicio) & (eventos["tempo_s"] <= fim_previsto)].sort_values("tempo_s", kind="stable")["waypoint_index"].tolist()
+            if lista != (esperados[:len(lista)] if falha else esperados):
+                raise RuntimeError(f"Sequencia invalida de {tipo}: {lista}; total {total}")
+            sequencias[tipo] = lista
+        if falha and not (0 <= len(sequencias["GOAL_REACHED"]) < total and
+                          len(sequencias["GOAL_REACHED"]) <= len(sequencias["GOAL_SENT"]) <= total and
+                          len(sequencias["GOAL_SENT"]) > 0):
+            raise RuntimeError("Progresso parcial da rota incoerente.")
+        fim = fim_previsto
+        print("Rota interrompida com intervalo verificavel." if falha else "Rota completa identificada pelos eventos.")
+    else:
+        fim_previsto = inicio + duracao
+        fim = min(fim_previsto, ultimo_clock)
+
+    if manifest:
+        if not math.isclose(float(manifest["fim_previsto_simulado_s"]), fim_previsto,
+                            rel_tol=0, abs_tol=1e-6):
+            raise RuntimeError("Fim oficial diverge do criterio de encerramento.")
+        if float(manifest["fim_observado_simulado_s"]) < fim_previsto - tolerancia:
+            raise RuntimeError("Monitor encerrou antes do fim oficial.")
+
+    if fim <= inicio:
+        raise RuntimeError("Duracao observada insuficiente para analisar.")
+    completo = (primeiro_clock <= inicio + tolerancia
+                and ultimo_clock >= fim_previsto - tolerancia)
+    # Uma gravacao legada que inicia pelo segundo objetivo tambem nao pode
+    # tornar-se valida apenas por possuir /clock suficiente no final.
+    if modo == "fronteiras" and not sem_objetivo and "goal_id" in primeiros.columns:
+        primeiro_id = primeiros.sort_values("tempo_s", kind="stable")["goal_id"].iloc[0]
+        if pd.notna(primeiro_id) and primeiro_id != 1:
+            completo = False
+            print("AVISO: primeiro GOAL_SENT nao corresponde ao objetivo 1.")
+    for nome, tabela in (("ground_truth", referencia), ("odom", odom)):
+        if tabela is None:
+            continue
+        tempos = np.asarray(tabela["tempo_s"], dtype=float)
+        tempos = tempos[np.isfinite(tempos)]
+        if (len(tempos) < 2 or np.min(tempos) > inicio + 0.5
+                or np.max(tempos) < fim_previsto - 0.5):
+            completo = False
+            print(f"AVISO: cobertura temporal insuficiente de {nome}.")
+    if not completo:
+        print("AVISO: gravacao incompleta em relacao a duracao solicitada.")
+    return inicio, fim_previsto, fim, bool(completo)
 
 
 def recuperar_mapa_final_no_intervalo(caminho, storage_id, inicio, fim):
@@ -977,6 +1215,7 @@ def analisar_exploracao(eventos, inicio, fim):
 
     resultados = {
         "exploracao_objetivos_enviados": enviados,
+        "rota_tentativas_tf": int(contagem.get("GOAL_TF_RETRY", 0)),
         "exploracao_objetivos_alcancados": alcancados,
         "exploracao_objetivos_falhos": falhos,
         "exploracao_objetivos_rejeitados": rejeitados,
@@ -1032,6 +1271,58 @@ def analisar_exploracao(eventos, inicio, fim):
     resultados.update(estatisticas(duracoes,
                                    "exploracao_tempo_por_objetivo_s"))
     return resultados, eventos
+
+
+def avaliar_waypoints_gt(eventos, referencia, inicio, fim, total, tolerancia_m=0.20):
+    """Posicao world (sem realinhamento), intervalo de cada GOAL_SENT.
+    Nao conta visitas antes do envio da meta. Incerteza temporal nao vira erro.
+    """
+    janela = eventos[(eventos["tempo_s"] >= inicio) & (eventos["tempo_s"] <= fim)].copy()
+    enviados = janela[janela["event"] == "GOAL_SENT"].sort_values("tempo_s", kind="stable")
+    chegadas = janela[janela["event"] == "GOAL_REACHED"]
+    linhas=[]
+    for k, e in enumerate(enviados.to_dict("records")):
+        i=int(e["waypoint_index"]); t0=float(e["tempo_s"])
+        t1=float(enviados.iloc[k+1]["tempo_s"]) if k+1<len(enviados) else fim
+        x,y=float(e.get("x",np.nan)),float(e.get("y",np.nan))
+        if not (np.isfinite(x) and np.isfinite(y)):
+            linhas.append({"waypoint_index":i,"x":x,"y":y,"inicio_s":t0,"fim_s":t1,
+                           "min_distancia_gt_m":np.nan,"visitado_gt":None,
+                           "alcancado_nav2":bool((chegadas["waypoint_index"]==i).any()),
+                           "erro_na_chegada_nav2_m":np.nan,"chegada_confirmada_gt":None})
+            continue
+        gt=referencia[(referencia["tempo_s"]>=t0)&(referencia["tempo_s"]<=t1)].copy()
+        bordas=interpolar_pose(referencia, [t0,t1], tolerancia=0.5)
+        gt=pd.concat([gt,bordas],ignore_index=True).dropna(subset=["x","y"]).sort_values("tempo_s")
+        dist=np.hypot(gt["x"]-x, gt["y"]-y)
+        minimo=float(dist.min()) if len(dist) else np.nan
+        cobertura=(not gt.empty and gt["tempo_s"].iloc[0]<=t0+1e-6 and gt["tempo_s"].iloc[-1]>=t1-1e-6
+                   and (len(gt)<2 or np.diff(gt["tempo_s"]).max()<=0.5))
+        visita=True if np.isfinite(minimo) and minimo<=tolerancia_m else (False if cobertura else None)
+        atingidos=chegadas[chegadas["waypoint_index"]==i]
+        chegada=None; erro=np.nan
+        if not atingidos.empty:
+            t=float(atingidos.iloc[-1]["tempo_s"])
+            pos=interpolar_pose(referencia,[t],tolerancia=0.5)
+            if not pos.empty:
+                erro=float(np.hypot(pos.iloc[0]["x"]-x,pos.iloc[0]["y"]-y))
+                if np.isfinite(erro): chegada=bool(erro<=tolerancia_m)
+        linhas.append({"waypoint_index":i,"x":x,"y":y,"inicio_s":t0,"fim_s":t1,
+                       "min_distancia_gt_m":minimo,"visitado_gt":visita,
+                       "alcancado_nav2":not atingidos.empty,"erro_na_chegada_nav2_m":erro,
+                       "chegada_confirmada_gt":chegada})
+    nvis=sum(l["visitado_gt"] is True for l in linhas)
+    ninc=sum(l["visitado_gt"] is None for l in linhas)
+    nconf=sum(l["chegada_confirmada_gt"] is True for l in linhas)
+    nsem=sum(l["alcancado_nav2"] and l["chegada_confirmada_gt"] is None for l in linhas)
+    completa = None if not np.isfinite(total) else (True if nvis==total else (None if nvis+ninc==total else False))
+    metricas={"rota_tolerancia_fisica_m":tolerancia_m,"rota_waypoints_visitados_gt":nvis,
+              "rota_waypoints_visita_indeterminada_gt":ninc,
+              "rota_chegadas_confirmadas_gt":nconf,"rota_chegadas_sem_gt":nsem,
+              "rota_percentual_visitados_gt":100*nvis/total if np.isfinite(total) and total>0 else np.nan,
+              "rota_concluida_fisicamente":completa}
+    metricas.update(estatisticas([l["erro_na_chegada_nav2_m"] for l in linhas],"rota_erro_chegada_gt_m"))
+    return metricas,pd.DataFrame(linhas)
 
 
 # ============================================================
@@ -1119,7 +1410,7 @@ def gerar_relatorio_visual(pasta, resultados, tabela_odom, tabela_slam,
     rota_fixa = resultados.get("experimento_modo_movimentacao") == "rota_fixa"
     titulo_relatorio = ("Relatorio de percurso com rota fixa" if rota_fixa
                         else "Relatorio de exploracao autonoma")
-    descricao_intervalo = ("Finalizado apos ultimo waypoint" if rota_fixa
+    descricao_intervalo = (("Finalizado apos ultimo waypoint" if resultados.get("rota_concluida") else "Interrompido; intervalo ate a falha") if rota_fixa
                           else "Finalizado por tempo simulado")
 
     # 1. Trajetorias alinhadas: a comparacao e da geometria, nao da rota do Nav2.
@@ -1325,6 +1616,8 @@ def main():
     )
 
     parser.add_argument("arquivo_bag")
+    parser.add_argument("--manifest", type=Path, default=None,
+                        help="Manifest original do experimento (intervalo oficial).")
 
     parser.add_argument(
         "--storage-id",
@@ -1416,7 +1709,14 @@ def main():
 
     referencia = dados["referencia"]
     odom = dados["odom"]
-    eventos = dados["eventos"]
+    manifest_path = args.manifest
+    if manifest_path is None:
+        candidato = bag.parent.parent / "manifest.json"
+        manifest_path = candidato if candidato.is_file() else None
+    eventos, manifest_intervalo, info_eventos = carregar_eventos_experimentais(
+        dados, manifest_path, args.movimentacao, args.duracao, args.metodo,
+    )
+    dados["eventos"] = eventos
 
     if len(referencia) < 2:
         raise RuntimeError(
@@ -1432,57 +1732,10 @@ def main():
     # IDENTIFICAÇÃO DO INTERVALO EXPERIMENTAL
     # --------------------------------------------------------
 
-    if eventos.empty:
-        raise RuntimeError(
-            "Não foram encontrados eventos da exploração."
-        )
-
-    primeiros_objetivos = eventos[
-        eventos["event"] == "GOAL_SENT"
-    ]
-
-    if primeiros_objetivos.empty:
-        raise RuntimeError(
-            "Nenhum evento GOAL_SENT encontrado."
-        )
-
-    inicio = float(
-        primeiros_objetivos["tempo_s"].min()
+    inicio, fim_previsto, fim, intervalo_completo = identificar_intervalo_experimental(
+        eventos, dados["clocks"], args.movimentacao, args.duracao,
+        manifest_intervalo, referencia, odom,
     )
-
-    # TCC_ROUTE_END_INTERVAL: modo fronteiras termina por duracao;
-    # rota fixa termina EXCLUSIVAMENTE por ROUTE_COMPLETED de Nav2.
-    clocks = np.asarray(dados["clocks"], dtype=float)
-    clocks_validos = clocks[np.isfinite(clocks) & (clocks >= inicio)]
-    if len(clocks_validos) == 0:
-        raise RuntimeError("Nao ha /clock valido apos o primeiro GOAL_SENT.")
-    ultimo_clock = float(np.max(clocks_validos))
-
-    if args.movimentacao == "rota_fixa":
-        fim_eventos = eventos[eventos["event"] == "ROUTE_COMPLETED"]
-        if fim_eventos.empty:
-            raise RuntimeError("Rota fixa sem ROUTE_COMPLETED na rosbag. "
-                               "Nao e um experimento de rota concluida.")
-        fim_previsto = float(fim_eventos["tempo_s"].iloc[-1])
-        falhas = eventos[(eventos["event"] == "ROUTE_FAILED") &
-                         (eventos["tempo_s"] <= fim_previsto)]
-        if not falhas.empty:
-            raise RuntimeError("Ha ROUTE_FAILED antes da conclusao da rota.")
-        if fim_previsto <= inicio:
-            raise RuntimeError("Evento ROUTE_COMPLETED antes do primeiro GOAL_SENT.")
-        if ultimo_clock < fim_previsto - 0.15:
-            raise RuntimeError("Rosbag terminou antes de ROUTE_COMPLETED; intervalo incompleto.")
-        fim = fim_previsto
-        intervalo_completo = True
-        print("Rota completa identificada na rosbag.")
-    else:
-        fim_previsto = inicio + args.duracao
-        fim = min(fim_previsto, ultimo_clock)
-        intervalo_completo = bool(ultimo_clock >= fim_previsto - 0.1)
-        if not intervalo_completo:
-            print("AVISO: gravacao incompleta em relacao a duracao solicitada.")
-    if fim <= inicio:
-        raise RuntimeError("Duracao observada insuficiente para analisar.")
     duracao_observada = fim - inicio
     print(f"\nInicio simulado: {inicio:.3f} s | Fim: {fim:.3f} s")
     print(f"Duracao analisada: {duracao_observada:.3f} s | Modo: {args.movimentacao}")
@@ -1514,9 +1767,13 @@ def main():
         "experimento_fim_analisado_s": fim,
         "experimento_duracao_configurada_s": (args.duracao if args.movimentacao == "fronteiras" else np.nan),
         "experimento_modo_movimentacao": args.movimentacao,
-        "experimento_criterio_encerramento": ("route_completed" if args.movimentacao == "rota_fixa" else "duracao_simulada"),
+        "experimento_criterio_encerramento": ((manifest_intervalo or {}).get("criterio_encerramento") or ("route_completed" if args.movimentacao == "rota_fixa" else "duracao_simulada")),
+        "experimento_perfil_sensores": (manifest_intervalo or {}).get("perfil_sensores", "nao_documentado"),
+        "experimento_resultado_operacional": (manifest_intervalo or {}).get("resultado_operacional", "nao_documentado"),
+        "experimento_inicio_evento_tipo": (manifest_intervalo or {}).get("inicio_evento_tipo", "GOAL_SENT"),
         "experimento_duracao_analisada_s": duracao_observada,
         "experimento_alinhamento": args.alinhamento,
+        **info_eventos,
     }
 
     resultados.update(
@@ -1636,7 +1893,7 @@ def main():
         concluidos = int(metricas_exploracao.get("exploracao_objetivos_alcancados", 0))
         distancia_rota = resultados.get("odom_distancia_referencia_m", np.nan)
         resultados.update({
-            "rota_concluida": True,
+            "rota_concluida": ((manifest_intervalo or {}).get("rota_concluida") is not False),
             "rota_waypoints_planejados": waypoints,
             "rota_waypoints_alcancados": concluidos,
             "rota_taxa_waypoints_alcancados_percentual": (100*concluidos/waypoints if np.isfinite(waypoints) and waypoints > 0 else np.nan),
@@ -1644,6 +1901,16 @@ def main():
             "rota_distancia_real_m": distancia_rota,
             "rota_velocidade_media_m_s": (distancia_rota/duracao_observada if np.isfinite(distancia_rota) and duracao_observada>0 else np.nan),
         })
+        # Diagnostico fisico SEM alinhamento posterior: SDF/map ideal e world
+        # coincidem na origem de spawn. Visita durante a meta e chegada no
+        # instante reportado pelo Nav2 sao indicadores distintos.
+        fisico, detalhes = avaliar_waypoints_gt(eventos, referencia, inicio, fim, waypoints)
+        resultados.update(fisico)
+        if not detalhes.empty:
+            detalhes.to_csv(pasta_resultados / "waypoints_ground_truth.csv", index=False)
+        if resultados["rota_concluida"] is False:
+            resultados["rota_tempo_ate_falha_s"] = duracao_observada
+            resultados["rota_distancia_ate_falha_m"] = distancia_rota
         # Os eventos ainda sao salvos em eventos_exploracao.csv por compatibilidade.
 
 

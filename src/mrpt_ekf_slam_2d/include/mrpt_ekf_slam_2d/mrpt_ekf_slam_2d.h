@@ -90,6 +90,7 @@ protected:
 
   mrpt::poses::CPose2D
     odomLastObservation_;              ///< last observation of odometry
+  bool has_last_odometry_{false};
   bool use_motion_model_default_options_;        ///< used default odom_params
   mrpt::obs::CActionRobotMovement2D::TMotionModelOptions
     motion_model_default_options_;              ///< used if there are is not odom

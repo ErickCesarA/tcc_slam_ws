@@ -1,0 +1,21 @@
+VALIDACAO AUTOMATICA A/B/C/D — TCC SLAM
+Encerre os lancamentos manuais, a bateria principal e gravadores antes de executar.
+Descompacte no workspace: unzip ~/Downloads/Validacao_SLAM_ABCD_Automatica.zip -d ~/tcc_slam_ws
+Execute de um terminal: cd ~/tcc_slam_ws && bash validacao_automatica/executar_validacao.sh
+Padrao: A,B,C,D; mapas 2,3,4; uma repeticao (12 casos sequenciais).
+--simular lista casos e bags sem iniciar ROS/Gazebo.
+--mapas 2 --testes A B C D realiza quatro casos no mapa 2.
+--mapas 2 3 4 --testes D repete somente D, em novo diretorio.
+--repeticoes 3 exige tres bags distintas compativeis por mapa para D.
+--taxa 0.5 (padrao D) reduz carga de reproducao sem alterar timestamps dos sensores.
+VALIDACAO_ROS_DOMAIN_ID=74 (padrao); TCC_WS permite indicar outro workspace.
+Nenhum arquivo oficial (src/install/bags/results) e modificado pelo executor.
+Resultados em resultados_validacao/bateria_<data>_<id>; resumo.csv e resultados JSON.
+As bags D sao selecionadas por manifest, sucesso, metodo, mapa, hash da rota e topicos essenciais.
+Se faltarem bags compativeis, D fica registrado como infraestrutura/sem fonte e continua.
+A/B/C usam limite 60s simulados por waypoint, 300s por rota; limite externo 900s reais.
+Falha de navegacao com dados gravados nao interrompe a sequencia.
+Dados_validos e uma verificacao preliminar; contagem de mensagens nao comprova sincronizacao/qualidade.
+Se houver nos externos no dominio, o executor aguarda brevemente e interrompe para evitar conflitos.
+Ctrl+C encerra os processos iniciados pelo executor e preserva os resultados disponiveis.
+A execucao integrada no ROS Lyrical nao foi testada no ambiente de desenvolvimento do pacote.

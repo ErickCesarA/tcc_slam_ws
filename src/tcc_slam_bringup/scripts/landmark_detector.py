@@ -52,10 +52,10 @@ class LandmarkDetector(Node):
         self.declare_parameter("min_corner_separation", 0.15)
 
         # Incertezas iniciais das observacoes
-        self.declare_parameter("sensor_std_range", 0.03)
+        self.declare_parameter("sensor_std_range", 0.08)
         self.declare_parameter(
             "sensor_std_yaw",
-            math.radians(0.1)
+            math.radians(1.5)
         )
         
         # Distancia maxima entre extremidades
@@ -483,11 +483,8 @@ class LandmarkDetector(Node):
 
     def publish_landmarks(self, scan, corners):
 
-        # O MRPT exige pelo menos um landmark por mensagem.
-        # Se nenhum canto foi identificado, nao publica.
-
-        if not corners:
-            return
+        # Um scan sem cantos continua sendo uma observacao valida.
+        # Publicar lista vazia para permitir a predicao odometrica do EKF.
 
         msg = ObservationRangeBearing()
 
@@ -518,6 +515,12 @@ class LandmarkDetector(Node):
         for corner in corners:
 
             x, y = corner
+            distance = math.hypot(x, y)
+            if not math.isfinite(distance) or not (
+                max(float(scan.range_min), float(self.get_parameter("min_range").value))
+                <= distance <= min(float(scan.range_max), float(self.get_parameter("max_range").value))
+            ):
+                continue
 
             landmark = SingleRangeBearingObservation()
 

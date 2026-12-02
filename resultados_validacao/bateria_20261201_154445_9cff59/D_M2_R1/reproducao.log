@@ -1,0 +1,2392 @@
+COMANDO: ['ros2', 'bag', 'play', '/home/erick/tcc_slam_ws/bags/exp_40_mtd_graph_time_auto_map_2/dados/ground_truth', '--rate', '0.5', '--start-paused', '--topics', '/clock', '/scan', '/odom', '/ground_truth/odom', '/imu/data', '/tf', '/tf_static', '--remap', '/tf:=/validation/input_tf', '/tf_static:=/validation/input_tf_static']
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796151781.842327319] [rosbag2_player]: Set rate to 0.5
+[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.009659290] Duration 0.00/98.78 [P]
+[4A[INFO] [1796151781.851960346] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1796151781.851988735] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1796151781.851993961] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1796151781.851997947] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1796151781.852001675] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+Progress bar enabled at 3 Hz.
+Progress bar [?]: [R]unning, [P]aused, [B]urst, [D]elayed, [S]topped
+[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.009659290] Duration 0.00/98.78 [S]
+[4A[INFO] [1796151781.853196459] [rosbag2_player]: Playback until timestamp: -1
+[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.009659290] Duration 0.00/98.78 [P]
+[4A[INFO] [1796151784.478336111] [rosbag2_player]: Resuming play.
+[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.009659290] Duration 0.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.009659290] Duration 0.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.176466942] Duration 0.17/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.343537092] Duration 0.33/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.510492563] Duration 0.50/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137911.972751856] Duration 0.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137912.139467478] Duration 1.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137912.306612968] Duration 1.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137912.473500252] Duration 1.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137912.640508175] Duration 1.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137912.807499409] Duration 1.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137912.974530458] Duration 1.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137913.141538620] Duration 2.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137913.308494091] Duration 2.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137913.475470304] Duration 2.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137913.642560959] Duration 2.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137914.117933273] Duration 3.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137914.285352945] Duration 3.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137914.451924086] Duration 3.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137914.619417667] Duration 3.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137914.786419630] Duration 3.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137914.953405142] Duration 3.94/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137915.120594501] Duration 4.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137915.287446022] Duration 4.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137915.454570293] Duration 4.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137915.621435404] Duration 4.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137915.788468361] Duration 4.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137915.955487251] Duration 4.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137916.122487783] Duration 5.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137916.289489746] Duration 5.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137916.456474781] Duration 5.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137916.623459578] Duration 5.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137916.790469170] Duration 5.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137916.957463026] Duration 5.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137917.124493599] Duration 6.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137917.291515589] Duration 6.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137917.458467722] Duration 6.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137917.625501871] Duration 6.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137917.792468548] Duration 6.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137917.959495306] Duration 6.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137918.126476049] Duration 7.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137918.293469667] Duration 7.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137918.460479498] Duration 7.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137918.627574444] Duration 7.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137918.794535637] Duration 7.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137918.961545467] Duration 7.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137919.128465176] Duration 8.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137919.295513153] Duration 8.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137919.462473392] Duration 8.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137919.629540920] Duration 8.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137919.796484470] Duration 8.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137919.963503361] Duration 8.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137920.130483150] Duration 9.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137920.297533035] Duration 9.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137920.464450359] Duration 9.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137920.631512165] Duration 9.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137920.798539639] Duration 9.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137920.965507984] Duration 9.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137921.132476091] Duration 10.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137921.299588919] Duration 10.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137921.466468573] Duration 10.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137921.633508921] Duration 10.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137921.800482273] Duration 10.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137921.967463255] Duration 10.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137922.134472847] Duration 11.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137922.301534176] Duration 11.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137922.468491316] Duration 11.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137922.635493517] Duration 11.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137922.802453041] Duration 11.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137922.969430447] Duration 11.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137923.136538506] Duration 12.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137923.303503513] Duration 12.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137923.470613718] Duration 12.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137923.637502670] Duration 12.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137923.804527283] Duration 12.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137923.971450806] Duration 12.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137924.138513803] Duration 13.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137924.305511236] Duration 13.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137924.472580194] Duration 13.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137924.639481068] Duration 13.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137924.806449652] Duration 13.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137924.973479271] Duration 13.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137925.140490055] Duration 14.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137925.307469845] Duration 14.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137925.474518776] Duration 14.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137925.641527653] Duration 14.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137925.808538437] Duration 14.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137925.975497484] Duration 14.97/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137926.142494202] Duration 15.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137926.309516907] Duration 15.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137926.476483107] Duration 15.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137926.643498659] Duration 15.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137926.810490847] Duration 15.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137926.977516890] Duration 15.97/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137927.144515753] Duration 16.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137927.311746359] Duration 16.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137927.478472710] Duration 16.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137927.645540237] Duration 16.64/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137927.812521458] Duration 16.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137927.979546785] Duration 16.97/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137928.146463156] Duration 17.14/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137928.313452005] Duration 17.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137928.480571747] Duration 17.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137928.647455215] Duration 17.64/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137928.814468384] Duration 17.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137928.981458902] Duration 17.97/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137929.148528576] Duration 18.14/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137929.315506220] Duration 18.31/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137929.482547522] Duration 18.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137929.649469137] Duration 18.64/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137929.816481352] Duration 18.81/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137929.983505964] Duration 18.97/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137930.150531054] Duration 19.14/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137930.317500353] Duration 19.31/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137930.484440088] Duration 19.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137930.651515245] Duration 19.64/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137930.818542242] Duration 19.81/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137930.985492945] Duration 19.98/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137931.152766943] Duration 20.14/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137931.319522619] Duration 20.31/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137931.486814737] Duration 20.48/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137931.653545141] Duration 20.64/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137931.820506334] Duration 20.81/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137931.987493992] Duration 20.98/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137932.154508829] Duration 21.14/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137932.321520567] Duration 21.31/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137932.488452911] Duration 21.48/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137932.655508518] Duration 21.65/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137932.822492599] Duration 21.81/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137932.989480972] Duration 21.98/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137933.156494379] Duration 22.15/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137933.323453665] Duration 22.31/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137933.490446568] Duration 22.48/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137933.657502651] Duration 22.65/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137933.824456215] Duration 22.81/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137933.991453409] Duration 22.98/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137934.158484459] Duration 23.15/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137934.325498581] Duration 23.32/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137934.492463112] Duration 23.48/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137934.659500122] Duration 23.65/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137934.826525927] Duration 23.82/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137934.993432522] Duration 23.98/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137935.160471916] Duration 24.15/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137935.327484608] Duration 24.32/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137935.494497299] Duration 24.48/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137935.661540747] Duration 24.65/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137935.828473091] Duration 24.82/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137935.995021820] Duration 24.99/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137936.162475824] Duration 25.15/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137936.329483509] Duration 25.32/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137936.496445417] Duration 25.49/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137936.663513422] Duration 25.65/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137936.830481052] Duration 25.82/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137936.997424603] Duration 25.99/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137937.164446354] Duration 26.15/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137937.331418276] Duration 26.32/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137937.498532057] Duration 26.49/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137937.665502310] Duration 26.66/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137937.832505941] Duration 26.82/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137937.999496937] Duration 26.99/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137938.166519403] Duration 27.16/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137938.333501101] Duration 27.32/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137938.500600100] Duration 27.49/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137938.667481422] Duration 27.66/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137938.834520340] Duration 27.82/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137939.001498699] Duration 27.99/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137939.168800354] Duration 28.16/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137939.335478067] Duration 28.33/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137939.502482891] Duration 28.49/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137939.669470310] Duration 28.66/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137939.836513042] Duration 28.83/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137940.003483534] Duration 28.99/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137940.170592308] Duration 29.16/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137940.337469101] Duration 29.33/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137940.504470348] Duration 29.49/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137940.671546698] Duration 29.66/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137940.838603735] Duration 29.83/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137941.005464554] Duration 30.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137941.172534704] Duration 30.16/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137941.339460135] Duration 30.33/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137941.506568909] Duration 30.50/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137941.673461914] Duration 30.66/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137941.840438366] Duration 30.83/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137942.007485867] Duration 31.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137942.174525499] Duration 31.16/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137942.341557741] Duration 31.33/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137942.508439541] Duration 31.50/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137942.675510645] Duration 31.67/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137942.842517138] Duration 31.83/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137943.009539843] Duration 32.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137943.176478148] Duration 32.17/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137943.343549967] Duration 32.33/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137943.510565519] Duration 32.50/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137943.677578449] Duration 32.67/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137943.844521284] Duration 32.83/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137944.011490107] Duration 33.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137944.178494930] Duration 33.17/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137944.345588207] Duration 33.34/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137944.512466908] Duration 33.50/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137944.679585218] Duration 33.67/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137944.846468210] Duration 33.84/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137945.013473511] Duration 34.00/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137945.180482864] Duration 34.17/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137945.347485781] Duration 34.34/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137945.514418364] Duration 34.50/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137945.681506395] Duration 34.67/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137945.848496914] Duration 34.84/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137946.015553951] Duration 35.01/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137946.182460785] Duration 35.17/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137946.349507093] Duration 35.34/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137946.516583681] Duration 35.51/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137946.683451653] Duration 35.67/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137946.850469589] Duration 35.84/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137947.017562389] Duration 36.01/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137947.184582233] Duration 36.17/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137947.351507187] Duration 36.34/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137947.518496275] Duration 36.51/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137947.685461760] Duration 36.68/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137947.852675676] Duration 36.84/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137948.019447565] Duration 37.01/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137948.186593294] Duration 37.18/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137948.353968859] Duration 37.34/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137948.521153450] Duration 37.51/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137948.688151360] Duration 37.68/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137948.855203152] Duration 37.85/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137949.022101879] Duration 38.01/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137949.189084053] Duration 38.18/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137949.356180429] Duration 38.35/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137949.523097277] Duration 38.51/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137949.690177441] Duration 38.68/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137949.856845856] Duration 38.85/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137950.024171591] Duration 39.01/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137950.191099882] Duration 39.18/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137950.358234406] Duration 39.35/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137950.525045872] Duration 39.52/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137950.692068338] Duration 39.68/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137950.859082699] Duration 39.85/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137951.026143074] Duration 40.02/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137951.193066359] Duration 40.18/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137951.360073805] Duration 40.35/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137951.526588202] Duration 40.52/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137951.693139553] Duration 40.68/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137951.860202074] Duration 40.85/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137952.027097702] Duration 41.02/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137952.194138050] Duration 41.18/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137952.361103535] Duration 41.35/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137952.528133631] Duration 41.52/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137952.695080996] Duration 41.69/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137952.862106323] Duration 41.85/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137953.029118538] Duration 42.02/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137953.196086168] Duration 42.19/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137953.363125324] Duration 42.35/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137953.530133009] Duration 42.52/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137953.697158813] Duration 42.69/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137953.864108086] Duration 42.85/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137954.031082869] Duration 43.02/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137954.198126554] Duration 43.19/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137954.365091801] Duration 43.36/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137954.532095432] Duration 43.52/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137954.699048996] Duration 43.69/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137954.866098166] Duration 43.86/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137955.033025265] Duration 44.02/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137955.200162888] Duration 44.19/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137955.367149830] Duration 44.36/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137955.534077406] Duration 44.52/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137955.701109171] Duration 44.69/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137955.868132830] Duration 44.86/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137956.035097122] Duration 45.03/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137956.202245712] Duration 45.19/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137956.369048357] Duration 45.36/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137956.536101580] Duration 45.53/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137956.703552008] Duration 45.69/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137956.870142460] Duration 45.86/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137957.037131786] Duration 46.03/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137957.204192400] Duration 46.19/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137957.371070862] Duration 46.36/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137957.538038492] Duration 46.53/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137957.705129623] Duration 46.70/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137957.872057676] Duration 46.86/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137958.039114952] Duration 47.03/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137958.206062317] Duration 47.20/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137958.373083830] Duration 47.36/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137958.540121317] Duration 47.53/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137958.706839561] Duration 47.70/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137958.874114275] Duration 47.86/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137959.041140795] Duration 48.03/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137959.208148479] Duration 48.20/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137959.375073433] Duration 48.37/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137959.542165995] Duration 48.53/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137959.709194183] Duration 48.70/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137959.876051426] Duration 48.87/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137960.043107271] Duration 49.03/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137960.210055351] Duration 49.20/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137960.377216101] Duration 49.37/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137960.544040918] Duration 49.53/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137960.711099863] Duration 49.70/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137960.878110409] Duration 49.87/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137961.045253277] Duration 50.04/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137961.212094069] Duration 50.20/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137961.379111528] Duration 50.37/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137961.546119213] Duration 50.54/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137961.713193655] Duration 50.70/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137961.880054712] Duration 50.87/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137962.046610355] Duration 51.04/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137962.213102102] Duration 51.20/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137962.380107880] Duration 51.37/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137962.547114849] Duration 51.54/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137962.714038610] Duration 51.70/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137962.881162405] Duration 51.87/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137963.048141479] Duration 52.04/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137963.215105772] Duration 52.21/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137963.382104397] Duration 52.37/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137963.549112082] Duration 52.54/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137963.716089487] Duration 52.71/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137963.883136034] Duration 52.87/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137964.050119400] Duration 53.04/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137964.217129707] Duration 53.21/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137964.384053946] Duration 53.37/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137964.551116705] Duration 53.54/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137964.718084335] Duration 53.71/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137964.885143518] Duration 53.88/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137965.052108049] Duration 54.04/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137965.219224215] Duration 54.21/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137965.386046171] Duration 54.38/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137965.553160191] Duration 54.54/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137965.720102072] Duration 54.71/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137965.887160301] Duration 54.88/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137966.054110527] Duration 55.04/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137966.221162796] Duration 55.21/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137966.388143063] Duration 55.38/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137966.555128098] Duration 55.55/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137966.722105265] Duration 55.71/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137966.889039278] Duration 55.88/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137967.056082010] Duration 56.05/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137967.223186970] Duration 56.21/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137967.390033245] Duration 56.38/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137967.556985617] Duration 56.55/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137967.724224806] Duration 56.71/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137967.891106844] Duration 56.88/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137968.058127880] Duration 57.05/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137968.225097656] Duration 57.22/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137968.392102480] Duration 57.38/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137968.559056759] Duration 57.55/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137968.726090193] Duration 57.72/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137968.893261671] Duration 57.88/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137969.060117722] Duration 58.05/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137969.227150917] Duration 58.22/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137969.394247532] Duration 58.38/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137969.561136723] Duration 58.55/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137969.728145599] Duration 58.72/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137969.895286083] Duration 58.89/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137970.062121630] Duration 59.05/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137970.229104757] Duration 59.22/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137970.396112442] Duration 59.39/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137970.563115120] Duration 59.55/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137970.730091095] Duration 59.72/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137970.897111654] Duration 59.89/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137971.064146519] Duration 60.05/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137971.231096983] Duration 60.22/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137971.398080111] Duration 60.39/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137971.565081835] Duration 60.56/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137971.732176304] Duration 60.72/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137971.899053574] Duration 60.89/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137972.066128731] Duration 61.06/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137972.233068943] Duration 61.22/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137972.400069952] Duration 61.39/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137972.567094088] Duration 61.56/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137972.734119177] Duration 61.72/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137972.901076794] Duration 61.89/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137973.068134546] Duration 62.06/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137973.235143900] Duration 62.23/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137973.402116537] Duration 62.39/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137973.569163084] Duration 62.56/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137973.736111879] Duration 62.73/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137973.903114080] Duration 62.89/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137974.070047140] Duration 63.06/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137974.237204075] Duration 63.23/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137974.404073477] Duration 63.39/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137974.571162224] Duration 63.56/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137974.738087416] Duration 63.73/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137974.905082464] Duration 63.90/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137975.072166920] Duration 64.06/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137975.239135504] Duration 64.23/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137975.406105042] Duration 64.40/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137975.573161364] Duration 64.56/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137975.740119219] Duration 64.73/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137975.906883001] Duration 64.90/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137976.074148417] Duration 65.06/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137976.241189957] Duration 65.23/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137976.408084631] Duration 65.40/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137976.575119257] Duration 65.57/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137976.742134809] Duration 65.73/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137976.909453392] Duration 65.90/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137977.076065540] Duration 66.07/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137977.243040800] Duration 66.23/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137977.410118580] Duration 66.40/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137977.577126503] Duration 66.57/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137977.744098902] Duration 66.73/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137977.911157608] Duration 66.90/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137978.078202486] Duration 67.07/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137978.245055676] Duration 67.24/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137978.412113428] Duration 67.40/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137978.579107761] Duration 67.57/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137978.746147633] Duration 67.74/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137978.913090229] Duration 67.90/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137979.080159903] Duration 68.07/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137979.247090578] Duration 68.24/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137979.414089203] Duration 68.40/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137979.581082344] Duration 68.57/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137979.748076916] Duration 68.74/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137979.915107012] Duration 68.91/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137980.082075596] Duration 69.07/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137980.249071121] Duration 69.24/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137980.416127682] Duration 69.41/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137980.583122015] Duration 69.57/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137980.750078678] Duration 69.74/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137980.917081356] Duration 69.91/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137981.084121943] Duration 70.07/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137981.251098871] Duration 70.24/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137981.418127775] Duration 70.41/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137981.585914612] Duration 70.58/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137981.753079653] Duration 70.74/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137981.920166731] Duration 70.91/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137982.086962938] Duration 71.08/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137982.254119635] Duration 71.24/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137982.421132088] Duration 71.41/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137982.588043213] Duration 71.58/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137982.755080223] Duration 71.75/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137982.922166824] Duration 71.91/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137983.089110851] Duration 72.08/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137983.256097555] Duration 72.25/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137983.423105478] Duration 72.41/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137983.590056181] Duration 72.58/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137983.756862640] Duration 72.75/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137983.924080849] Duration 72.91/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137984.091075182] Duration 73.08/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137984.258070946] Duration 73.25/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137984.425124884] Duration 73.42/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137984.592068434] Duration 73.58/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137984.759087563] Duration 73.75/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137984.926129580] Duration 73.92/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137985.093208313] Duration 74.08/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137985.260116816] Duration 74.25/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137985.427431583] Duration 74.42/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137985.594116688] Duration 74.58/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137985.761165380] Duration 74.75/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137985.928059816] Duration 74.92/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137986.095167637] Duration 75.09/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137986.262102127] Duration 75.25/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137986.429162264] Duration 75.42/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137986.596097708] Duration 75.59/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137986.763095617] Duration 75.75/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137986.930090189] Duration 75.92/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137987.097061872] Duration 76.09/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137987.264140129] Duration 76.25/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137987.431106091] Duration 76.42/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137987.598099947] Duration 76.59/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137987.765047073] Duration 76.76/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137987.932153702] Duration 76.92/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137988.099119425] Duration 77.09/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137988.266118765] Duration 77.26/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137988.433120728] Duration 77.42/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137988.600075483] Duration 77.59/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137988.767111778] Duration 77.76/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137988.934136868] Duration 77.92/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137989.101057291] Duration 78.09/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137989.268285036] Duration 78.26/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137989.435060978] Duration 78.43/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137989.602166176] Duration 78.59/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137989.769062042] Duration 78.76/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137989.936048031] Duration 78.93/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137990.103096485] Duration 79.09/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137990.270088196] Duration 79.26/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137990.437021732] Duration 79.43/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137990.604106903] Duration 79.59/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137990.771115780] Duration 79.76/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137990.938123465] Duration 79.93/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137991.105047703] Duration 80.10/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137991.272092819] Duration 80.26/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137991.439190626] Duration 80.43/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137991.606149912] Duration 80.60/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137991.773052931] Duration 80.76/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137991.940116167] Duration 80.93/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137992.106853724] Duration 81.10/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137992.274190664] Duration 81.26/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137992.441135406] Duration 81.43/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137992.608120203] Duration 81.60/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137992.775220394] Duration 81.77/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137992.942229509] Duration 81.93/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137993.109098911] Duration 82.10/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137993.276047468] Duration 82.27/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137993.443114281] Duration 82.43/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137993.609788179] Duration 82.60/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137993.777190924] Duration 82.77/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137993.944087505] Duration 82.93/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137994.111130714] Duration 83.10/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137994.278108120] Duration 83.27/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137994.445109844] Duration 83.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137994.612107754] Duration 83.60/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137994.779145479] Duration 83.77/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137994.946132898] Duration 83.94/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137995.113113165] Duration 84.10/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137995.280114889] Duration 84.27/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137995.447101116] Duration 84.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137995.614137411] Duration 84.60/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137995.781169891] Duration 84.77/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137995.948090076] Duration 84.94/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137996.115103006] Duration 85.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137996.282102823] Duration 85.27/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137996.449120760] Duration 85.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137996.616082191] Duration 85.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137996.783066511] Duration 85.77/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137996.950089931] Duration 85.94/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137997.117101431] Duration 86.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137997.284166098] Duration 86.27/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137997.451064110] Duration 86.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137997.618401051] Duration 86.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137997.785081387] Duration 86.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137997.952430248] Duration 86.94/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137998.119177103] Duration 87.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137998.286146641] Duration 87.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137998.453187227] Duration 87.44/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137998.620137453] Duration 87.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137998.787261963] Duration 87.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137998.954151869] Duration 87.94/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137999.121143579] Duration 88.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137999.288074493] Duration 88.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137999.455070019] Duration 88.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137999.622120857] Duration 88.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137999.789094448] Duration 88.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796137999.956141710] Duration 88.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138000.123149633] Duration 89.11/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138000.290060282] Duration 89.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138000.456872225] Duration 89.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138000.624187708] Duration 89.61/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138000.791209459] Duration 89.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138000.958158255] Duration 89.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138001.125083208] Duration 90.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138001.292087078] Duration 90.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138001.459233522] Duration 90.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138001.626081944] Duration 90.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138001.793117046] Duration 90.78/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138001.960133076] Duration 90.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138002.127108097] Duration 91.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138002.294084549] Duration 91.28/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138002.461111307] Duration 91.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138002.628077745] Duration 91.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138002.795158863] Duration 91.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138002.962049484] Duration 91.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138003.129200697] Duration 92.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138003.296111822] Duration 92.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138003.463032007] Duration 92.45/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138003.630141973] Duration 92.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138003.797109365] Duration 92.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138003.964116812] Duration 92.95/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138004.131166935] Duration 93.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138004.298077583] Duration 93.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138004.465138674] Duration 93.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138004.632085085] Duration 93.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138004.799138546] Duration 93.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138004.966038227] Duration 93.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138005.133140564] Duration 94.12/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138005.300190926] Duration 94.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138005.467102766] Duration 94.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138005.634189844] Duration 94.62/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138005.801060915] Duration 94.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138005.968229055] Duration 94.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138006.135092020] Duration 95.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138006.302219629] Duration 95.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138006.469111919] Duration 95.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138006.636136770] Duration 95.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138006.803076029] Duration 95.79/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138006.970089197] Duration 95.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138007.137091398] Duration 96.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138007.304137230] Duration 96.29/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138007.471075535] Duration 96.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138007.638130426] Duration 96.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138007.805262566] Duration 96.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138007.972184181] Duration 96.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138008.139113426] Duration 97.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138008.306078911] Duration 97.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138008.473067522] Duration 97.46/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138008.640143394] Duration 97.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138008.806832552] Duration 97.80/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138008.974169016] Duration 97.96/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.141115665] Duration 98.13/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.308038712] Duration 98.30/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.475075006] Duration 98.47/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.642137527] Duration 98.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.642137527] Duration 98.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.642137527] Duration 98.63/98.78 [R]
+[4A[2K
+[2K
+[2K====== Playback Progress ======
+[2K[1796138009.642137527] Duration 98.63/98.78 [R]
+[4A[4B

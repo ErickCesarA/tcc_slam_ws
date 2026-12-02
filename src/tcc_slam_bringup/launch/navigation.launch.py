@@ -79,6 +79,8 @@ def generate_launch_description():
         ),
         launch_arguments={
             "map": map_id,
+            "incertezas": LaunchConfiguration("incertezas"),
+            "uncertainty_seed": LaunchConfiguration("uncertainty_seed"),
         }.items(),
     )
 
@@ -403,6 +405,9 @@ def generate_launch_description():
         # --------------------------------------------------------
         # Registrar eventos
         # --------------------------------------------------------
+
+        DeclareLaunchArgument("incertezas", default_value="nao", choices=["sim", "nao"]),
+        DeclareLaunchArgument("uncertainty_seed", default_value="1001"),
 
         bootstrap_handler,
 

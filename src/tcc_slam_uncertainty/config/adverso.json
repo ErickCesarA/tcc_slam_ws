@@ -1,0 +1,6 @@
+{
+  "versao": "adverso_v1",
+  "lidar": {"range_noise_std_m": 0.03, "dropout_probability": 0.05, "effective_range_factor": 0.8},
+  "imu": {"vibration_frequency_hz": 15.0, "acceleration_amplitude_m_s2": 0.30, "acceleration_noise_std_m_s2": 0.10, "angular_amplitude_rad_s": 0.03, "angular_noise_std_rad_s": 0.01, "angular_bias_std_rad_s": 0.005},
+  "odometry": {"wheel_separation_m": 0.32, "wheel_scale_bias": 0.05, "wheel_scale_std": 0.02, "slip_min": 0.15, "slip_max": 0.25, "slip_duration_min_s": 1.0, "slip_duration_max_s": 2.0, "slip_mean_interval_s": 20.0}
+}

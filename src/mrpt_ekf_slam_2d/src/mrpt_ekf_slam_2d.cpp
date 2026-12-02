@@ -67,8 +67,9 @@ void EKFslam::observation(
   odom_move.timestamp = _sf->getObservationByIndex(0)->timestamp;
 
   if (_odometry) {
-    if (odomLastObservation_.empty()) {
+    if (!has_last_odometry_) {
       odomLastObservation_ = _odometry->odometry;
+      has_last_odometry_ = true;
     }
 
     mrpt::poses::CPose2D incOdoPose =

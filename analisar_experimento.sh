@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # TCC_ROUTE_END_V1
+# TCC_AQUISICAO_INTERVALO_MONITOR_V1
 set -euo pipefail
 
 if [[ "$#" -ne 1 || ! "$1" =~ ^[0-9]+$ ]]; then
@@ -61,7 +62,7 @@ set -u
 mkdir -p "$RESULTADOS"
 printf '\nANALISE | id=%s | pasta=%s | metodo=%s | modo=%s | duracao=%s\n' "$NUMERO" "$(basename "$DIR")" "$METODO" "$MODO" "$DURACAO"
 
-ARGUMENTOS=("$BAG" --storage-id mcap --metodo "$METODO" --movimentacao "$MODO" --alinhamento inicial
+ARGUMENTOS=("$BAG" --manifest "$MANIFEST" --storage-id mcap --metodo "$METODO" --movimentacao "$MODO" --alinhamento inicial
     --saida-trajetoria "$RESULTADOS/trajetoria.csv"
     --saida-metricas "$RESULTADOS/metricas.csv")
 if [[ "$MODO" == "fronteiras" ]]; then

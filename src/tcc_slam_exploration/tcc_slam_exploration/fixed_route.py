@@ -14,6 +14,7 @@ import json
 import hashlib
 import math
 import time
+import uuid
 from pathlib import Path
 
 from action_msgs.msg import GoalStatus
@@ -26,6 +27,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
+from rclpy.clock import Clock, ClockType
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
 
@@ -36,7 +38,9 @@ class RotaFixa(Node):
         self.declare_parameter('map_id', 1)
         self.declare_parameter('route_file', '')
         self.declare_parameter('max_wait_wall_s', 120.0)
-        self.declare_parameter('goal_timeout_sim_s', 0.0)
+        self.declare_parameter('goal_timeout_sim_s', 60.0)
+        self.declare_parameter('route_timeout_sim_s', 300.0)
+        self.declare_parameter('cancel_timeout_wall_s', 5.0)
         self.declare_parameter('loop', False)
 
         self.map_id = int(self.get_parameter('map_id').value)
@@ -61,10 +65,20 @@ class RotaFixa(Node):
         self.loop = bool(self.get_parameter('loop').value or config.get('repetir', False))
         self.max_wait = float(self.get_parameter('max_wait_wall_s').value)
         self.goal_timeout = float(self.get_parameter('goal_timeout_sim_s').value)
-        if self.max_wait <= 0 or self.goal_timeout < 0:
+        self.route_timeout = float(self.get_parameter('route_timeout_sim_s').value)
+        self.cancel_timeout = float(self.get_parameter('cancel_timeout_wall_s').value)
+        if (not all(map(math.isfinite, [self.max_wait, self.goal_timeout, self.route_timeout, self.cancel_timeout]))
+                or self.max_wait <= 0 or self.goal_timeout < 0
+                or self.route_timeout < 0 or self.cancel_timeout <= 0):
             raise ValueError('Tempos de espera devem ser positivos.')
 
         self.events_pub = self.create_publisher(String, '/exploration/events', 10)
+        self.declare_parameter('require_event_ack', False)
+        self.event_ack_required = bool(self.get_parameter('require_event_ack').value)
+        self.event_token = uuid.uuid4().hex
+        self.event_ack = False
+        self.create_subscription(String, '/exploration/events_ack', self._event_ack_callback, 10)
+
         map_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(OccupancyGrid, '/map', self._on_map, map_qos)
@@ -86,12 +100,16 @@ class RotaFixa(Node):
         self.start_wall = time.monotonic()
         self.last_notice_wall = 0.0
         self.laps = 0
-        self.create_timer(0.5, self._tick)
+        self.goal_retries = 0
+        self.retry_at = None
+        self.timeout_reason = None
+        self.cancel_deadline = None
+        self.goal_response_pending = False
+        self.create_timer(0.5, self._tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info(
             f'Rota fixa carregada: mapa={self.map_id}, {len(self.points)} pontos, '
             f'loop={self.loop}, arquivo={self.route_file}')
-        self._event('ROUTE_LOADED', waypoints=len(self.points), loop=self.loop,
-                    route_file=self.route_file.name)
+
 
     @staticmethod
     def _validate_points(raw):
@@ -134,6 +152,22 @@ class RotaFixa(Node):
             self.get_logger().info(message)
             self.last_notice_wall = now
 
+    def _event_ack_callback(self, msg):
+        if msg.data == self.event_token:
+            self.event_ack = True
+
+    def _event_ready(self):
+        if not self.event_ack_required:
+            return True
+        if self.events_pub.get_subscription_count() < 2:
+            return False
+        if not self.event_ack:
+            msg = String()
+            msg.data = json.dumps({'event': 'EVENTS_READY_PROBE', 'timestamp': self.get_clock().now().nanoseconds / 1e9, 'token': self.event_token})
+            self.events_pub.publish(msg)
+            return False
+        return True
+
     def _tick(self):
         if self.completed:
             # Sucesso: permanece vivo ate o executor observar ROUTE_COMPLETED.
@@ -160,6 +194,10 @@ class RotaFixa(Node):
             if not self.tf_buffer.can_transform('map', 'base_link', Time()):
                 self._notice('Aguardando TF map -> base_link...')
                 return
+            if not self._event_ready():
+                self._notice('Aguardando confirmacao de eventos...')
+                return
+            self._event('ROUTE_LOADED', waypoints=len(self.points), loop=self.loop, route_file=self.route_file.name)
             self.active = True
             self.started_sim = now_sim
             self._event('ROUTE_STARTED', waypoints=len(self.points),
@@ -167,19 +205,42 @@ class RotaFixa(Node):
             self._send_next_goal()
             return
 
-        if (self.goal_timeout > 0 and self.goal_handle is not None and self.goal_start_sim is not None
-                and not self.goal_cancellation_requested
-                and now_sim - self.goal_start_sim > self.goal_timeout):
-            self.goal_cancellation_requested = True
-            self._event('GOAL_TIMEOUT', goal_id=self.goal_sent_id,
-                        waypoint_index=self.current_index + 1)
-            self._event('ROUTE_FAILED', reason='goal_timeout',
-                        waypoint_index=self.current_index + 1)
-            self.completed = True
-            self.failed = True
-            self.failed_since = time.monotonic()
-            self.goal_handle.cancel_goal_async()
-            self.get_logger().error('Meta excedeu timeout; rota interrompida.')
+        if self.timeout_reason is not None:
+            if time.monotonic() >= self.cancel_deadline:
+                self._fail('ROUTE_FAILED', self.timeout_reason + '; cancelamento sem confirmacao')
+            return
+
+        if self.route_timeout > 0 and now_sim - self.started_sim >= self.route_timeout:
+            self._begin_timeout('ROUTE_TIMEOUT', 'route_timeout')
+            return
+        if (self.goal_timeout > 0 and self.goal_start_sim is not None
+                and now_sim - self.goal_start_sim >= self.goal_timeout):
+            self._begin_timeout('GOAL_TIMEOUT', 'goal_timeout')
+            return
+
+        if self.retry_at is not None:
+            if time.monotonic() >= self.retry_at:
+                self.retry_at = None
+                self._send_next_goal()
+            return
+
+    def _begin_timeout(self, event, reason):
+        self.timeout_reason = reason
+        self.cancel_deadline = time.monotonic() + self.cancel_timeout
+        self.retry_at = None
+        self.goal_cancellation_requested = True
+        self._event(event, goal_id=self.goal_sent_id,
+                    waypoint_index=self.current_index + 1, reason=reason)
+        if self.goal_handle is not None:
+            self._request_cancel(self.goal_handle)
+        elif not self.goal_response_pending:
+            self._fail('ROUTE_FAILED', reason + '; sem objetivo ativo')
+
+    def _request_cancel(self, handle):
+        try:
+            handle.cancel_goal_async()
+        except Exception as ex:
+            self.get_logger().error(f'Falha ao solicitar cancelamento: {ex}')
 
     def _pose(self, index):
         x, y, yaw = self.points[index]
@@ -222,26 +283,36 @@ class RotaFixa(Node):
         index = self.current_index
         x, y, _ = self.points[index]
         self.goal_sent_id = self.laps * len(self.points) + index + 1
-        self.goal_start_sim = self.now_sim()
+        if self.goal_retries == 0:
+            self.goal_start_sim = self.now_sim()
         self.goal_cancellation_requested = False
         goal = NavigateToPose.Goal()
         goal.pose = self._pose(index)
         try:
             fut = self.nav.send_goal_async(goal)
+            self.goal_response_pending = True
         except Exception as ex:
             self._fail('GOAL_ERROR', str(ex))
             return
-        self._event('GOAL_SENT', goal_id=self.goal_sent_id,
+        self._event('GOAL_SENT' if self.goal_retries == 0 else 'GOAL_RETRY_SENT', goal_id=self.goal_sent_id,
                     waypoint_index=index+1, x=x, y=y, lap=self.laps+1)
         fut.add_done_callback(self._on_goal_response)
 
     def _on_goal_response(self, future):
-        if self.completed:
-            return
+        self.goal_response_pending = False
         try:
             handle = future.result()
         except Exception as ex:
             self._fail('GOAL_ERROR', str(ex))
+            return
+        if self.completed or self.timeout_reason is not None:
+            if handle.accepted:
+                self.goal_handle = handle
+                self._request_cancel(handle)
+                if not self.completed:
+                    handle.get_result_async().add_done_callback(self._on_goal_result)
+            elif not self.completed:
+                self._fail('ROUTE_FAILED', self.timeout_reason + '; objetivo rejeitado')
             return
         if not handle.accepted:
             self._fail('GOAL_REJECTED', 'Nav2 rejeitou waypoint.')
@@ -255,21 +326,32 @@ class RotaFixa(Node):
         if self.completed:
             return
         try:
-            status = future.result().status
+            response = future.result()
+            status = response.status
+            code = int(getattr(response.result, "error_code", 0))
+            detail = str(getattr(response.result, "error_msg", ""))
         except Exception as ex:
             self._fail('GOAL_ERROR', str(ex))
             return
         self.goal_handle = None
+        if self.timeout_reason is not None:
+            self._fail('ROUTE_FAILED', f'{self.timeout_reason}; status terminal={status}')
+            return
         x, y, _ = self.points[self.current_index]
         if status == GoalStatus.STATUS_SUCCEEDED:
             self._event('GOAL_REACHED', goal_id=self.goal_sent_id,
                         waypoint_index=self.current_index+1, x=x, y=y)
+            self.goal_retries = 0
             self.current_index += 1
             self._send_next_goal()
         elif status == GoalStatus.STATUS_CANCELED:
             self._fail('GOAL_CANCELLED', 'Nav2 cancelou objetivo.')
+        elif status == GoalStatus.STATUS_ABORTED and code in (102, 103) and self.goal_retries < 2:
+            self.goal_retries += 1
+            self._event('GOAL_TF_RETRY' if code == 102 else 'GOAL_INVALID_PATH_RETRY', goal_id=self.goal_sent_id, waypoint_index=self.current_index+1, attempt=self.goal_retries, error_code=code, error_msg=detail)
+            self.retry_at = time.monotonic() + 2.0
         else:
-            self._fail('GOAL_FAILED', f'Nav2 terminou com status {status}.')
+            self._fail('GOAL_FAILED', f'Nav2 status={status}, error_code={code}, error_msg={detail}')
 
     def _fail(self, event, detail):
         self._event(event, goal_id=self.goal_sent_id,

@@ -1,0 +1,60 @@
+COMANDO: ['ros2', 'run', 'tcc_slam_exploration', 'fixed_route', '--ros-args', '-p', 'use_sim_time:=true', '-p', 'map_id:=3', '-p', 'route_file:=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_3.json', '-p', 'require_event_ack:=true', '-p', 'goal_timeout_sim_s:=60.0', '-p', 'route_timeout_sim_s:=300.0']
+[INFO] [1796151568.055995881] [fixed_route_runner]: Rota fixa carregada: mapa=3, 9 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/src/tcc_slam_exploration/routes/mapa_3.json
+[INFO] [1796151568.316194008] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1796151568.549238653] [fixed_route_runner]: Aguardando TF map -> base_link...
+[INFO] [1796151571.049471699] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 9, 'loop': False, 'route_file': 'mapa_3.json'}
+[INFO] [1796151571.049830818] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 9, 'route_sha256': '42215a76925de12a97411486df2669130606b1e7bdd86309e6a25772361d065e'}
+[INFO] [1796151571.050535535] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.65, 'lap': 1}
+[INFO] [1796151571.051418322] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1796151579.852750412] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.65}
+[INFO] [1796151579.853475290] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.5, 'y': -1.65, 'lap': 1}
+[INFO] [1796151579.854252767] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 2, 'waypoint_index': 2}
+[INFO] [1796151588.934996400] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.5, 'y': -1.65}
+[INFO] [1796151588.935822403] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 3, 'waypoint_index': 3, 'x': 3.95, 'y': -1.65, 'lap': 1}
+[INFO] [1796151588.936665246] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 3, 'waypoint_index': 3}
+[INFO] [1796151600.107003765] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 3, 'waypoint_index': 3, 'x': 3.95, 'y': -1.65}
+[INFO] [1796151600.107695739] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -2.85, 'lap': 1}
+[INFO] [1796151600.108326284] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1796151600.349036249] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -2.85}
+[INFO] [1796151600.349749386] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -4.1, 'lap': 1}
+[INFO] [1796151600.350523568] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 5, 'waypoint_index': 5}
+[INFO] [1796151612.802736144] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -4.1}
+[INFO] [1796151612.803407784] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 6, 'waypoint_index': 6, 'x': 2.0, 'y': -4.1, 'lap': 1}
+[INFO] [1796151612.804095862] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 6, 'waypoint_index': 6}
+[INFO] [1796151623.924763999] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 6, 'waypoint_index': 6, 'x': 2.0, 'y': -4.1}
+[INFO] [1796151623.925425805] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 7, 'waypoint_index': 7, 'x': 0.0, 'y': -4.1, 'lap': 1}
+[INFO] [1796151623.926095995] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 7, 'waypoint_index': 7}
+[INFO] [1796151632.975715721] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 7, 'waypoint_index': 7, 'x': 0.0, 'y': -4.1}
+[INFO] [1796151632.976341187] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 8, 'waypoint_index': 8, 'x': -2.0, 'y': -4.1, 'lap': 1}
+[INFO] [1796151632.977245027] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 8, 'waypoint_index': 8}
+[INFO] [1796151642.456774712] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 8, 'waypoint_index': 8, 'x': -2.0, 'y': -4.1}
+[INFO] [1796151642.457567863] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 9, 'waypoint_index': 9, 'x': -3.7, 'y': -4.1, 'lap': 1}
+[INFO] [1796151642.458458007] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 9, 'waypoint_index': 9}
+[INFO] [1796151650.719027775] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 9, 'waypoint_index': 9, 'x': -3.7, 'y': -4.1}
+[INFO] [1796151650.719254388] [fixed_route_runner]: Evento: ROUTE_LAP_COMPLETED | {'lap': 1, 'waypoints': 9}
+[INFO] [1796151650.719520938] [fixed_route_runner]: Evento: ROUTE_COMPLETED | {'lap': 1, 'elapsed_sim_s': 79.66499999999999}
+[INFO] [1796151650.719787084] [fixed_route_runner]: Rota concluida. Aguardando o executor finalizar a gravacao.
+[ros2run]: Received signal:  Interrupt
+Traceback (most recent call last):
+  File "/home/erick/tcc_slam_ws/install/tcc_slam_exploration/lib/tcc_slam_exploration/fixed_route", line 33, in <module>
+    sys.exit(load_entry_point('tcc-slam-exploration', 'console_scripts', 'fixed_route')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/erick/tcc_slam_ws/build/tcc_slam_exploration/tcc_slam_exploration/fixed_route.py", line 376, in main
+    rclpy.spin(node)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 324, in spin
+    executor.spin_once()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1025, in _spin_once_impl
+    raise exception
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/task.py", line 351, in _execute_coroutine_step
+    result = coro.send(None)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 675, in handler
+    call_coroutine = take_from_wait_list(entity)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 553, in _take_subscription
+    msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[ros2run]: Process exited with failure 1

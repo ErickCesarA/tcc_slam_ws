@@ -56,6 +56,21 @@ def iniciar_simulacao(context):
     # ========================================================
 
     mapa_id = LaunchConfiguration("map").perform(context).strip()
+    adverso = LaunchConfiguration("incertezas").perform(context) == "sim"
+    seed = int(LaunchConfiguration("uncertainty_seed").perform(context))
+    raw_remaps = [(t, '/raw'+t) for t in ('/scan','/imu/data','/odom')] if adverso else []
+    perturbacao = []
+    if adverso:
+        sensor_uncertainty = Node(
+            package='tcc_slam_uncertainty', executable='sensor_uncertainty',
+            name='sensor_uncertainty', output='screen',
+            parameters=[{'use_sim_time': True, 'seed': seed}],
+        )
+        perturbacao = [RegisterEventHandler(OnProcessExit(
+            target_action=sensor_uncertainty,
+            on_exit=[EmitEvent(event=Shutdown(reason='No de incertezas encerrou.'))],
+        )), sensor_uncertainty]
+    print(f"Perfil sensorial: {'adverso_v1' if adverso else 'nominal'}; seed={seed if adverso else 'N/A'}")
 
     if mapa_id not in MAPAS:
 
@@ -202,6 +217,7 @@ def iniciar_simulacao(context):
         executable="parameter_bridge",
         name="sensor_bridge",
         output="screen",
+        remappings=raw_remaps,
         arguments=[
             "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
             "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
@@ -224,7 +240,7 @@ def iniciar_simulacao(context):
             "/model/tcc_robot/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
         ],
         remappings=[
-            ("/model/tcc_robot/tf", "/tf"),
+            ("/model/tcc_robot/tf", "/raw/tf" if adverso else "/tf"),
         ],
     )
 
@@ -407,6 +423,8 @@ def iniciar_simulacao(context):
 
         tf_bridge,
 
+        *perturbacao,
+
         ground_truth_odom_node,
 
         spawn_after_xacro,
@@ -433,6 +451,9 @@ def generate_launch_description():
             default_value="1",
             description="Identificador do mapa a ser utilizado",
         ),
+
+        DeclareLaunchArgument("incertezas", default_value="nao", choices=["sim", "nao"]),
+        DeclareLaunchArgument("uncertainty_seed", default_value="1001"),
 
         OpaqueFunction(
             function=iniciar_simulacao

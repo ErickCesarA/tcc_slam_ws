@@ -1,0 +1,290 @@
+COMANDO: ['ros2', 'launch', '/home/erick/tcc_slam_ws/validacao_automatica/offline.launch.py']
+[INFO] [launch]: All log files can be found below /home/erick/.ros/log/2026-12-01-16-09-30-800162-erick-pc-338772
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [python3-1]: process started with pid [338786]
+[INFO] [python3-2]: process started with pid [338787]
+[INFO] [mrpt_ekf_slam_2d-3]: process started with pid [338788]
+[INFO] [python3-4]: process started with pid [338789]
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001246439] [mrpt_ekf_slam_2d]: READ PARAM FROM LAUNCH FILE
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001312988] [mrpt_ekf_slam_2d]: ellipse_scale: 1.000000
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001321812] [mrpt_ekf_slam_2d]: rawlog_play_delay: 0.100000
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001331090] [mrpt_ekf_slam_2d]: rawlog_filename: 
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001336666] [mrpt_ekf_slam_2d]: ini_filename: /home/erick/tcc_slam_ws/install/tcc_slam_bringup/share/tcc_slam_bringup/config/mrpt/ekf_slam.ini
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001343226] [mrpt_ekf_slam_2d]: global_frame_id: map
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001357420] [mrpt_ekf_slam_2d]: odom_frame_id: odom
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001361617] [mrpt_ekf_slam_2d]: base_frame_id: base_link
+[mrpt_ekf_slam_2d-3] [INFO] [1796152171.001366083] [mrpt_ekf_slam_2d]: sensor_source: /landmark_observations
+[python3-4] [INFO] [1796152171.385538992] [ekf_map_builder]: EKF Map Builder iniciado.
+[python3-2] [INFO] [1796152171.386023087] [landmark_detector]: Detector automatico de landmarks iniciado.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152174.398432048] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-3] [INFO] [1796152174.398470149] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] 
+[mrpt_ekf_slam_2d-3] ----------- [TKF_options] ------------ 
+[mrpt_ekf_slam_2d-3] 
+[mrpt_ekf_slam_2d-3] method                                  = kfEKFNaive
+[mrpt_ekf_slam_2d-3] verbosity_level                         = INFO
+[mrpt_ekf_slam_2d-3] IKF_iterations                          = 5
+[mrpt_ekf_slam_2d-3] enable_profiler                         = N
+[mrpt_ekf_slam_2d-3] 
+[mrpt_ekf_slam_2d-3] 
+[mrpt_ekf_slam_2d-3] ----------- [CRangeBearingKFSLAM2D::TOptions] ------------ 
+[mrpt_ekf_slam_2d-3] 
+[mrpt_ekf_slam_2d-3] std_sensor_range                        = 0.080000 m
+[mrpt_ekf_slam_2d-3] std_sensor_yaw                          = 1.500000 deg
+[mrpt_ekf_slam_2d-3] stds_Q_no_odo                           = [0.100000 m, 0.100000 m, 4.000000 deg]
+[mrpt_ekf_slam_2d-3] create_simplemap                        = N
+[mrpt_ekf_slam_2d-3] quantiles_3D_representation             = 3.000000
+[mrpt_ekf_slam_2d-3] data_assoc_method                       = assocNN
+[mrpt_ekf_slam_2d-3] data_assoc_metric                       = metricMaha
+[mrpt_ekf_slam_2d-3] data_assoc_IC_chi2_thres                = 0.950000
+[mrpt_ekf_slam_2d-3] data_assoc_IC_metric                    = metricMaha
+[mrpt_ekf_slam_2d-3] data_assoc_IC_ml_threshold              = 0.000000
+[mrpt_ekf_slam_2d-3] 
+[python3-2] [INFO] [1796152180.270070027] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 12
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152180.598384781] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-3] [INFO] [1796152180.598413700] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152186.324906518] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 12
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152186.724639779] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-3] [INFO] [1796152186.724664834] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152192.324902032] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 11
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152192.724979214] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-3] [INFO] [1796152192.725002424] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-4] [INFO] [1796152194.924431917] [ekf_map_builder]: Mapa publicado. Scans integrados: 20
+[python3-2] [INFO] [1796152198.324943469] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 19
+[python3-2] Segmentos de reta: 12
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152198.724850645] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-3] [INFO] [1796152198.724876093] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152204.324896637] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 19
+[python3-2] Segmentos de reta: 9
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152204.724884886] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-3] [INFO] [1796152204.724909950] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152209.524685134] [mrpt_ekf_slam_2d]: Map building executed in 0.020ms
+[python3-2] [INFO] [1796152210.324897186] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 17
+[python3-2] Segmentos de reta: 12
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152210.724636959] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[mrpt_ekf_slam_2d-3] [INFO] [1796152210.724661917] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152212.725225364] [mrpt_ekf_slam_2d]: Map building executed in 0.075ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152213.725103244] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[python3-4] [INFO] [1796152214.924215478] [ekf_map_builder]: Mapa publicado. Scans integrados: 40
+[mrpt_ekf_slam_2d-3] [INFO] [1796152214.925390631] [mrpt_ekf_slam_2d]: Map building executed in 0.018ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152215.524640068] [mrpt_ekf_slam_2d]: Map building executed in 0.017ms
+[python3-2] [INFO] [1796152216.324951552] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 19
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152216.924965703] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152216.924992893] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152218.524885738] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152218.724974249] [mrpt_ekf_slam_2d]: Map building executed in 0.026ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152221.325265624] [mrpt_ekf_slam_2d]: Map building executed in 0.037ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152221.925922383] [mrpt_ekf_slam_2d]: Map building executed in 0.032ms
+[python3-2] [INFO] [1796152222.324910428] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152222.524920118] [mrpt_ekf_slam_2d]: Map building executed in 0.031ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152222.925098794] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152222.925123368] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152228.325295747] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 16
+[python3-2] Segmentos de reta: 9
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152228.924822416] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152228.924848459] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152234.324823784] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[python3-4] [INFO] [1796152234.924193541] [ekf_map_builder]: Mapa publicado. Scans integrados: 60
+[mrpt_ekf_slam_2d-3] [INFO] [1796152235.124582245] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152235.124607811] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152240.324749738] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 15
+[python3-2] Segmentos de reta: 9
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152240.925822907] [mrpt_ekf_slam_2d]: Map building executed in 0.032ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152241.324526429] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152241.324560423] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152242.724721724] [mrpt_ekf_slam_2d]: Map building executed in 0.032ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152242.924683976] [mrpt_ekf_slam_2d]: Map building executed in 0.031ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152245.724785339] [mrpt_ekf_slam_2d]: Map building executed in 0.032ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152246.124735018] [mrpt_ekf_slam_2d]: Map building executed in 0.034ms
+[python3-2] [INFO] [1796152246.324959759] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 12
+[python3-2] Segmentos de reta: 7
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152247.324452169] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152247.324477193] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152248.124703786] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152248.724872869] [mrpt_ekf_slam_2d]: Map building executed in 0.030ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152251.324792063] [mrpt_ekf_slam_2d]: Map building executed in 0.049ms
+[python3-2] [INFO] [1796152252.324653884] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 12
+[python3-2] Segmentos de reta: 6
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152253.324492125] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152253.324516046] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-4] [INFO] [1796152254.924316202] [ekf_map_builder]: Mapa publicado. Scans integrados: 80
+[python3-2] [INFO] [1796152258.324729710] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 16
+[python3-2] Segmentos de reta: 9
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152259.324565009] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 3
+[mrpt_ekf_slam_2d-3] [INFO] [1796152259.324591781] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152264.324781376] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 14
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152264.724769232] [mrpt_ekf_slam_2d]: Map building executed in 0.026ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152265.524388124] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-3] [INFO] [1796152265.524411635] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152270.325006484] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 14
+[python3-2] Segmentos de reta: 9
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152271.524577505] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-3] [INFO] [1796152271.524602416] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152273.524976911] [mrpt_ekf_slam_2d]: Map building executed in 0.031ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152274.125228696] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[python3-4] [INFO] [1796152274.924275142] [ekf_map_builder]: Mapa publicado. Scans integrados: 100
+[python3-2] [INFO] [1796152276.324919820] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152277.525723926] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-3] [INFO] [1796152277.525748853] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152277.924870762] [mrpt_ekf_slam_2d]: Map building executed in 0.038ms
+[python3-2] [INFO] [1796152282.325238931] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 16
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152283.725010076] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-3] [INFO] [1796152283.725043523] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152288.325026517] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 20
+[python3-2] Segmentos de reta: 11
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152289.725042132] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-3] [INFO] [1796152289.725073068] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152294.324904766] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 14
+[python3-2] Segmentos de reta: 11
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[python3-4] [INFO] [1796152294.924181030] [ekf_map_builder]: Mapa publicado. Scans integrados: 120
+[mrpt_ekf_slam_2d-3] [INFO] [1796152295.724821255] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-3] [INFO] [1796152295.724845846] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-3] [INFO] [1796152299.924747026] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[python3-2] [INFO] [1796152300.324776690] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 14
+[python3-2] Segmentos de reta: 8
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152301.724805104] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 6
+[mrpt_ekf_slam_2d-3] [INFO] [1796152301.724830999] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152306.324775231] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 7
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152307.724756742] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[mrpt_ekf_slam_2d-3] [INFO] [1796152307.724786231] [mrpt_ekf_slam_2d]: Map building executed in 0.033ms
+[mrpt_ekf_slam_2d-3] [INFO] [1796152307.924623508] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-2] [INFO] [1796152312.324774581] [landmark_detector]: 
+[python3-2] ========== DIAGNOSTICO ==========
+[python3-2] Agrupamentos: 18
+[python3-2] Segmentos de reta: 10
+[python3-2] Agrupamentos com 2+ retas: 0
+[python3-2] Landmarks detectados: 0
+[python3-2] =================================
+[mrpt_ekf_slam_2d-3] [INFO] [1796152313.724888874] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[mrpt_ekf_slam_2d-3] [INFO] [1796152314.124488516] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[python3-4] [INFO] [1796152314.924339826] [ekf_map_builder]: Mapa publicado. Scans integrados: 140
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [python3-4]: sending signal 'SIGINT' to process[python3-4]
+[INFO] [mrpt_ekf_slam_2d-3]: sending signal 'SIGINT' to process[mrpt_ekf_slam_2d-3]
+[INFO] [python3-2]: sending signal 'SIGINT' to process[python3-2]
+[INFO] [python3-1]: sending signal 'SIGINT' to process[python3-1]
+[mrpt_ekf_slam_2d-3] [INFO] [1796152320.286707177] [rclcpp]: signal_handler(signum=2)
+[INFO] [python3-1]: process has finished cleanly [pid 338786]
+[INFO] [python3-2]: process has finished cleanly [pid 338787]
+[INFO] [python3-4]: process has finished cleanly [pid 338789]
+[INFO] [mrpt_ekf_slam_2d-3]: process has finished cleanly [pid 338788]

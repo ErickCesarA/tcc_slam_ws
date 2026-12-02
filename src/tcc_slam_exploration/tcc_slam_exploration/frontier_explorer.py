@@ -7,6 +7,7 @@ Altera somente processamento da grade e telemetria de desempenho.
 import json
 import math
 import time
+import uuid
 from collections import deque
 
 import numpy as np
@@ -174,6 +175,12 @@ class FrontierExplorer(Node):
 
         self.event_publisher = self.create_publisher(
             String, '/exploration/events', 10)
+        self.declare_parameter('require_event_ack', False)
+        self.event_ack_required = bool(self.get_parameter('require_event_ack').value)
+        self.event_token = uuid.uuid4().hex
+        self.event_ack = False
+        self.create_subscription(String, '/exploration/events_ack', self._event_ack_callback, 10)
+
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
         qos = QoSProfile(depth=1,
@@ -194,6 +201,9 @@ class FrontierExplorer(Node):
         self.get_logger().info(
             f'Frontier Explorer V5 iniciado: ganho peso={self.information_gain_weight:.2f}, '
             f'alcance={self.information_gain_radius_m:.2f} m, raios={self.information_gain_rays}.')
+        self.event_started = False
+
+    def _publish_start(self):
         self.publish_event('EXPLORATION_STARTED', version='5.0',
                            reevaluation_enabled=self.enable_goal_reevaluation,
                            reevaluation_period_s=self.reevaluation_period_s,
@@ -543,7 +553,28 @@ class FrontierExplorer(Node):
         pose.pose.orientation.w = math.cos(yaw/2.0)
         return pose
 
+    def _event_ack_callback(self, msg):
+        if msg.data == self.event_token:
+            self.event_ack = True
+
+    def _event_ready(self):
+        if not self.event_ack_required:
+            return True
+        if self.event_publisher.get_subscription_count() < 2:
+            return False
+        if not self.event_ack:
+            msg = String()
+            msg.data = json.dumps({'event': 'EVENTS_READY_PROBE', 'timestamp': self.get_clock().now().nanoseconds / 1e9, 'token': self.event_token})
+            self.event_publisher.publish(msg)
+            return False
+        return True
+
     def exploration_cycle(self):
+        if not self.event_started:
+            if not self._event_ready():
+                return
+            self.event_started = True
+            self._publish_start()
         if self.state == 'NAVIGATING':
             self.maybe_reevaluate()
             return

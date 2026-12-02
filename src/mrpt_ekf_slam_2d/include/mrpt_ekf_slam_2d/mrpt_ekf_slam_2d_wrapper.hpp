@@ -12,6 +12,7 @@
  */
 
 #pragma once
+#include <cstdint>
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -185,6 +186,7 @@ private:
 
   // Indica se ja existe uma transformacao valida
   bool has_valid_map_to_odom_ = false;
+  std::int64_t last_scan_stamp_ns_{-1};
 
   // Temporizador de publicacao
   rclcpp::TimerBase::SharedPtr tf_timer_;

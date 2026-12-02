@@ -1,0 +1,172 @@
+[
+  {
+    "event": "ROUTE_LOADED",
+    "timestamp": 21.309,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "waypoints": 9,
+    "loop": false,
+    "route_file": "mapa_3.json"
+  },
+  {
+    "event": "ROUTE_STARTED",
+    "timestamp": 21.309,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "waypoints": 9,
+    "route_sha256": "42215a76925de12a97411486df2669130606b1e7bdd86309e6a25772361d065e"
+  },
+  {
+    "event": "GOAL_SENT",
+    "timestamp": 21.309,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 1,
+    "waypoint_index": 1,
+    "x": 0.0,
+    "y": -1.65,
+    "lap": 1
+  },
+  {
+    "event": "GOAL_ACCEPTED",
+    "timestamp": 21.312,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 1,
+    "waypoint_index": 1
+  },
+  {
+    "event": "GOAL_REACHED",
+    "timestamp": 30.102,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 1,
+    "waypoint_index": 1,
+    "x": 0.0,
+    "y": -1.65
+  },
+  {
+    "event": "GOAL_SENT",
+    "timestamp": 30.102,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 2,
+    "waypoint_index": 2,
+    "x": 1.5,
+    "y": -1.65,
+    "lap": 1
+  },
+  {
+    "event": "GOAL_ACCEPTED",
+    "timestamp": 30.104,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 2,
+    "waypoint_index": 2
+  },
+  {
+    "event": "GOAL_REACHED",
+    "timestamp": 38.303,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 2,
+    "waypoint_index": 2,
+    "x": 1.5,
+    "y": -1.65
+  },
+  {
+    "event": "GOAL_SENT",
+    "timestamp": 38.303,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 3,
+    "waypoint_index": 3,
+    "x": 3.95,
+    "y": -1.65,
+    "lap": 1
+  },
+  {
+    "event": "GOAL_ACCEPTED",
+    "timestamp": 38.305,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 3,
+    "waypoint_index": 3
+  },
+  {
+    "event": "GOAL_REACHED",
+    "timestamp": 49.105,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 3,
+    "waypoint_index": 3,
+    "x": 3.95,
+    "y": -1.65
+  },
+  {
+    "event": "GOAL_SENT",
+    "timestamp": 49.105,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 4,
+    "waypoint_index": 4,
+    "x": 3.95,
+    "y": -2.85,
+    "lap": 1
+  },
+  {
+    "event": "GOAL_ACCEPTED",
+    "timestamp": 49.107,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 4,
+    "waypoint_index": 4
+  },
+  {
+    "event": "GOAL_REACHED",
+    "timestamp": 55.737,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 4,
+    "waypoint_index": 4,
+    "x": 3.95,
+    "y": -2.85
+  },
+  {
+    "event": "GOAL_SENT",
+    "timestamp": 55.737,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 5,
+    "waypoint_index": 5,
+    "x": 3.95,
+    "y": -4.1,
+    "lap": 1
+  },
+  {
+    "event": "GOAL_ACCEPTED",
+    "timestamp": 55.739,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 5,
+    "waypoint_index": 5
+  },
+  {
+    "event": "GOAL_FAILED",
+    "timestamp": 71.418,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 5,
+    "waypoint_index": 5,
+    "reason": "Nav2 status=6, error_code=208, error_msg=GridBasedplugin failed to plan from (3.78, -2.74) [q: 0.00, 0.00, -0.77, 0.64] (yaw: -1.76) to (3.95, -4.10) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): \"Failed to create plan with tolerance of: 0.150000\""
+  },
+  {
+    "event": "ROUTE_FAILED",
+    "timestamp": 71.418,
+    "mode": "rota_fixa",
+    "map_id": 3,
+    "goal_id": 5,
+    "waypoint_index": 5,
+    "reason": "Nav2 status=6, error_code=208, error_msg=GridBasedplugin failed to plan from (3.78, -2.74) [q: 0.00, 0.00, -0.77, 0.64] (yaw: -1.76) to (3.95, -4.10) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): \"Failed to create plan with tolerance of: 0.150000\""
+  }
+]

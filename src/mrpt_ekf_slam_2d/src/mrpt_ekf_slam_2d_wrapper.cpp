@@ -241,62 +241,70 @@ void EKFslamWrapper::landmarkCallback(
   using namespace mrpt::maps;
   using namespace mrpt::obs;
 
-  // Ignorar mensagens sem landmarks.
-  if (msg->sensed_data.empty()) {
+  // Never integrate duplicate or out-of-order scans.
+  const auto scan_stamp_ns = rclcpp::Time(msg->header.stamp).nanoseconds();
+  if (scan_stamp_ns <= last_scan_stamp_ns_) {
+    RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+        "[EKF] Observacao duplicada ou fora de ordem descartada.");
+    return;
+  }
+  const bool prediction_only = msg->sensed_data.empty();
+  auto landmark = CObservationBearingRange::Create();
+
+  // Resolve the sensor pose even for the first valid observation.
+  if (landmark_poses_.find(msg->header.frame_id) == landmark_poses_.end()) {
+    updateSensorPose(msg->header.frame_id);
+  }
+  const auto sensor_pose = landmark_poses_.find(msg->header.frame_id);
+  if (sensor_pose == landmark_poses_.end()) {
     return;
   }
 
-  CObservationBearingRange::Ptr landmark = CObservationBearingRange::Create();
-
-  if (landmark_poses_.find(msg->header.frame_id) == landmark_poses_.end()) {
-    updateSensorPose(msg->header.frame_id);
+  // Never synthesize a landmark. Build an empty bearing/range observation
+  // explicitly, avoiding any assumptions in the ROS message converter.
+  if (prediction_only) {
+    landmark->timestamp = mrpt::ros2bridge::fromROS(msg->header.stamp);
+    landmark->setSensorPose(sensor_pose->second);
+    landmark->minSensorDistance = msg->min_sensor_distance;
+    landmark->maxSensorDistance = msg->max_sensor_distance;
+    landmark->sensor_std_range = msg->sensor_std_range;
+    landmark->sensor_std_yaw = msg->sensor_std_yaw;
+    landmark->sensor_std_pitch = msg->sensor_std_pitch;
   } else {
-    mrpt::poses::CPose3D pose = landmark_poses_[msg->header.frame_id];
-    mrpt_msgs_bridge::fromROS(
-                        *msg, landmark_poses_[msg->header.frame_id], *landmark);
+    mrpt_msgs_bridge::fromROS(*msg, sensor_pose->second, *landmark);
+  }
 
-    // Criar observacao odometrica
-    CObservationOdometry::Ptr odometry;
+  CObservationOdometry::Ptr odometry;
+  odometryForCallback(odometry, msg->header);
+  if (!odometry) {
+    RCLCPP_WARN_THROTTLE(
+        this->get_logger(), *this->get_clock(), 2000,
+        "[EKF] Observacao descartada: odometria indisponivel no timestamp do scan.");
+    return;
+  }
 
-    // Buscar a odometria no instante da observacao
-    odometryForCallback(odometry, msg->header);
+  sf = CSensoryFrame::Create();
+  sf->insert(landmark);
+  observation(sf, odometry);
+  timeLastUpdate_ = landmark->timestamp;
 
-    // Verificar se a odometria foi obtida corretamente
-    if (!odometry) {
-
-        RCLCPP_WARN_THROTTLE(
-            this->get_logger(),
-            *this->get_clock(),
-            2000,
-            "[EKF] Observacao descartada: "
-            "odometria indisponivel no timestamp do landmark."
-        );
-
-        return;
-    }
-
-    // Somente processar observacoes com odometria valida
-    sf = mrpt::obs::CSensoryFrame::Create();
-
-    CObservation::Ptr obs = CObservation::Ptr(landmark);
-    sf->insert(obs);
-    observation(sf, odometry);
-    timeLastUpdate_ = sf->getObservationByIndex(0)->timestamp;
-
-    tictac_.Tic();
-    mapping.processActionObservation(action, sf);
-    t_exec_ = tictac_.Tac();
-    RCLCPP_INFO(
-                        this->get_logger(), "Map building executed in %.03fms",
-                        1000.0f * t_exec_);
-    rclcpp::sleep_for(std::chrono::nanoseconds(
-                        static_cast<int64_t>(rawlog_play_delay_ * 1e9)));
-    mapping.getCurrentState(
-                        robotPose_, LMs_, LM_IDs_, fullState_, fullCov_);
+  tictac_.Tic();
+  mapping.processActionObservation(action, sf);
+  t_exec_ = tictac_.Tac();
+  last_scan_stamp_ns_ = scan_stamp_ns;
+  mapping.getCurrentState(robotPose_, LMs_, LM_IDs_, fullState_, fullCov_);
+  // Update TF before optional visualization work.
+  publishTF();
+  if (prediction_only) {
+    RCLCPP_INFO_THROTTLE(
+        this->get_logger(), *this->get_clock(), 3000,
+        "[EKF] Predicao odometrica sem landmarks.");
+  } else {
+    RCLCPP_INFO(this->get_logger(), "Map building executed in %.03fms", 1000.0f * t_exec_);
+    // rawlog_play_delay_ applies only to offline rawlog playback.
     viz_state();
     viz_dataAssociation();
     run3Dwindow();
-    publishTF();
   }
 }
 
@@ -521,7 +529,9 @@ void EKFslamWrapper::viz_state()
     if (i == 0) {
       marker.text = "robot";
     } else {
-      marker.text = std::to_string(LM_IDs_[i]);
+      const auto lm_id = LM_IDs_.find(i - 1);
+      marker.text = lm_id == LM_IDs_.end() ? std::to_string(i - 1)
+                                           : std::to_string(lm_id->second);
     }
     marker.pose.position.x = pose.x();
     marker.pose.position.y = pose.y();
@@ -542,8 +552,8 @@ void EKFslamWrapper::publishTF()
 {
   mapping.getCurrentState(robotPose_, LMs_, LM_IDs_, fullState_, fullCov_);
   
-  RCLCPP_INFO(
-    this->get_logger(),
+  RCLCPP_INFO_THROTTLE(
+    this->get_logger(), *this->get_clock(), 3000,
     "[EKF DEBUG] Landmarks estimados: %zu",
     static_cast<size_t>(LMs_.size())
   );

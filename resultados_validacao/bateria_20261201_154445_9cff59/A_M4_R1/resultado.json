@@ -1,0 +1,48 @@
+{
+  "teste": "A",
+  "mapa": 4,
+  "repeticao": 1,
+  "rota_sha256": "f41a3a6ac571a10e8c43b94af587499acee8a565565d10a9239fbe976f6ae3c9",
+  "waypoints_planejados": 11,
+  "estado": "rota_concluida",
+  "dados_validos": true,
+  "validacao_dados": "preliminar: contagens e eventos; analise temporal/TF posterior",
+  "rota_concluida": true,
+  "alinhamento_inicial": {
+    "erro_xy_m": 0.0,
+    "erro_yaw_rad": 0.0
+  },
+  "evento_terminal": {
+    "event": "ROUTE_COMPLETED",
+    "timestamp": 86.759,
+    "mode": "rota_fixa",
+    "map_id": 4,
+    "lap": 1,
+    "elapsed_sim_s": 67.918
+  },
+  "erro": null,
+  "encerramento_forcado": [
+    "navigation.log"
+  ],
+  "clock_retrocedeu": false,
+  "waypoints_alcancados": 11,
+  "mensagens": {
+    "/global_costmap/costmap": 53,
+    "/imu/data": 3726,
+    "/clock": 74515,
+    "/exploration/events": 38,
+    "/cmd_vel_smoothed": 1376,
+    "/tf": 8185,
+    "/ground_truth/odom": 4386,
+    "/tf_static": 1,
+    "/cmd_vel_nav": 896,
+    "/local_costmap/costmap": 128,
+    "/transformed_global_plan": 896,
+    "/scan": 745,
+    "/plan": 11,
+    "/cmd_vel": 1376,
+    "/odom": 3726,
+    "/map": 150
+  },
+  "duracao_sim_s": 67.918
+}

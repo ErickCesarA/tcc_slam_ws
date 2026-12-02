@@ -1,0 +1,24 @@
+COMANDO: ['ros2', 'bag', 'record', '-s', 'mcap', '-o', '/home/erick/tcc_slam_ws/resultados_validacao/bateria_20261201_154445_9cff59/D_M3_R1/bag', '--topics', '/clock', '/scan', '/odom', '/ground_truth/odom', '/imu/data', '/tf', '/tf_static', '/map', '/landmark_observations', '/data_association_viz', '/state_viz']
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796151994.064996341] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796151994.065001274] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796151994.069661620] [rosbag2_recorder]: Starting recording to '/home/erick/tcc_slam_ws/resultados_validacao/bateria_20261201_154445_9cff59/D_M3_R1/bag'
+[WARN] [1796151994.069686020] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1796151994.073401062] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796151994.075854757] [rosbag2_recorder]: Subscribed to topic '/state_viz'
+[INFO] [1796151994.076771161] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796151994.078140093] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796151994.079523464] [rosbag2_recorder]: Subscribed to topic '/landmark_observations'
+[INFO] [1796151994.080081641] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796151994.080627160] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1796151994.081136657] [rosbag2_recorder]: Subscribed to topic '/data_association_viz'
+[INFO] [1796151994.081576334] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796151994.081966219] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[INFO] [1796151994.082828307] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1796151994.082888574] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796151994.082893086] [rosbag2_recorder]: Recording...
+[INFO] [1796151994.082915333] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796151994.082935892] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796151994.082938762] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796152164.001147346] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796152164.005025374] [rosbag2_recorder]: Recording stopped
+[INFO] [1796152164.005509464] [rosbag2_recorder]: Event publisher thread: Exited

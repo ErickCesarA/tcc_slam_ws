@@ -1,0 +1,30 @@
+COMANDO: ['ros2', 'bag', 'record', '-s', 'mcap', '-o', '/home/erick/tcc_slam_ws/resultados_validacao/bateria_20261201_154445_9cff59/C_M3_R1/bag', '--topics', '/clock', '/scan', '/odom', '/ground_truth/odom', '/imu/data', '/tf', '/tf_static', '/map', '/cmd_vel', '/cmd_vel_nav', '/cmd_vel_smoothed', '/plan', '/global_costmap/costmap', '/local_costmap/costmap', '/transformed_global_plan', '/exploration/events']
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796151564.554839146] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796151564.554846878] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796151564.565278908] [rosbag2_recorder]: Starting recording to '/home/erick/tcc_slam_ws/resultados_validacao/bateria_20261201_154445_9cff59/C_M3_R1/bag'
+[WARN] [1796151564.565326917] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1796151564.567097534] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796151564.567133777] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796151564.567135072] [rosbag2_recorder]: Recording...
+[INFO] [1796151564.683434782] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[INFO] [1796151565.125820350] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1796151565.127278370] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1796151565.129942995] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796151565.136755639] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1796151565.238959196] [rosbag2_recorder]: Subscribed to topic '/exploration/events'
+[INFO] [1796151565.949221717] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1796151565.952150008] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796151565.955231776] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796151565.957144766] [rosbag2_recorder]: Subscribed to topic '/local_costmap/costmap'
+[INFO] [1796151565.958143026] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796151565.959350435] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1796151565.960208353] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1796151565.961014776] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796151565.961791398] [rosbag2_recorder]: Subscribed to topic '/transformed_global_plan'
+[INFO] [1796151566.063889875] [rosbag2_recorder]: Subscribed to topic '/global_costmap/costmap'
+[INFO] [1796151566.063940455] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796151566.063946545] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796151653.216746843] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796151653.223243418] [rosbag2_recorder]: Recording stopped
+[WARN] [1796151653.223274392] [rosbag2_recorder]: Number of messages lost on the transport layer: 273
+[INFO] [1796151653.224133470] [rosbag2_recorder]: Event publisher thread: Exited

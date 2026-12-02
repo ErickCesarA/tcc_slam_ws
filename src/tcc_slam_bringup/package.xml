@@ -20,7 +20,8 @@
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>xacro</exec_depend>
 
-  <!-- SLAM -->
+  <!-- SLAM / perfil adverso -->
+  <exec_depend>tcc_slam_uncertainty</exec_depend>
 
   <!-- Navegação autônoma -->
   <exec_depend>nav2_bringup</exec_depend>
