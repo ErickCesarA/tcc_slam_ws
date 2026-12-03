@@ -1,77 +1,58 @@
-# ============================================
-# ROS 2 - ARQUIVOS GERADOS PELO COLCON
-# ============================================
+# Dados experimentais
+bags/
+rosbags/
+results/
+resultados/
+experimentos/
+exp_[0-9]*/
+all_exp/
 
+# Resultados de analises e comparacoes
+analises/
+comparacoes/
+comparacoes_*/
+auditorias_analise/
+backup_resultados/
+resultados_parciais/
+
+# Resultados de validacoes
+resultados_validacao/
+validacao_sensorial.json
+
+# Capturas e diagramas gerados
+diagramas_tcc/
+captura_exp/
+captura_*/
+
+# Registros historicos dos experimentos
+correspondencia_manifestos.csv
+manifest.json
+metadata.yaml
+
+# Dados gravados
+*.db3
+*.db3-shm
+*.db3-wal
+*.mcap
+*.bag
+*.rawlog
+
+# Documentos e arquivos compactados
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Compilacao e arquivos temporarios
 build/
 install/
 log/
-
-# ============================================
-# PYTHON
-# ============================================
-
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-
-.pytest_cache/
-.mypy_cache/
-
-.venv/
-venv/
-env/
-
-# ============================================
-# ROS 2 - BAG FILES
-# ============================================
-
-bags/
-
-#*.db3
-#*.mcap
-#*.db3-shm
-#*.db3-wal
-
-# ============================================
-# ARQUIVOS TEMPORARIOS
-# ============================================
-
-*.tmp
-*.temp
-*.bak
-*~
-
-# ============================================
-# EDITORES
-# ============================================
-
-.vscode/
-.idea/
-
-# ============================================
-# SISTEMA OPERACIONAL
-# ============================================
-
-.DS_Store
-Thumbs.db
-
-# ============================================
-# SEGREDOS E CREDENCIAIS
-# ============================================
-
-.env
-.env.*
-!.env.example
-
-*.pem
-*.key
-
-# Resultados e diagnósticos gerados automaticamente (dados científicos fora do Git)
-results/
 logs/
 backups/
-*.backup
-*.backup_*
-# Arquivos locais de depuração
-monitor_ekf_tf.log
+__pycache__/
+*.pyc
+*.log
+*.bak
+*.tmp

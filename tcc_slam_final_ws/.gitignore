@@ -1,0 +1,48 @@
+# Colcon / ROS 2 (rebuild from source)
+/build/
+/install/
+/log/
+
+# Experimental data and operational artifacts (keep local backups)
+/bags/
+/results/
+/logs/
+/backups/
+/diagramas_tcc/
+/resultados_validacao/
+*.mcap
+*.db3
+*.db3-shm
+*.db3-wal
+*.log
+
+# Python / tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors / OS / temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.bak
+*.backup
+*.backup_*
+*~
+
+# Credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
