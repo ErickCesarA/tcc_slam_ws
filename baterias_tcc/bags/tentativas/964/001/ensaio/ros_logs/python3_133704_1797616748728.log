@@ -1,0 +1,6 @@
+[INFO] [1797616748.770909379] [readiness_monitor_pre_slam]: Monitor iniciado: pre_slam
+[INFO] [1797616749.765225459] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797616750.764744667] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797616751.764754536] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797616752.764754180] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797616753.765151884] [readiness_monitor_pre_slam]: Todas as condições foram atendidas.

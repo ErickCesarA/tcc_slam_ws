@@ -1,0 +1,6 @@
+[INFO] [1797614743.915861341] [readiness_monitor_pre_nav]: Monitor iniciado: pre_nav
+[INFO] [1797614744.910441588] [readiness_monitor_pre_nav]: Aguardando: clock, publicadores_sensores, scan, odom, tf_odom_lidar, tf_map_base
+[INFO] [1797614745.910296709] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797614746.910304560] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797614747.910302171] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797614748.910570294] [readiness_monitor_pre_nav]: Todas as condições foram atendidas.

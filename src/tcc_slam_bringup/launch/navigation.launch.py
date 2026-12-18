@@ -219,7 +219,7 @@ def generate_launch_description():
         parameters=[{
             "use_sim_time": use_sim_time,
             "autostart": ParameterValue(LaunchConfiguration("autostart_nav2"), value_type=bool),
-            "bond_timeout": 15.0,
+            "bond_timeout": 30.0,
             "node_names": [
                 "controller_server",
                 "smoother_server",

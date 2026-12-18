@@ -1,0 +1,91 @@
+{
+  "event_count": 26,
+  "infra_fresh": true,
+  "lifecycle_managers": [
+    "lifecycle_manager_navigation"
+  ],
+  "nav_actions_ready": true,
+  "nav_states": {
+    "behavior_server": "active",
+    "bt_navigator": "active",
+    "collision_monitor": "active",
+    "controller_server": "active",
+    "planner_server": "active",
+    "route_server": "active",
+    "smoother_server": "active",
+    "velocity_smoother": "active",
+    "waypoint_follower": "active"
+  },
+  "nav_velocity_chain": {
+    "/cmd_vel": true,
+    "/cmd_vel_nav": true,
+    "/cmd_vel_smoothed": true
+  },
+  "nav_velocity_endpoints": {
+    "/cmd_vel": {
+      "publishers": [
+        "collision_monitor"
+      ],
+      "subscribers": [
+        "rosbag2_recorder",
+        "sensor_bridge"
+      ]
+    },
+    "/cmd_vel_nav": {
+      "publishers": [
+        "behavior_server",
+        "controller_server"
+      ],
+      "subscribers": [
+        "rosbag2_recorder",
+        "velocity_smoother"
+      ]
+    },
+    "/cmd_vel_smoothed": {
+      "publishers": [
+        "velocity_smoother"
+      ],
+      "subscribers": [
+        "collision_monitor",
+        "rosbag2_recorder"
+      ]
+    }
+  },
+  "nodes": [
+    "rosbag2_recorder",
+    "monitor_experimento",
+    "controller_server",
+    "local_costmap",
+    "transform_listener_impl_633564536150",
+    "smoother_server",
+    "planner_server",
+    "global_costmap",
+    "transform_listener_impl_5f63cbb306a0",
+    "route_server",
+    "frontier_explorer",
+    "behavior_server",
+    "bt_navigator",
+    "bt_navigator_navigate_to_pose_rclcpp_node",
+    "bt_navigator_navigate_through_poses_rclcpp_node",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor",
+    "docking_server",
+    "following_server",
+    "lifecycle_manager_navigation",
+    "robot_state_publisher",
+    "sensor_bridge",
+    "tf_bridge",
+    "sensor_uncertainty",
+    "ground_truth_odom",
+    "landmark_detector",
+    "mrpt_ekf_slam_2d",
+    "transform_listener_impl_593fcd521f50",
+    "ekf_map_builder"
+  ],
+  "phase": "motion",
+  "recorder": true,
+  "sim_s": 86.793,
+  "start_sim_s": 42.0,
+  "wall_monotonic": 23495.007574691
+}

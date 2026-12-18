@@ -1,0 +1,20 @@
+[INFO] [1797627736.835479604] [collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627742.225541131] [collision_monitor]: Configuring
+[INFO] [1797627742.229936790] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1797627742.246509286] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1797627742.246593401] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1797627742.246725192] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[INFO] [1797627742.258136445] [collision_monitor]: Collision monitor is enabled at startup.
+[INFO] [1797627744.702565483] [collision_monitor]: Activating
+[INFO] [1797627744.702616307] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1797627846.292964166] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797627846.293035782] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1797627846.293101002] [collision_monitor]: Deactivating
+[INFO] [1797627846.293133708] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1797627846.393875836] [collision_monitor]: Cleaning up
+[INFO] [1797627846.395195075] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[INFO] [1797627846.395239916] [collision_monitor]: [scan]: Destroying Scan
+[INFO] [1797627846.399077558] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

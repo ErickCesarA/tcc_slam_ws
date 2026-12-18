@@ -1,0 +1,20 @@
+{
+  "directory": "/home/erick/tcc_slam_ws/baterias_tcc/bags_validacao/execucoes/exp_1025_mtd_ekf_time_45_map_1_perfil_adverso/repeticao_01_exp_1025/execucao_001/ensaio",
+  "trial": {
+    "duracao": 45.0,
+    "goal_timeout_sim_s": 60.0,
+    "grupo": "exp_1025_mtd_ekf_time_45_map_1_perfil_adverso",
+    "id": 1025,
+    "id_canonico": 125,
+    "id_nominal": 925,
+    "incertezas": "sim",
+    "mapa": 1,
+    "metodo": "ekf",
+    "movimentacao": "fronteiras",
+    "ordem": 2,
+    "pasta": "exp_1025_mtd_ekf_time_45_map_1_perfil_adverso/repeticao_01_exp_1025",
+    "repeticao": 1,
+    "route_timeout_sim_s": 300.0,
+    "seed": 1020232832
+  }
+}

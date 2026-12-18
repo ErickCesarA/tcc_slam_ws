@@ -1,0 +1,23 @@
+{
+  "alinhamento": "SE2 inicial; SLAM/odom pareadas",
+  "bateria": "bags",
+  "cobertura_min_pct": 95,
+  "fingerprint_aquisicao": "128a0a6eb0842cf4b4012b063c510dfb4b86bb23127d1946f264d66b8cb7c49d",
+  "git_head_analise": "b57a66fbc73a107993de4fa218fd7cb516623522",
+  "git_head_aquisicao": "b57a66fbc73a107993de4fa218fd7cb516623522",
+  "grade_hz": 5,
+  "lacuna_max_s": 0.5,
+  "modo": "piloto",
+  "plano_sha256": "5409939025a8cf230d997ee063a7096b77155d77c7e9c0fd4e4afc76579769e4",
+  "sha256_codigo_analise": {
+    "analisar_bateria_oficial.py": "b42631148eef391a2eb90602c18c512dc315a4e152687c7a7f1319e565fba595",
+    "comparar_bateria_oficial.py": "95ac53fd3f94ed8ec52da7bb2397bd51893ee3985eb2057056d1ba1c6478cfec",
+    "src/tcc_slam_analysis/tcc_slam_analysis/analisar_experimento.py": "a6c6655ffb2a69f906f6b95506a1883a200b9d221487b5737af206888bfb2896",
+    "src/tcc_slam_analysis/tcc_slam_analysis/analise_protocolo_oficial.py": "52ed419bd7a6bd9ddde65b6b87e29fae2987c4c92191cab54f157acc4d626122",
+    "src/tcc_slam_analysis/tcc_slam_analysis/avaliacao_geometrica_tcc.py": "966752c94b39a36360a2e190a0f594c1c62a47724e9451a0428ee2808b20b825",
+    "src/tcc_slam_analysis/tcc_slam_analysis/integrar_geometria_tcc.py": "73031739a763410ac1ba2e1872e27defe68fb5df2035b2dbfe08ccb26bab9fb6",
+    "validar_incertezas.py": "80fe6e6754d50d9ec02d3d57e7c21c8e8184077bfa71066edf547fdb848e592e"
+  },
+  "total": 12,
+  "versao": "analise_oficial_v1"
+}

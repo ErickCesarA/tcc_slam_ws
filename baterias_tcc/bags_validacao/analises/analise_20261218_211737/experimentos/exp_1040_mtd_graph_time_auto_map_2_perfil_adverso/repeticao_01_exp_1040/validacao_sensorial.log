@@ -1,0 +1,10 @@
+/home/erick/tcc_slam_ws/validar_incertezas.py:204: DeprecationWarning: Use read_next_ext() which returns both send and receive timestamps instead of just receive timestamp.
+  topic,raw,_=r.read_next(); msg=deserialize_message(raw,classes[topic])
+Traceback (most recent call last):
+  File "/home/erick/tcc_slam_ws/validar_incertezas.py", line 228, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ~~~~^^
+  File "/home/erick/tcc_slam_ws/validar_incertezas.py", line 204, in main
+    topic,raw,_=r.read_next(); msg=deserialize_message(raw,classes[topic])
+                                                           ~~~~~~~^^^^^^^
+KeyError: '/navigate_to_pose/_action/status'

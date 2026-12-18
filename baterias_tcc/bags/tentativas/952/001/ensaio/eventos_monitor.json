@@ -1,0 +1,59 @@
+{
+  "eventos": [
+    {
+      "event": "ROUTE_LOADED",
+      "loop": false,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "route_file": "mapa_2.json",
+      "timestamp": 32.0,
+      "waypoints": 8
+    },
+    {
+      "event": "ROUTE_STARTED",
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "route_sha256": "874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807",
+      "timestamp": 32.0,
+      "waypoints": 8
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 1,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 32.0,
+      "waypoint_index": 1,
+      "x": 0.0,
+      "y": -1.0
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 32.002,
+      "waypoint_index": 1
+    },
+    {
+      "event": "GOAL_FAILED",
+      "goal_id": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "reason": "Nav2 status=6, error_code=207, error_msg=GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): \"Costmap timed out waiting for update\"",
+      "timestamp": 50.502,
+      "waypoint_index": 1
+    },
+    {
+      "event": "ROUTE_FAILED",
+      "goal_id": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "reason": "Nav2 status=6, error_code=207, error_msg=GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): \"Costmap timed out waiting for update\"",
+      "timestamp": 50.502,
+      "waypoint_index": 1
+    }
+  ],
+  "versao": 1
+}

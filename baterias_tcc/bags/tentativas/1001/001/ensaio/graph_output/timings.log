@@ -1,0 +1,16 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,17:23:36.057466
+################################################################################
+
+------------------ CGraphSlamEngine: MRPT CTimeLogger report ------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+Visuals                                    4453  40.0ns 603.1ns   5.4us   2.7ms
+dijkstra_nodes_estimation                   109   5.6us 474.3us   1.2ms  51.7ms
+edge_registrar                             4453  53.0ns 577.7us  52.4ms   2.6 s
+node_registrar                             4453 109.0ns   3.4us  20.6us  15.1ms
+optimizer                                  4453  36.0ns  50.8us  23.6ms 226.0ms
+proc_time                                  4453 848.0ns 649.6us  64.7ms   2.9 s
+------------------ CGraphSlamEngine: MRPT CTimeLogger report ------------------

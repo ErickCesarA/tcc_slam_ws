@@ -1,0 +1,152 @@
+{
+  "avisos": [],
+  "bag_files": [
+    {
+      "bytes": 100436230,
+      "name": "0_ground_truth_2026_12_18-18_13_34.mcap"
+    }
+  ],
+  "category": "ok",
+  "checks": {
+    "bootstrap_comum": true,
+    "clock_cobertura": true,
+    "clock_sem_reset": true,
+    "cobertura_/ground_truth/odom": true,
+    "cobertura_/imu/data": true,
+    "cobertura_/odom": true,
+    "cobertura_/raw/imu/data": true,
+    "cobertura_/raw/odom": true,
+    "cobertura_/raw/scan": true,
+    "cobertura_/scan": true,
+    "cobertura_/tf_odom": true,
+    "evento_inicio": true,
+    "evento_terminal": true,
+    "mapa_presente": true,
+    "pareamento_/odom__/tf_odom": true,
+    "pareamento_/raw/imu/data__/imu/data": true,
+    "pareamento_/raw/odom__/odom": true,
+    "pareamento_/raw/scan__/scan": true,
+    "status_sensorial": true,
+    "tf_odom_sem_duplicatas": true,
+    "tf_static": true
+  },
+  "details": {
+    "/ground_truth/odom": {
+      "covered": true,
+      "hz": 58.837227353877196,
+      "max_gap_s": 0.019,
+      "n": 7639,
+      "ok": true
+    },
+    "/imu/data": {
+      "covered": true,
+      "hz": 49.99611891640146,
+      "max_gap_s": 0.02,
+      "n": 6491,
+      "ok": true
+    },
+    "/odom": {
+      "covered": true,
+      "hz": 49.99611891640146,
+      "max_gap_s": 0.02,
+      "n": 6491,
+      "ok": true
+    },
+    "/odom__/tf_odom": {
+      "paired": 6441,
+      "ratio": 1.0
+    },
+    "/raw/imu/data": {
+      "covered": true,
+      "hz": 49.99611891640146,
+      "max_gap_s": 0.02,
+      "n": 6491,
+      "ok": true
+    },
+    "/raw/imu/data__/imu/data": {
+      "paired": 6441,
+      "ratio": 1.0
+    },
+    "/raw/odom": {
+      "covered": true,
+      "hz": 49.99611891640146,
+      "max_gap_s": 0.02,
+      "n": 6491,
+      "ok": true
+    },
+    "/raw/odom__/odom": {
+      "paired": 6441,
+      "ratio": 1.0
+    },
+    "/raw/scan": {
+      "covered": true,
+      "hz": 9.997671349840875,
+      "max_gap_s": 0.1,
+      "n": 1298,
+      "ok": true
+    },
+    "/raw/scan__/scan": {
+      "paired": 1288,
+      "ratio": 1.0
+    },
+    "/scan": {
+      "covered": true,
+      "hz": 9.997671349840875,
+      "max_gap_s": 0.1,
+      "n": 1298,
+      "ok": true
+    },
+    "/tf_odom": {
+      "covered": true,
+      "hz": 49.99611891640146,
+      "max_gap_s": 0.02,
+      "n": 6491,
+      "ok": true
+    }
+  },
+  "failed": [],
+  "intervalo_auditado_s": [
+    6.401,
+    135.231
+  ],
+  "metadata_sha256": "af4a9a49fe8e6e84cae2bc17557f4ff30229a2e1f1be55243f36fae09c7677c0",
+  "odom_tf_numerico": true,
+  "perfil_efetivo_ok": true,
+  "reason": "integridade minima verificada",
+  "status": "ok",
+  "status_sensorial_registros": 136,
+  "topic_counts": {
+    "/clock": 136718,
+    "/cmd_vel": 2017,
+    "/cmd_vel_nav": 1760,
+    "/cmd_vel_smoothed": 1882,
+    "/compute_path_to_pose/_action/status": 134,
+    "/data_association_viz": 23,
+    "/ekf/map_builder_status": 266,
+    "/ekf/pose_at_update": 1317,
+    "/exploration/events": 16,
+    "/exploration/events_ack": 1,
+    "/global_costmap/costmap": 76,
+    "/ground_truth/odom": 8046,
+    "/imu/data": 6835,
+    "/landmark_observations": 1306,
+    "/local_costmap/costmap": 179,
+    "/map": 264,
+    "/navigate_to_pose/_action/feedback": 9868,
+    "/navigate_to_pose/_action/status": 8,
+    "/odom": 6834,
+    "/parameter_events": 835,
+    "/plan": 58,
+    "/raw/imu/data": 6835,
+    "/raw/odom": 6834,
+    "/raw/scan": 1368,
+    "/raw/tf": 6834,
+    "/rosout": 802,
+    "/scan": 1368,
+    "/sensor_uncertainty/status": 136,
+    "/state_viz": 23,
+    "/tf": 9472,
+    "/tf_static": 1
+  },
+  "topicos_bootstrap_ok": true
+}

@@ -1,0 +1,6 @@
+[INFO] [1797627712.841869486] [readiness_monitor_pre_slam]: Monitor iniciado: pre_slam
+[INFO] [1797627713.836697833] [readiness_monitor_pre_slam]: Aguardando: clock, publicadores_sensores, scan, odom, tf_odom_lidar
+[INFO] [1797627714.836610816] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797627715.836568887] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797627716.836982828] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [1797627717.836661276] [readiness_monitor_pre_slam]: Todas as condições foram atendidas.

@@ -1,0 +1,122 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,21:50:56.564213
+################################################################################
+
+Levenberg Marquardt Optimization Summary: 
+################################################################################
+
+
+--------------------- CLevMarqGSO: MRPT CTimeLogger report ----------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+CLevMarqGSO::_optimizeGraph                  98 141.5us 572.2us   1.2ms  56.1ms
+--------------------- CLevMarqGSO: MRPT CTimeLogger report ----------------------
+
+
+[18:49:35.2648|DEBUG|CLevMarqGSO] Initialized time, output logger instances.
+[18:49:35.2655|DEBUG|CLevMarqGSO] Fetched the graph pointer successfully
+[18:49:35.2655|DEBUG|CLevMarqGSO] Fetched the CCRiticalSection successfully
+[18:49:35.2659|DEBUG|CLevMarqGSO] Loading corresponding parameters
+[18:49:35.2661|DEBUG|CLevMarqGSO] Successfully loaded Params. 
+[18:49:44.8097|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000181s
+[18:49:46.0703|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000138s
+[18:49:47.3319|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000169s
+[18:50:11.1174|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000164s
+[18:50:11.5579|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000191s
+[18:50:11.9617|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000304s
+[18:50:12.3210|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000240s
+[18:50:12.6792|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000273s
+[18:50:13.0427|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000331s
+[18:50:13.4056|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000313s
+[18:50:13.9041|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000337s
+[18:50:14.3860|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000419s
+[18:50:14.8247|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000483s
+[18:50:15.2641|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000657s
+[18:50:15.7072|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000681s
+[18:50:16.1514|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000794s
+[18:50:16.5878|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000808s
+[18:50:17.0281|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000659s
+[18:50:17.4697|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000742s
+[18:50:17.9107|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000785s
+[18:50:18.3534|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000523s
+[18:50:18.7906|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000710s
+[18:50:19.2352|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000539s
+[18:50:19.6747|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000633s
+[18:50:20.1361|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000604s
+[18:50:20.5958|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000529s
+[18:50:21.0186|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000430s
+[18:50:21.4418|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000582s
+[18:50:21.8563|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000429s
+[18:50:22.3013|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000492s
+[18:50:22.7317|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000531s
+[18:50:23.1710|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000536s
+[18:50:23.6116|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000480s
+[18:50:24.0719|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000638s
+[18:50:24.5302|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000437s
+[18:50:24.9708|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000582s
+[18:50:25.3878|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000441s
+[18:50:25.8065|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000368s
+[18:50:26.2271|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000409s
+[18:50:26.6452|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000435s
+[18:50:27.0872|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000438s
+[18:50:27.5257|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000484s
+[18:50:27.9473|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000475s
+[18:50:28.3677|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000519s
+[18:50:28.8069|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000532s
+[18:50:29.2259|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000485s
+[18:50:29.6468|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000602s
+[18:50:30.0699|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000455s
+[18:50:30.5080|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000504s
+[18:50:30.9866|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000445s
+[18:50:31.6275|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000396s
+[18:50:33.3138|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000558s
+[18:50:33.7884|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000474s
+[18:50:34.2143|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000708s
+[18:50:34.6719|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000707s
+[18:50:35.1717|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000714s
+[18:50:35.6152|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000599s
+[18:50:36.0549|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000757s
+[18:50:36.4932|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000924s
+[18:50:36.9178|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000875s
+[18:50:37.3586|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001074s
+[18:50:37.8184|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001070s
+[18:50:38.2580|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001240s
+[18:50:38.6992|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000630s
+[18:50:39.1403|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000618s
+[18:50:39.5991|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000614s
+[18:50:40.0412|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000516s
+[18:50:40.4841|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000584s
+[18:50:40.9220|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000600s
+[18:50:41.3627|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000575s
+[18:50:41.8112|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000641s
+[18:50:42.2440|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000614s
+[18:50:42.7021|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000641s
+[18:50:43.1331|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000647s
+[18:50:43.5918|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000817s
+[18:50:44.0274|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000615s
+[18:50:44.4684|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000711s
+[18:50:44.8877|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000585s
+[18:50:45.3094|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000916s
+[18:50:45.7291|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000733s
+[18:50:46.1487|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000646s
+[18:50:46.5883|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000600s
+[18:50:47.1287|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000581s
+[18:50:49.3714|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000612s
+[18:50:49.9480|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000695s
+[18:50:50.3922|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000738s
+[18:50:50.8099|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000553s
+[18:50:51.2502|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000518s
+[18:50:51.6901|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000617s
+[18:50:52.1106|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000516s
+[18:50:52.5350|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000518s
+[18:50:52.9718|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000681s
+[18:50:53.4133|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000651s
+[18:50:53.8501|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000529s
+[18:50:54.2897|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000505s
+[18:50:54.7304|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000453s
+[18:50:55.1730|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000510s
+[18:50:55.6713|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000445s
+
+

@@ -1,0 +1,148 @@
+{
+  "avisos": [],
+  "bag_files": [
+    {
+      "bytes": 156581752,
+      "name": "0_ground_truth_2026_12_18-17_55_37.mcap"
+    }
+  ],
+  "category": "ok",
+  "checks": {
+    "bootstrap_comum": true,
+    "clock_cobertura": true,
+    "clock_sem_reset": true,
+    "cobertura_/ground_truth/odom": true,
+    "cobertura_/imu/data": true,
+    "cobertura_/odom": true,
+    "cobertura_/raw/imu/data": true,
+    "cobertura_/raw/odom": true,
+    "cobertura_/raw/scan": true,
+    "cobertura_/scan": true,
+    "cobertura_/tf_odom": true,
+    "evento_inicio": true,
+    "mapa_presente": true,
+    "pareamento_/odom__/tf_odom": true,
+    "pareamento_/raw/imu/data__/imu/data": true,
+    "pareamento_/raw/odom__/odom": true,
+    "pareamento_/raw/scan__/scan": true,
+    "status_sensorial": true,
+    "tf_odom_sem_duplicatas": true,
+    "tf_static": true
+  },
+  "details": {
+    "/ground_truth/odom": {
+      "covered": true,
+      "hz": 58.84311610127728,
+      "max_gap_s": 0.019,
+      "n": 4476,
+      "ok": true
+    },
+    "/imu/data": {
+      "covered": true,
+      "hz": 50.01265300142513,
+      "max_gap_s": 0.02,
+      "n": 3805,
+      "ok": true
+    },
+    "/odom": {
+      "covered": true,
+      "hz": 50.01265300142513,
+      "max_gap_s": 0.02,
+      "n": 3805,
+      "ok": true
+    },
+    "/odom__/tf_odom": {
+      "paired": 3755,
+      "ratio": 1.0
+    },
+    "/raw/imu/data": {
+      "covered": true,
+      "hz": 50.01265300142513,
+      "max_gap_s": 0.02,
+      "n": 3805,
+      "ok": true
+    },
+    "/raw/imu/data__/imu/data": {
+      "paired": 3755,
+      "ratio": 1.0
+    },
+    "/raw/odom": {
+      "covered": true,
+      "hz": 50.01265300142513,
+      "max_gap_s": 0.02,
+      "n": 3805,
+      "ok": true
+    },
+    "/raw/odom__/odom": {
+      "paired": 3755,
+      "ratio": 1.0
+    },
+    "/raw/scan": {
+      "covered": true,
+      "hz": 10.002530600285025,
+      "max_gap_s": 0.1,
+      "n": 761,
+      "ok": true
+    },
+    "/raw/scan__/scan": {
+      "paired": 751,
+      "ratio": 1.0
+    },
+    "/scan": {
+      "covered": true,
+      "hz": 10.002530600285025,
+      "max_gap_s": 0.1,
+      "n": 761,
+      "ok": true
+    },
+    "/tf_odom": {
+      "covered": true,
+      "hz": 50.01265300142513,
+      "max_gap_s": 0.02,
+      "n": 3805,
+      "ok": true
+    }
+  },
+  "failed": [],
+  "intervalo_auditado_s": [
+    5.9190000000000005,
+    81.0
+  ],
+  "metadata_sha256": "35163d2b0eb0f636cb39e9f1439010c12a0e8d7f901e5dea252d5260be7fd1e1",
+  "odom_tf_numerico": true,
+  "perfil_efetivo_ok": true,
+  "reason": "integridade minima verificada",
+  "status": "ok",
+  "status_sensorial_registros": 87,
+  "topic_counts": {
+    "/clock": 81507,
+    "/cmd_vel": 135,
+    "/cmd_vel_nav": 0,
+    "/cmd_vel_smoothed": 0,
+    "/compute_path_to_pose/_action/status": 0,
+    "/exploration/events": 6,
+    "/exploration/events_ack": 1,
+    "/global_costmap/costmap": 37,
+    "/ground_truth/odom": 4797,
+    "/imu/data": 4075,
+    "/local_costmap/costmap": 92,
+    "/map": 776,
+    "/navigate_to_pose/_action/feedback": 0,
+    "/navigate_to_pose/_action/status": 0,
+    "/odom": 4074,
+    "/parameter_events": 826,
+    "/particlecloud": 776,
+    "/plan": 0,
+    "/raw/imu/data": 4075,
+    "/raw/odom": 4074,
+    "/raw/scan": 816,
+    "/raw/tf": 4074,
+    "/rbpf/pose_at_update": 776,
+    "/rosout": 1102,
+    "/scan": 816,
+    "/sensor_uncertainty/status": 87,
+    "/tf": 4850,
+    "/tf_static": 1
+  },
+  "topicos_bootstrap_ok": true
+}

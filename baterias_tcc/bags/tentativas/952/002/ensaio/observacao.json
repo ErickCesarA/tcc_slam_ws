@@ -1,0 +1,84 @@
+{
+  "classificacao": "inconclusivo",
+  "eventos_monitor_quantidade": 0,
+  "fase": "startup",
+  "fim_previsto_simulado_s": null,
+  "infra_fresh_final": true,
+  "inicio_simulado_s": null,
+  "motivo": "Nav2 nao ativo dentro do limite real; estados={'controller_server': 'inactive', 'smoother_server': 'unconfigured', 'planner_server': 'unconfigured', 'route_server': 'unconfigured', 'behavior_server': 'unconfigured', 'velocity_smoother': 'unconfigured', 'collision_monitor': 'unconfigured', 'bt_navigator': 'unconfigured', 'waypoint_follower': 'unconfigured'}, actions=False, cmd_vel={'/cmd_vel_nav': False, '/cmd_vel_smoothed': False, '/cmd_vel': False}",
+  "status_sensorial_final": {
+    "count": {
+      "duplicates": 0,
+      "imu": 5649,
+      "odom": 5649,
+      "scan": 1130,
+      "tf_other": 0,
+      "tf_raw_odom": 5649
+    },
+    "first_stamp_s": {
+      "imu": 0.035,
+      "odom": 0.037000000000000005,
+      "scan": 0.036000000000000004
+    },
+    "imu_bias_rad_s": null,
+    "imu_origin_s": null,
+    "imu_phases": null,
+    "invalid_ranges": "unknown_nan",
+    "last_stamp_s": {
+      "imu": 112.98,
+      "odom": 112.997,
+      "scan": 112.9
+    },
+    "lidar": {
+      "attenuated": 0,
+      "dropout": 0,
+      "eligible": 0,
+      "noise_n": 0,
+      "noise_sq_sum": 0.0,
+      "noise_sum": 0.0,
+      "out_of_range": 0,
+      "scans": 0
+    },
+    "max_callback_ms": {
+      "imu": 0.5579990011028713,
+      "odom": 1.748478000081377,
+      "scan": 0.8294800009025494
+    },
+    "mode": "nominal",
+    "profile": {
+      "imu": {
+        "acceleration_amplitude_m_s2": 0.3,
+        "acceleration_noise_std_m_s2": 0.1,
+        "angular_amplitude_rad_s": 0.03,
+        "angular_bias_std_rad_s": 0.005,
+        "angular_noise_std_rad_s": 0.01,
+        "vibration_frequency_hz": 15.0
+      },
+      "lidar": {
+        "dropout_probability": 0.05,
+        "effective_range_factor": 0.8,
+        "range_noise_std_m": 0.03
+      },
+      "odometry": {
+        "slip_duration_max_s": 2.0,
+        "slip_duration_min_s": 1.0,
+        "slip_max": 0.25,
+        "slip_mean_interval_s": 20.0,
+        "slip_min": 0.15,
+        "wheel_scale_bias": 0.05,
+        "wheel_scale_std": 0.02,
+        "wheel_separation_m": 0.32
+      },
+      "versao": "adverso_v1"
+    },
+    "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+    "relay_version": "common_v2",
+    "seed": 277989610,
+    "slip_events": [],
+    "wheel_scale_R_L": [
+      1.0,
+      1.0
+    ]
+  },
+  "ultimo_clock_s": 113.424
+}

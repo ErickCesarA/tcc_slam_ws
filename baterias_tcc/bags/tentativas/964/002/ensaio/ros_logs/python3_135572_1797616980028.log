@@ -1,0 +1,19 @@
+[INFO] [1797616980.088890128] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1797616981.820796585] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1797616982.482278715] [fixed_route_runner]: Aguardando confirmacao de eventos...
+[INFO] [1797616982.808658947] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1797616982.809018923] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1797616982.809686294] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1797616982.810446513] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1797617005.443414905] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0}
+[INFO] [1797617005.444130091] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0, 'lap': 1}
+[INFO] [1797617005.445104538] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 2, 'waypoint_index': 2}
+[INFO] [1797617019.286329029] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0}
+[INFO] [1797617019.287167305] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65, 'lap': 1}
+[INFO] [1797617019.287912045] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 3, 'waypoint_index': 3}
+[INFO] [1797617031.330313763] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65}
+[INFO] [1797617031.331026287] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65, 'lap': 1}
+[INFO] [1797617031.331822393] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1797617091.827616699] [fixed_route_runner]: Evento: GOAL_TIMEOUT | {'goal_id': 4, 'waypoint_index': 4, 'reason': 'goal_timeout'}
+[INFO] [1797617091.846621471] [fixed_route_runner]: Evento: ROUTE_FAILED | {'goal_id': 4, 'waypoint_index': 4, 'reason': 'goal_timeout; status terminal=5'}
+[ERROR] [1797617091.846826558] [fixed_route_runner]: goal_timeout; status terminal=5

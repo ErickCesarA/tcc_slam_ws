@@ -1,0 +1,653 @@
+[INFO] [launch]: All log files can be found below /home/erick/tcc_slam_ws/baterias_tcc/bags_validacao_nova/execucoes/exp_964_mtd_ekf_time_auto_map_2_perfil_nominal/repeticao_01_exp_964/execucao_001/ensaio/ros_logs/2026-12-18-19-05-41-403751-erick-pc-183000
+[INFO] [launch]: Default logging verbosity is set to INFO
+Perfil sensorial: nominal; seed=277989610
+
+
+============================================================
+ MAPA SELECIONADO: 2
+ ARQUIVO SDF: tcc_world_2.sdf
+ WORLD GAZEBO: tcc_world_2
+============================================================
+
+
+[INFO] [launch.user]: Iniciando simulacao com o mapa 2: tcc_world_2
+[INFO] [gz-1]: process started with pid [183015]
+[INFO] [robot_state_publisher-2]: process started with pid [183016]
+[INFO] [parameter_bridge-3]: process started with pid [183017]
+[INFO] [parameter_bridge-4]: process started with pid [183018]
+[INFO] [sensor_uncertainty-5]: process started with pid [183019]
+[INFO] [ground_truth_odom-6]: process started with pid [183020]
+[INFO] [ros2-7]: process started with pid [183021]
+[INFO] [navigation_gate_pre_slam-8]: process started with pid [183022]
+[ground_truth_odom-6] [INFO] [1797631541.886289021] [ground_truth_odom]: Assinado em: /world/tcc_world_2/pose/info
+[ground_truth_odom-6] [INFO] [1797631541.886358683] [ground_truth_odom]: Modelo monitorado: tcc_robot
+[INFO] [ros2-7]: process has finished cleanly [pid 183021]
+[INFO] [launch.user]: URDF gerado. Inserindo robo...
+[INFO] [create-9]: process started with pid [183142]
+[robot_state_publisher-2] [WARN] [1797631542.223009637] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1797631542.223089441] [robot_state_publisher]: Robot initialized
+[parameter_bridge-4] [INFO] [1797631542.223232215] [tf_bridge]: Creating GZ->ROS Bridge: [/model/tcc_robot/tf (gz.msgs.Pose_V) -> /model/tcc_robot/tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797631542.223232201] [sensor_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797631542.224519383] [sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797631542.227516335] [sensor_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797631542.229149406] [sensor_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797631542.229937324] [sensor_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[navigation_gate_pre_slam-8] [INFO] [1797631542.252298247] [navigation_gate_pre_slam]: Monitor iniciado: pre_slam
+[sensor_uncertainty-5] [INFO] [1797631542.256076440] [sensor_uncertainty]: Perfil nominal; seed=277989610; SHA256=ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d; wheel_scale_R_L=[1.0, 1.0]
+[navigation_gate_pre_slam-8] [INFO] [1797631543.247513872] [navigation_gate_pre_slam]: Aguardando: clock, ground_truth, scan, odom, tf_odom_lidar
+[create-9] [INFO] [1797631543.864737840] [spawn_robot]: Entity creation successful.
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="tcc_robot"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/tmp/tcc_robot_9pgf4cq1/robot.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [create-9]: process has finished cleanly [pid 183142]
+[INFO] [launch.user]: Robo inserido. Verificando sensores e TF...
+[INFO] [python3-10]: process started with pid [183286]
+[navigation_gate_pre_slam-8] [INFO] [1797631544.247647757] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797631544.464473193] [readiness_monitor_pre_slam]: Monitor iniciado: pre_slam
+[navigation_gate_pre_slam-8] [INFO] [1797631545.247384113] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797631545.459774628] [readiness_monitor_pre_slam]: Aguardando: clock, tf_odom_lidar
+[navigation_gate_pre_slam-8] [INFO] [1797631546.247572455] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797631546.459633545] [readiness_monitor_pre_slam]: Aguardando: clock
+[navigation_gate_pre_slam-8] [INFO] [1797631547.247527233] [navigation_gate_pre_slam]: Todas as condições foram atendidas.
+[INFO] [navigation_gate_pre_slam-8]: process has finished cleanly [pid 183022]
+[INFO] [launch.user]: Gazebo, sensores e TF prontos. Iniciando o SLAM selecionado...
+[INFO] [launch.user]: MRPT EKF-SLAM selecionado
+[INFO] [landmark_detector-11]: process started with pid [183326]
+[INFO] [mrpt_ekf_slam_2d-12]: process started with pid [183327]
+[INFO] [ekf_map_builder-13]: process started with pid [183328]
+[INFO] [bootstrap_comum-14]: process started with pid [183329]
+[python3-10] [INFO] [1797631547.460004727] [readiness_monitor_pre_slam]: Aguardando: clock
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.553033787] [mrpt_ekf_slam_2d]: READ PARAM FROM LAUNCH FILE
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.553731342] [mrpt_ekf_slam_2d]: ellipse_scale: 1.000000
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.553993161] [mrpt_ekf_slam_2d]: rawlog_play_delay: 0.100000
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.554144935] [mrpt_ekf_slam_2d]: rawlog_filename: 
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.554281588] [mrpt_ekf_slam_2d]: ini_filename: /home/erick/tcc_slam_ws/install/tcc_slam_bringup/share/tcc_slam_bringup/config/mrpt/ekf_slam.ini
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.554387165] [mrpt_ekf_slam_2d]: global_frame_id: map
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.554394552] [mrpt_ekf_slam_2d]: odom_frame_id: odom
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.554401109] [mrpt_ekf_slam_2d]: base_frame_id: base_link
+[mrpt_ekf_slam_2d-12] [INFO] [1797631547.554409726] [mrpt_ekf_slam_2d]: sensor_source: /landmark_observations
+[ekf_map_builder-13] [INFO] [1797631548.287909543] [ekf_map_builder]: EKF Map Builder iniciado.
+[landmark_detector-11] [INFO] [1797631548.375976992] [landmark_detector]: Detector automatico de landmarks iniciado.
+[python3-10] [INFO] [1797631548.459908073] [readiness_monitor_pre_slam]: Aguardando: clock
+[mrpt_ekf_slam_2d-12] [WARN] [1797631548.492833630] [mrpt_ekf_slam_2d]: Failed to get transform target_frame (base_link) to source_frame (lidar_link): "base_link" passed to lookupTransform argument target_frame does not exist. 
+[parameter_bridge-3] [INFO] [1797631549.350460659] [sensor_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[python3-10] [INFO] [1797631549.459864341] [readiness_monitor_pre_slam]: Todas as condições foram atendidas.
+[mrpt_ekf_slam_2d-12] [WARN] [1797631549.581506859] [mrpt_ekf_slam_2d]: Falha ao obter TF odom -> base_link no instante solicitado: Lookup would require extrapolation into the past.  Requested time 4.500000 but the earliest data is at time 4.584000, when looking up transform from frame [base_link] to frame [odom]
+[mrpt_ekf_slam_2d-12] [WARN] [1797631549.581535270] [mrpt_ekf_slam_2d]: [EKF] Observacao descartada: odometria indisponivel no timestamp do scan.
+[mrpt_ekf_slam_2d-12] [INFO] [1797631549.581737366] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631549.581756534] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [python3-10]: process has finished cleanly [pid 183286]
+[INFO] [launch.user]: Sensores e TF disponiveis. Inicializacao concluida.
+[landmark_detector-11] [INFO] [1797631551.353288007] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] ----------- [TKF_options] ------------ 
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] method                                  = kfEKFNaive
+[mrpt_ekf_slam_2d-12] verbosity_level                         = INFO
+[mrpt_ekf_slam_2d-12] IKF_iterations                          = 5
+[mrpt_ekf_slam_2d-12] enable_profiler                         = N
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] ----------- [CRangeBearingKFSLAM2D::TOptions] ------------ 
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] std_sensor_range                        = 0.080000 m
+[mrpt_ekf_slam_2d-12] std_sensor_yaw                          = 1.500000 deg
+[mrpt_ekf_slam_2d-12] stds_Q_no_odo                           = [0.100000 m, 0.100000 m, 4.000000 deg]
+[mrpt_ekf_slam_2d-12] create_simplemap                        = N
+[mrpt_ekf_slam_2d-12] quantiles_3D_representation             = 3.000000
+[mrpt_ekf_slam_2d-12] data_assoc_method                       = assocNN
+[mrpt_ekf_slam_2d-12] data_assoc_metric                       = metricMaha
+[mrpt_ekf_slam_2d-12] data_assoc_IC_chi2_thres                = 0.950000
+[mrpt_ekf_slam_2d-12] data_assoc_IC_metric                    = metricMaha
+[mrpt_ekf_slam_2d-12] data_assoc_IC_ml_threshold              = 0.000000
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] [INFO] [1797631552.661708531] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631552.661740787] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631554.352952667] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631555.661721511] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631555.661753997] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631557.354384674] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631558.662761028] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631558.662802516] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[ekf_map_builder-13] [INFO] [1797631559.553722976] [ekf_map_builder]: Mapa publicado. Scans integrados: 20; descartados: 2
+[landmark_detector-11] [INFO] [1797631560.353227240] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631561.662705871] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631561.662749338] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bootstrap_comum-14] TCC_BOOTSTRAP {"policy": "common_fixed_sim_time_v1", "method": "ekf", "duration_sim_s": 10.0, "settle_sim_s": 1.0, "speed_m_s": 0.08, "clearance_m": 0.3, "status": "ok", "start_sim_s": 7.301, "start_gt_xyz": [-1.0218188304961866e-08, -3.026832123669279e-10, 0.049999652233390354], "end_sim_s": 18.302, "end_gt_xyz": [0.8001361981056032, -1.6631129838860946e-09, 0.049999724435786555], "gt_displacement_m": 0.8001362083237915, "final_clock_s": 18.302}
+[INFO] [bootstrap_comum-14]: process has finished cleanly [pid 183329]
+[INFO] [launch.user]: Bootstrap comum concluido. Janela de movimento e repouso concluida.
+[INFO] [launch.user]: Iniciando monitor pre-Nav2...
+[INFO] [readiness_monitor_pre_nav-15]: process started with pid [183431]
+[readiness_monitor_pre_nav-15] [INFO] [1797631563.265417884] [readiness_monitor_pre_nav]: Monitor iniciado: pre_nav
+[landmark_detector-11] [INFO] [1797631563.367299339] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[readiness_monitor_pre_nav-15] [INFO] [1797631564.259854296] [readiness_monitor_pre_nav]: Aguardando: clock
+[mrpt_ekf_slam_2d-12] [INFO] [1797631564.676957821] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631564.676993931] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[readiness_monitor_pre_nav-15] [INFO] [1797631565.260382661] [readiness_monitor_pre_nav]: Aguardando: clock
+[readiness_monitor_pre_nav-15] [INFO] [1797631566.260385940] [readiness_monitor_pre_nav]: Aguardando: clock
+[landmark_detector-11] [INFO] [1797631566.367376510] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[readiness_monitor_pre_nav-15] [INFO] [1797631567.259723276] [readiness_monitor_pre_nav]: Aguardando: clock
+[mrpt_ekf_slam_2d-12] [INFO] [1797631567.676931660] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631567.676960683] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[readiness_monitor_pre_nav-15] [INFO] [1797631568.259981126] [readiness_monitor_pre_nav]: Todas as condições foram atendidas.
+[INFO] [readiness_monitor_pre_nav-15]: process has finished cleanly [pid 183431]
+[INFO] [launch.user]: Mapa, relogio e TF verificados. Iniciando Nav2...
+[INFO] [controller_server-16]: process started with pid [183462]
+[INFO] [smoother_server-17]: process started with pid [183463]
+[INFO] [planner_server-18]: process started with pid [183464]
+[INFO] [route_server-19]: process started with pid [183465]
+[INFO] [behavior_server-20]: process started with pid [183466]
+[INFO] [bt_navigator-21]: process started with pid [183467]
+[INFO] [waypoint_follower-22]: process started with pid [183468]
+[INFO] [velocity_smoother-23]: process started with pid [183469]
+[INFO] [collision_monitor-24]: process started with pid [183470]
+[INFO] [opennav_docking-25]: process started with pid [183471]
+[INFO] [opennav_following-26]: process started with pid [183472]
+[INFO] [lifecycle_manager-27]: process started with pid [183473]
+[waypoint_follower-22] [INFO] [1797631568.556652184] [waypoint_follower]: 
+[waypoint_follower-22] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-22] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-22] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-22] [INFO] [1797631568.557869835] [waypoint_follower]: Creating
+[velocity_smoother-23] [INFO] [1797631568.901153927] [velocity_smoother]: 
+[velocity_smoother-23] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-23] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-23] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_following-26] [INFO] [1797631569.228345245] [following_server]: 
+[opennav_following-26] 	following_server lifecycle node launched. 
+[opennav_following-26] 	Waiting on external lifecycle transitions to activate
+[opennav_following-26] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_following-26] [INFO] [1797631569.228428139] [following_server]: Creating following_server
+[behavior_server-20] [INFO] [1797631569.234615510] [behavior_server]: 
+[behavior_server-20] 	behavior_server lifecycle node launched. 
+[behavior_server-20] 	Waiting on external lifecycle transitions to activate
+[behavior_server-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797631569.234683072] [bt_navigator]: 
+[bt_navigator-21] 	bt_navigator lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-16] [INFO] [1797631569.236379540] [controller_server]: 
+[controller_server-16] 	controller_server lifecycle node launched. 
+[controller_server-16] 	Waiting on external lifecycle transitions to activate
+[controller_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797631569.237143905] [planner_server]: 
+[planner_server-18] 	planner_server lifecycle node launched. 
+[planner_server-18] 	Waiting on external lifecycle transitions to activate
+[planner_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797631569.238167649] [bt_navigator]: Creating
+[planner_server-18] [INFO] [1797631569.239440365] [planner_server]: Creating
+[smoother_server-17] [INFO] [1797631569.242081326] [smoother_server]: 
+[smoother_server-17] 	smoother_server lifecycle node launched. 
+[smoother_server-17] 	Waiting on external lifecycle transitions to activate
+[smoother_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-17] [INFO] [1797631569.244319269] [smoother_server]: Creating smoother server
+[controller_server-16] [INFO] [1797631569.243201383] [controller_server]: Creating controller server
+[route_server-19] [INFO] [1797631569.246895251] [route_server]: 
+[route_server-19] 	route_server lifecycle node launched. 
+[route_server-19] 	Waiting on external lifecycle transitions to activate
+[route_server-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797631569.248185237] [global_costmap.global_costmap]: 
+[planner_server-18] 	global_costmap lifecycle node launched. 
+[planner_server-18] 	Waiting on external lifecycle transitions to activate
+[planner_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797631569.248555105] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-27] [INFO] [1797631569.248813711] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-27] [INFO] [1797631569.249065965] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-27] [INFO] [1797631569.250076431] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[collision_monitor-24] [INFO] [1797631569.250748000] [collision_monitor]: 
+[collision_monitor-24] 	collision_monitor lifecycle node launched. 
+[collision_monitor-24] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-24] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-16] [INFO] [1797631569.253439302] [local_costmap.local_costmap]: 
+[controller_server-16] 	local_costmap lifecycle node launched. 
+[controller_server-16] 	Waiting on external lifecycle transitions to activate
+[controller_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-16] [INFO] [1797631569.253867776] [local_costmap.local_costmap]: Creating Costmap
+[opennav_docking-25] [INFO] [1797631569.319602843] [docking_server]: 
+[opennav_docking-25] 	docking_server lifecycle node launched. 
+[opennav_docking-25] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-25] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-25] [INFO] [1797631569.319693555] [docking_server]: Creating docking_server
+[landmark_detector-11] [INFO] [1797631569.401839760] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[ekf_map_builder-13] [INFO] [1797631569.602174668] [ekf_map_builder]: Mapa publicado. Scans integrados: 40; descartados: 2
+[lifecycle_manager-27] [INFO] [1797631570.031384716] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[mrpt_ekf_slam_2d-12] [INFO] [1797631570.710953336] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631570.710990703] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631572.405812746] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631573.714553912] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631573.714592208] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[lifecycle_manager-27] [INFO] [1797631574.265363336] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-27] [INFO] [1797631574.265430817] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-16] [INFO] [1797631574.265933495] [controller_server]: Configuring controller interface
+[controller_server-16] [INFO] [1797631574.265978830] [local_costmap.local_costmap]: Configuring
+[controller_server-16] [INFO] [1797631574.276234852] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-16] [INFO] [1797631574.282001198] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-16] [INFO] [1797631574.285318400] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-16] [INFO] [1797631574.285359964] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-16] [INFO] [1797631574.285495059] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-16] [INFO] [1797631574.332217620] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-16] [INFO] [1797631574.332258593] [controller_server]: getting progress checker plugins..
+[controller_server-16] [INFO] [1797631574.332288776] [controller_server]: getting goal checker plugins..
+[controller_server-16] [INFO] [1797631574.332316617] [controller_server]: getting controller plugins..
+[controller_server-16] [INFO] [1797631574.332338153] [controller_server]: getting path handler plugins..
+[controller_server-16] [INFO] [1797631574.333184152] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-16] [INFO] [1797631574.333298683] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-16] [INFO] [1797631574.334361339] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-16] [INFO] [1797631574.334395351] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-16] [INFO] [1797631574.335737491] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-16] [INFO] [1797631574.336067375] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-16] [INFO] [1797631574.337715782] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-16] [INFO] [1797631574.341408665] [controller_server]: Loaded motion model plugin: mppi::DiffDriveMotionModel
+[controller_server-16] [INFO] [1797631574.341466786] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-16] [INFO] [1797631574.344606584] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-16] [INFO] [1797631574.344653544] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-16] [INFO] [1797631574.345499596] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-16] [INFO] [1797631574.345851254] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-16] [INFO] [1797631574.345936178] [controller_server]: GoalCritic instantiated with 1 power and 8.000000 weight.
+[controller_server-16] [INFO] [1797631574.345944327] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-16] [INFO] [1797631574.346002452] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.200000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-16] [INFO] [1797631574.346013354] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-16] [INFO] [1797631574.346107651] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 10.000000 weight
+[controller_server-16] [INFO] [1797631574.346117191] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-16] [INFO] [1797631574.346183544] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-16] [INFO] [1797631574.346258650] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-16] [INFO] [1797631574.346266050] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-16] [INFO] [1797631574.346314710] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-16] [INFO] [1797631574.346321888] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-16] [INFO] [1797631574.348979955] [controller_server]: Loaded trajectory validator plugin: mppi::DefaultOptimalTrajectoryValidator
+[controller_server-16] [INFO] [1797631574.351261391] [controller_server]: Optimizer reset
+[controller_server-16] [INFO] [1797631574.356009412] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-16] [INFO] [1797631574.356064228] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-27] [INFO] [1797631574.380393542] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-17] [INFO] [1797631574.381634366] [smoother_server]: Configuring smoother server
+[smoother_server-17] [INFO] [1797631574.412904962] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-17] [INFO] [1797631574.413062973] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-27] [INFO] [1797631574.430493164] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-18] [INFO] [1797631574.431308022] [planner_server]: Configuring
+[planner_server-18] [INFO] [1797631574.431384539] [global_costmap.global_costmap]: Configuring
+[planner_server-18] [INFO] [1797631574.449597324] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-18] [INFO] [1797631574.453748385] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-18] [INFO] [1797631574.456862801] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-18] [INFO] [1797631574.456906677] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-18] [INFO] [1797631574.457052420] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-18] [INFO] [1797631574.461300351] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-18] [INFO] [1797631574.461358350] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-18] [INFO] [1797631574.461894812] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-18] [INFO] [1797631574.497169704] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[planner_server-18] [WARN] [1797631574.497227249] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-18] Map origin: (-10, -10) | Resolution: 0
+[planner_server-18] [INFO] [1797631574.497765551] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-18] [INFO] [1797631574.497807968] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-18] [INFO] [1797631574.498043408] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-27] [INFO] [1797631574.518735563] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-19] [INFO] [1797631574.519135622] [route_server]: Configuring
+[route_server-19] [INFO] [1797631574.592242998] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-19] [INFO] [1797631574.592288619] [route_server]: Configuring geojson graph file loader
+[route_server-19] [INFO] [1797631574.592300786] [route_server]: No graph file provided to load yet.
+[route_server-19] [INFO] [1797631574.593969930] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-19] [INFO] [1797631574.594051763] [route_server]: Configuring distance scorer.
+[route_server-19] [INFO] [1797631574.594228223] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-19] [INFO] [1797631574.594245377] [route_server]: Configuring adjust edges scorer.
+[route_server-19] [INFO] [1797631574.600042369] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-19] [INFO] [1797631574.600179222] [route_server]: Configuring Adjust speed limit operation.
+[route_server-19] [INFO] [1797631574.605166238] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-19] [INFO] [1797631574.605204931] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-27] [INFO] [1797631574.612327135] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-20] [INFO] [1797631574.612539349] [behavior_server]: Configuring
+[behavior_server-20] [INFO] [1797631574.616617894] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-20] [INFO] [1797631574.617451238] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-20] [INFO] [1797631574.618149428] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-20] [INFO] [1797631574.618856028] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-20] [INFO] [1797631574.628892793] [behavior_server]: Configuring spin
+[behavior_server-20] [INFO] [1797631574.640209167] [behavior_server]: Configuring backup
+[behavior_server-20] [INFO] [1797631574.662012308] [behavior_server]: Configuring drive_on_heading
+[behavior_server-20] [INFO] [1797631574.685377692] [behavior_server]: Configuring wait
+[lifecycle_manager-27] [INFO] [1797631574.701263847] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-23] [INFO] [1797631574.702241046] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-27] [INFO] [1797631574.708411089] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-24] [INFO] [1797631574.708668547] [collision_monitor]: Configuring
+[collision_monitor-24] [INFO] [1797631574.713795137] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-24] [INFO] [1797631574.734411111] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-24] [INFO] [1797631574.734492775] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-24] [INFO] [1797631574.734627978] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[collision_monitor-24] [INFO] [1797631574.744495584] [collision_monitor]: Collision monitor is enabled at startup.
+[lifecycle_manager-27] [INFO] [1797631574.746357861] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-21] [INFO] [1797631574.746987350] [bt_navigator]: Configuring
+[bt_navigator-21] [INFO] [1797631574.757880425] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-21] [WARN] [1797631574.761595597] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-21] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-21] [INFO] [1797631574.785127537] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-21] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797631574.852106956] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[bt_navigator-21] [WARN] [1797631574.853949283] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-21] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-21] [INFO] [1797631574.877120966] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+[bt_navigator-21] 	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-27] [INFO] [1797631574.887804242] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-22] [INFO] [1797631574.889865182] [waypoint_follower]: Configuring
+[waypoint_follower-22] [INFO] [1797631574.938356239] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-22] [INFO] [1797631574.939272790] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-27] [INFO] [1797631574.944636779] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-16] [INFO] [1797631574.946736938] [controller_server]: Activating
+[controller_server-16] [INFO] [1797631574.947694554] [local_costmap.local_costmap]: Activating
+[controller_server-16] [INFO] [1797631574.948142355] [local_costmap.local_costmap]: Checking transform
+[controller_server-16] [INFO] [1797631574.948307924] [local_costmap.local_costmap]: start
+[controller_server-16] [INFO] [1797631575.152139010] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-16] [INFO] [1797631575.152459001] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[landmark_detector-11] [INFO] [1797631575.449359402] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631576.759787513] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631576.759834943] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631578.450001314] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[ekf_map_builder-13] [INFO] [1797631579.650467220] [ekf_map_builder]: Mapa publicado. Scans integrados: 60; descartados: 2
+[mrpt_ekf_slam_2d-12] [INFO] [1797631579.759734744] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631579.759775567] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631581.449165411] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631582.858726665] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631582.858760343] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631584.449310244] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[lifecycle_manager-27] [INFO] [1797631585.170107885] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797631585.170186548] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-17] [INFO] [1797631585.170468658] [smoother_server]: Activating
+[smoother_server-17] [INFO] [1797631585.170515012] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797631585.424933411] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797631585.424973438] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-18] [INFO] [1797631585.425187678] [planner_server]: Activating
+[planner_server-18] [INFO] [1797631585.425242484] [global_costmap.global_costmap]: Activating
+[planner_server-18] [INFO] [1797631585.425254660] [global_costmap.global_costmap]: Checking transform
+[planner_server-18] [INFO] [1797631585.425349144] [global_costmap.global_costmap]: start
+[mrpt_ekf_slam_2d-12] [INFO] [1797631585.858731308] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631585.858776040] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797631585.976354055] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-18] [INFO] [1797631585.979465631] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797631586.237278614] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797631586.237366312] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-19] [INFO] [1797631586.237815904] [route_server]: Activating
+[route_server-19] [INFO] [1797631586.237942934] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797631586.492218891] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797631586.492270398] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-20] [INFO] [1797631586.492500387] [behavior_server]: Activating
+[behavior_server-20] [INFO] [1797631586.492550671] [behavior_server]: Activating spin
+[behavior_server-20] [INFO] [1797631586.492565089] [behavior_server]: Activating backup
+[behavior_server-20] [INFO] [1797631586.492574470] [behavior_server]: Activating drive_on_heading
+[behavior_server-20] [INFO] [1797631586.492589742] [behavior_server]: Activating wait
+[behavior_server-20] [INFO] [1797631586.492600452] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797631586.747392171] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797631586.747449272] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-23] [INFO] [1797631586.747750732] [velocity_smoother]: Activating
+[velocity_smoother-23] [INFO] [1797631586.747830583] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797631587.002802345] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-27] [INFO] [1797631587.002867376] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-24] [INFO] [1797631587.003302167] [collision_monitor]: Activating
+[collision_monitor-24] [INFO] [1797631587.003364692] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797631587.262143657] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-27] [INFO] [1797631587.262195237] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-21] [INFO] [1797631587.262457512] [bt_navigator]: Activating
+[landmark_detector-11] [INFO] [1797631587.453699589] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631588.862318399] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631588.862354610] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[ekf_map_builder-13] [INFO] [1797631589.654519872] [ekf_map_builder]: Mapa publicado. Scans integrados: 80; descartados: 2
+[landmark_detector-11] [INFO] [1797631590.452838669] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631591.862688470] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631591.862719792] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631593.453746117] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631594.865007983] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631594.865039996] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631596.455752941] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631597.864949926] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631597.864995804] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631599.455411400] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[ekf_map_builder-13] [INFO] [1797631599.658593854] [ekf_map_builder]: Mapa publicado. Scans integrados: 100; descartados: 2
+[mrpt_ekf_slam_2d-12] [INFO] [1797631600.865957559] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631600.865994404] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631602.456419961] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631603.865940594] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631603.865980574] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797631605.457103306] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797631606.968012063] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797631606.968058278] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [ERROR] [1797631607.289178119] [bt_navigator_navigate_to_pose_rclcpp_node]: "follow_path" action server not available after waiting for 20.00s
+[bt_navigator-21] [ERROR] [1797631607.309562293] [bt_navigator]: Setting internal error error_code:9001, error_msg:Exception when creating BT tree from ID: Action server follow_path not available
+[bt_navigator-21] [ERROR] [1797631607.309642804] [bt_navigator]: Error loading BT: /opt/ros/lyrical/share/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml
+[bt_navigator-21] [INFO] [1797631607.309663910] [bt_navigator]: Deactivating
+[bt_navigator-21] [INFO] [1797631607.309676552] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-27] [ERROR] [1797631607.310153589] [lifecycle_manager_navigation]: Failed to change state for node: bt_navigator
+[lifecycle_manager-27] [ERROR] [1797631607.310198014] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[landmark_detector-11] [INFO] [1797631608.456380602] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[waypoint_follower-22] [INFO] [1797631609.488228672] [rclcpp]: signal_handler(signum=2)
+[waypoint_follower-22] [INFO] [1797631609.488320154] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-22] [INFO] [1797631609.488401182] [waypoint_follower]: Cleaning up
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 183017]
+[opennav_docking-25] [INFO] [1797631609.488226247] [rclcpp]: signal_handler(signum=2)
+[opennav_docking-25] [INFO] [1797631609.488464916] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_following-26] [INFO] [1797631609.488225801] [rclcpp]: signal_handler(signum=2)
+[opennav_following-26] [INFO] [1797631609.488417159] [following_server]: Running Nav2 LifecycleNode rcl preshutdown (following_server)
+[behavior_server-20] [INFO] [1797631609.488228648] [rclcpp]: signal_handler(signum=2)
+[mrpt_ekf_slam_2d-12] [INFO] [1797631609.488257601] [rclcpp]: signal_handler(signum=2)
+[controller_server-16] [INFO] [1797631609.488261644] [rclcpp]: signal_handler(signum=2)
+[controller_server-16] [INFO] [1797631609.488320166] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[route_server-19] [INFO] [1797631609.488307296] [rclcpp]: signal_handler(signum=2)
+[route_server-19] [INFO] [1797631609.488357766] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-19] [INFO] [1797631609.488424991] [route_server]: Deactivating
+[lifecycle_manager-27] [INFO] [1797631609.488309503] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-27] [INFO] [1797631609.488360633] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[collision_monitor-24] [INFO] [1797631609.488336989] [rclcpp]: signal_handler(signum=2)
+[collision_monitor-24] [INFO] [1797631609.488387518] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[velocity_smoother-23] [INFO] [1797631609.488428313] [rclcpp]: signal_handler(signum=2)
+[velocity_smoother-23] [INFO] [1797631609.488478208] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[robot_state_publisher-2] [INFO] [1797631609.488515778] [rclcpp]: signal_handler(signum=2)
+[parameter_bridge-3] [INFO] [1797631609.488527624] [rclcpp]: signal_handler(signum=2)
+[bt_navigator-21] [INFO] [1797631609.488542778] [rclcpp]: signal_handler(signum=2)
+[bt_navigator-21] [INFO] [1797631609.488596346] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[planner_server-18] [INFO] [1797631609.489034124] [rclcpp]: signal_handler(signum=2)
+[planner_server-18] [INFO] [1797631609.489090622] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-18] [INFO] [1797631609.492694696] [planner_server]: Deactivating
+[planner_server-18] [INFO] [1797631609.492751638] [global_costmap.global_costmap]: Deactivating
+[smoother_server-17] [INFO] [1797631609.489125333] [rclcpp]: signal_handler(signum=2)
+[smoother_server-17] [INFO] [1797631609.489176240] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-17] [INFO] [1797631609.490047421] [smoother_server]: Deactivating
+[smoother_server-17] [INFO] [1797631609.490075666] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[ground_truth_odom-6] [INFO] [1797631609.489335348] [rclcpp]: signal_handler(signum=2)
+[controller_server-16] [INFO] [1797631609.489474554] [controller_server]: Deactivating
+[controller_server-16] [INFO] [1797631609.492830949] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-16] [INFO] [1797631609.492860900] [local_costmap.local_costmap]: Deactivating
+[opennav_following-26] [INFO] [1797631609.489719818] [following_server]: Destroying bond (following_server) to lifecycle manager.
+[opennav_following-26] [INFO] [1797631609.491384467] [following_server]: Destroying
+[opennav_following-26] [WARN] [1797631609.491401301] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[behavior_server-20] [INFO] [1797631609.489777493] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-20] [INFO] [1797631609.489871576] [behavior_server]: Deactivating
+[behavior_server-20] [INFO] [1797631609.490008077] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[collision_monitor-24] [INFO] [1797631609.490063036] [collision_monitor]: Deactivating
+[collision_monitor-24] [INFO] [1797631609.490108539] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[route_server-19] [INFO] [1797631609.490220174] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[opennav_docking-25] [INFO] [1797631609.490357765] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[opennav_docking-25] [INFO] [1797631609.492143237] [docking_server]: Destroying
+[opennav_docking-25] [WARN] [1797631609.492160970] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[parameter_bridge-4] [INFO] [1797631609.491112796] [rclcpp]: signal_handler(signum=2)
+[velocity_smoother-23] [INFO] [1797631609.491348267] [velocity_smoother]: Deactivating
+[velocity_smoother-23] [INFO] [1797631609.491395913] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[bt_navigator-21] [INFO] [1797631609.491997934] [bt_navigator]: Cleaning up
+[bt_navigator-21] [INFO] [1797631609.497100729] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[bt_navigator-21] [WARN] [1797631609.497250580] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[bt_navigator-21] [INFO] [1797631609.522117618] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[bt_navigator-21] [WARN] [1797631609.522180999] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[waypoint_follower-22] [INFO] [1797631609.513257281] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-22] [INFO] [1797631609.517805379] [waypoint_follower]: Destroying
+[waypoint_follower-22] [WARN] [1797631609.517834107] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[bt_navigator-21] [INFO] [1797631609.538336167] [bt_navigator]: Completed Cleaning up
+[bt_navigator-21] [INFO] [1797631609.538398953] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-21] [INFO] [1797631609.539486427] [bt_navigator]: Destroying
+[bt_navigator-21] [WARN] [1797631609.539500642] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [gz-1]: process has finished cleanly [pid 183015]
+[route_server-19] [INFO] [1797631609.590448674] [route_server]: Cleaning up
+[behavior_server-20] [INFO] [1797631609.591162165] [behavior_server]: Cleaning up
+[smoother_server-17] [INFO] [1797631609.591596656] [smoother_server]: Cleaning up
+[collision_monitor-24] [INFO] [1797631609.591612442] [collision_monitor]: Cleaning up
+[collision_monitor-24] [INFO] [1797631609.591657480] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-24] [INFO] [1797631609.591677580] [collision_monitor]: [scan]: Destroying Scan
+[velocity_smoother-23] [INFO] [1797631609.591616738] [velocity_smoother]: Cleaning up
+[velocity_smoother-23] [INFO] [1797631609.591699096] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[collision_monitor-24] [INFO] [1797631609.593835569] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[smoother_server-17] [INFO] [1797631609.595746192] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[route_server-19] [INFO] [1797631609.595925862] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[velocity_smoother-23] [INFO] [1797631609.596874901] [velocity_smoother]: Destroying
+[velocity_smoother-23] [WARN] [1797631609.596898082] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[collision_monitor-24] [INFO] [1797631609.597369954] [collision_monitor]: Destroying
+[collision_monitor-24] [WARN] [1797631609.597385699] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[smoother_server-17] [INFO] [1797631609.597713871] [smoother_server]: Destroying
+[smoother_server-17] [WARN] [1797631609.597727767] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[route_server-19] [INFO] [1797631609.598397765] [route_server]: Destroying
+[route_server-19] [WARN] [1797631609.598414297] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[behavior_server-20] [INFO] [1797631609.599312094] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-20] [INFO] [1797631609.605758465] [behavior_server]: Destroying
+[behavior_server-20] [WARN] [1797631609.605777184] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 183016]
+[INFO] [opennav_following-26]: process has finished cleanly [pid 183472]
+[INFO] [ground_truth_odom-6]: process has finished cleanly [pid 183020]
+[INFO] [opennav_docking-25]: process has finished cleanly [pid 183471]
+[INFO] [waypoint_follower-22]: process has finished cleanly [pid 183468]
+[INFO] [bt_navigator-21]: process has finished cleanly [pid 183467]
+[lifecycle_manager-27] [INFO] [1797631609.686501667] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [sensor_uncertainty-5]: process has finished cleanly [pid 183019]
+[INFO] [landmark_detector-11]: process has finished cleanly [pid 183326]
+[INFO] [ekf_map_builder-13]: process has finished cleanly [pid 183328]
+[INFO] [velocity_smoother-23]: process has finished cleanly [pid 183469]
+[INFO] [smoother_server-17]: process has finished cleanly [pid 183463]
+[INFO] [collision_monitor-24]: process has finished cleanly [pid 183470]
+[INFO] [route_server-19]: process has finished cleanly [pid 183465]
+[INFO] [behavior_server-20]: process has finished cleanly [pid 183466]
+[INFO] [mrpt_ekf_slam_2d-12]: process has finished cleanly [pid 183327]
+[INFO] [lifecycle_manager-27]: process has finished cleanly [pid 183473]
+[ERROR] [parameter_bridge-4]: process has died [pid 183018, exit code -11, cmd '/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /model/tcc_robot/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V --ros-args -r __node:=tf_bridge -r /model/tcc_robot/tf:=/raw/tf'].
+[ERROR] [planner_server-18]: process[planner_server-18] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [controller_server-16]: process[controller_server-16] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [planner_server-18]: sending signal 'SIGTERM' to process[planner_server-18]
+[INFO] [controller_server-16]: sending signal 'SIGTERM' to process[controller_server-16]
+[ERROR] [planner_server-18]: process[planner_server-18] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[ERROR] [controller_server-16]: process[controller_server-16] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [planner_server-18]: sending signal 'SIGKILL' to process[planner_server-18]
+[INFO] [controller_server-16]: sending signal 'SIGKILL' to process[controller_server-16]
+[ERROR] [planner_server-18]: process has died [pid 183464, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_jh604xq3 -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [controller_server-16]: process has died [pid 183462, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_jh604xq3 -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].

@@ -1,0 +1,70 @@
+[INFO] [1797615670.794931078] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797615670.796593139] [planner_server]: Creating
+[INFO] [1797615670.805378937] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797615670.805756890] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1797615672.299605557] [planner_server]: Configuring
+[INFO] [1797615672.299652840] [global_costmap.global_costmap]: Configuring
+[INFO] [1797615672.306977079] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1797615672.309869620] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797615672.311822387] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1797615672.311858205] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797615672.311972811] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1797615672.314842700] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797615672.314900256] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1797615672.315019676] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797615672.339593767] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[WARN] [1797615672.339654864] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+Map origin: (-10, -10) | Resolution: 0
+[INFO] [1797615672.340033252] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1797615672.340065708] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1797615672.340262455] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1797615673.242505414] [planner_server]: Activating
+[INFO] [1797615673.242552916] [global_costmap.global_costmap]: Activating
+[INFO] [1797615673.242562138] [global_costmap.global_costmap]: Checking transform
+[INFO] [1797615673.242649858] [global_costmap.global_costmap]: start
+[INFO] [1797615673.793876688] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1797615673.795270120] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1797615678.944520866] [planner_server]: Computing path to goal.
+[WARN] [1797615679.954657304] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615679.954710329] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615679.974188445] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797615679.974233186] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797615679.974725798] [planner_server]: Computing path to goal.
+[WARN] [1797615680.984857246] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615680.984913813] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615681.004295172] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797615681.004345122] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797615681.005055796] [planner_server]: Computing path to goal.
+[WARN] [1797615682.015191089] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615682.015242127] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615682.034014964] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797615682.034060302] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797615682.034340093] [planner_server]: Computing path to goal.
+[WARN] [1797615683.044482586] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615683.044542726] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615685.084385485] [planner_server]: Computing path to goal.
+[WARN] [1797615686.094540295] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615686.094594000] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615686.114098403] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797615686.114146274] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797615686.114439981] [planner_server]: Computing path to goal.
+[WARN] [1797615687.124583741] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615687.124635814] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615692.164494954] [planner_server]: Computing path to goal.
+[WARN] [1797615693.174624959] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615693.174673436] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615693.194344227] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797615693.194394462] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797615693.194761344] [planner_server]: Computing path to goal.
+[WARN] [1797615694.204922080] [planner_server]: GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"
+[WARN] [1797615694.204971834] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:207, error_msg:'GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'.
+[INFO] [1797615698.247845227] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797615698.247884842] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1797615698.247947369] [planner_server]: Deactivating
+[INFO] [1797615698.247977150] [global_costmap.global_costmap]: Deactivating

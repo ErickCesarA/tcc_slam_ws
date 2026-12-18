@@ -1,0 +1,71 @@
+[INFO] [1797627868.758010382] [landmark_detector]: Detector automatico de landmarks iniciado.
+[INFO] [1797627871.693326583] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 30
+Segmentos de reta: 20
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 1
+=================================
+[INFO] [1797627874.694209973] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 23
+Segmentos de reta: 16
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 1
+=================================
+[INFO] [1797627877.694701422] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 31
+Segmentos de reta: 21
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 1
+=================================
+[INFO] [1797627880.693041863] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 27
+Segmentos de reta: 15
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 1
+=================================
+[INFO] [1797627883.711363993] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 31
+Segmentos de reta: 17
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797627886.711339195] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 13
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797627889.747977422] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 22
+Segmentos de reta: 20
+Agrupamentos com 2+ retas: 4
+Landmarks detectados: 1
+=================================
+[INFO] [1797627892.779796944] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 13
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797627895.779229192] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 21
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797627898.779424089] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 29
+Segmentos de reta: 20
+Agrupamentos com 2+ retas: 3
+Landmarks detectados: 1
+=================================

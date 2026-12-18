@@ -1,0 +1,21 @@
+{"event": "ROUTE_LOADED", "timestamp": 42.5, "mode": "rota_fixa", "map_id": 2, "waypoints": 8, "loop": false, "route_file": "mapa_2.json"}
+{"event": "ROUTE_STARTED", "timestamp": 42.5, "mode": "rota_fixa", "map_id": 2, "waypoints": 8, "route_sha256": "874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807"}
+{"event": "GOAL_SENT", "timestamp": 42.5, "mode": "rota_fixa", "map_id": 2, "goal_id": 1, "waypoint_index": 1, "x": 0.0, "y": -1.0, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 42.502, "mode": "rota_fixa", "map_id": 2, "goal_id": 1, "waypoint_index": 1}
+{"event": "GOAL_REACHED", "timestamp": 50.842, "mode": "rota_fixa", "map_id": 2, "goal_id": 1, "waypoint_index": 1, "x": 0.0, "y": -1.0}
+{"event": "GOAL_SENT", "timestamp": 50.842, "mode": "rota_fixa", "map_id": 2, "goal_id": 2, "waypoint_index": 2, "x": 1.15, "y": -1.0, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 50.844, "mode": "rota_fixa", "map_id": 2, "goal_id": 2, "waypoint_index": 2}
+{"event": "GOAL_REACHED", "timestamp": 56.684, "mode": "rota_fixa", "map_id": 2, "goal_id": 2, "waypoint_index": 2, "x": 1.15, "y": -1.0}
+{"event": "GOAL_SENT", "timestamp": 56.684, "mode": "rota_fixa", "map_id": 2, "goal_id": 3, "waypoint_index": 3, "x": 1.15, "y": -3.65, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 56.686, "mode": "rota_fixa", "map_id": 2, "goal_id": 3, "waypoint_index": 3}
+{"event": "GOAL_REACHED", "timestamp": 69.365, "mode": "rota_fixa", "map_id": 2, "goal_id": 3, "waypoint_index": 3, "x": 1.15, "y": -3.65}
+{"event": "GOAL_SENT", "timestamp": 69.365, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4, "x": 3.95, "y": -3.65, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 69.367, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4}
+{"event": "GOAL_REACHED", "timestamp": 81.796, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4, "x": 3.95, "y": -3.65}
+{"event": "GOAL_SENT", "timestamp": 81.796, "mode": "rota_fixa", "map_id": 2, "goal_id": 5, "waypoint_index": 5, "x": 3.95, "y": -0.3, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 81.798, "mode": "rota_fixa", "map_id": 2, "goal_id": 5, "waypoint_index": 5}
+{"event": "GOAL_REACHED", "timestamp": 98.228, "mode": "rota_fixa", "map_id": 2, "goal_id": 5, "waypoint_index": 5, "x": 3.95, "y": -0.3}
+{"event": "GOAL_SENT", "timestamp": 98.228, "mode": "rota_fixa", "map_id": 2, "goal_id": 6, "waypoint_index": 6, "x": 3.95, "y": 3.65, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 98.23, "mode": "rota_fixa", "map_id": 2, "goal_id": 6, "waypoint_index": 6}
+{"event": "GOAL_TIMEOUT", "timestamp": 158.5, "mode": "rota_fixa", "map_id": 2, "goal_id": 6, "waypoint_index": 6, "reason": "goal_timeout"}
+{"event": "ROUTE_FAILED", "timestamp": 158.553, "mode": "rota_fixa", "map_id": 2, "goal_id": 6, "waypoint_index": 6, "reason": "goal_timeout; status terminal=5"}

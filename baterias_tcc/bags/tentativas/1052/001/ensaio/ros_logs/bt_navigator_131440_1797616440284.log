@@ -1,0 +1,8 @@
+[INFO] [1797616440.327246167] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616440.328904437] [bt_navigator]: Creating
+[INFO] [1797616530.519630400] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797616530.519691148] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1797616530.519768069] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

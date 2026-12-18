@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Relatorio de exploracao autonoma — GRAPH</title>
+    <style>
+    :root {font-family:system-ui,Arial,sans-serif;color:#192438;background:#f3f6fb}
+    body {margin:0}header {background:#10233f;color:white;padding:42px max(24px,calc((100vw - 1100px)/2))}
+    main {max-width:1100px;margin:auto;padding:24px}
+    .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+    .card,section {background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #10233f14}
+    .card-title {font-weight:700;color:#40526a}.number {font-size:1.7rem;font-weight:800;margin:8px 0}
+    small,p {color:#56657a;line-height:1.55}section {margin-top:22px}
+    section img {width:100%;height:auto;display:block;object-fit:contain}
+    h1 {margin:0 0 8px}h2 {font-size:1.25rem}footer {padding:24px 0;color:#53677c}
+    </style></head><body>
+    <header><h1>Relatorio de exploracao autonoma</h1>
+    <div>Metodo: GRAPH · Inicio simulado: 36.00 s
+    · Duracao analisada: 45.0 s · Finalizado por tempo simulado</div></header>
+    <main><div class="grid"><div class="card"><div class="card-title">Metodo</div><div class="number">GRAPH</div><small>Algoritmo declarado no experimento</small></div>
+<div class="card"><div class="card-title">Duracao analisada</div><div class="number">45.0 s</div><small>Janela experimental</small></div>
+<div class="card"><div class="card-title">ATE SLAM</div><div class="number">0.057 m</div><small>Precisao global de posicao</small></div>
+<div class="card"><div class="card-title">ATE odometria</div><div class="number">0.850 m</div><small>Referencia de comparacao</small></div>
+<div class="card"><div class="card-title">Area acrescentada</div><div class="number">32.21 m²</div><small>Expansao da area conhecida</small></div>
+<div class="card"><div class="card-title">Metas alcancadas</div><div class="number">2</div><small>Objetivos atingidos</small></div>
+<div class="card"><div class="card-title">Metas canceladas</div><div class="number">0</div><small>Cancelamento nao equivale a falha</small></div>
+<div class="card"><div class="card-title">Trocas de destino</div><div class="number">0</div><small>Replanejamento dinamico</small></div>
+<div class="card"><div class="card-title">Intervalo completo</div><div class="number">SIM</div><small>Conferencia do tempo solicitado</small></div></div>
+    <section><h2>Como interpretar</h2><p>A estimativa SLAM usa a pose nativa publicada por cada método; TF é diagnóstico separado. As trajetórias são comparadas após alinhamento inicial SE(2). O mapa final provém da mensagem /map e pode diferir da aparência do RViz2 se o RViz2 estiver exibindo outro Fixed Frame, camadas ou marcadores. A ausência de uma métrica não deve ser interpretada como valor zero.</p><p>Último mapa registrado em t=80.89 s (relógio absoluto); referencial map.</p></section>
+    <section><h2>Trajetórias</h2><p>Compara o percurso de referência com a odometria e a estimativa global do método SLAM, após alinhamento inicial SE(2).</p><img src="graficos/trajetorias.png" alt="Trajetórias"></section>
+<section><h2>Evolução do erro de posição</h2><p>Indica em quais instantes a estimativa se afasta da referência; valores menores são preferíveis.</p><img src="graficos/erro_posicao.png" alt="Evolução do erro de posição"></section>
+<section><h2>Evolução do erro angular</h2><p>Mostra desvios de orientação que podem influenciar a projeção de varreduras e a navegação.</p><img src="graficos/erro_angular.png" alt="Evolução do erro angular"></section>
+<section><h2>Erro relativo de trajetória (RPE)</h2><p>Compara a precisão dos deslocamentos relativos em janelas de 1, 5 e 10 segundos. Valores menores indicam maior consistência local.</p><img src="graficos/rpe_translacao.png" alt="Erro relativo de trajetória (RPE)"></section>
+<section><h2>Evolução do mapeamento</h2><p>A área conhecida indica quanto do ambiente foi observado. A curva não mede diretamente a precisão geométrica do mapa.</p><img src="graficos/evolucao_mapa.png" alt="Evolução do mapeamento"></section>
+<section><h2>Objetivos de navegação</h2><p>Distingue metas alcançadas, falhas, rejeições, cancelamentos voluntários e trocas de destino. Cancelamentos voluntários não são falhas.</p><img src="graficos/eventos.png" alt="Objetivos de navegação"></section>
+<section><h2>Mapa de ocupação final</h2><p>Imagem gerada da última mensagem /map disponível na rosbag: branco = livre, preto = ocupado, cinza = desconhecido. Não é uma captura da interface do RViz2.</p><img src="graficos/mapa_final.png" alt="Mapa de ocupação final"></section><footer>Relatório gerado localmente a partir dos dados da rosbag. Dados tabulares disponíveis nos arquivos CSV do mesmo diretório.</footer>
+    <section id="avaliacao-geometrica"><h2>Fidelidade geométrica: mapa estimado × Gazebo</h2>
+    <p>Referência: <code>/home/erick/tcc_slam_ws/src/tcc_slam_description/worlds/tcc_world.sdf</code>. ATENÇÃO: SDF atual do workspace; não há confirmação de que era idêntico ao usado na execução.</p>
+    <p>Uma grade de 0,05 m/célula é utilizada para avaliar a região do piso do mundo; o alinhamento entre referenciais usa
+    a primeira correspondência temporal disponível entre TF e Ground Truth no intervalo.</p>
+    <img src="geometria/sobreposicao_mapa_gazebo.png" alt="Obstáculos reais SDF sobrepostos à grade estimada"
+         style="max-width:100%;height:auto"/>
+    <table style="width:100%;border-collapse:collapse"><tbody><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">IoU de obstáculos — células conhecidas</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.487</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">IoU global — desconhecidos penalizados</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.320</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Precisão de obstáculos</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.518</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Recall de obstáculos conhecidos</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.893</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Cobertura da região de referência</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">86.347%</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Erro médio das bordas</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.043 m</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Erro P95 das bordas</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.100 m</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Falsos obstáculos</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">2.04 m²</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Obstáculos ainda desconhecidos</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">2.34 m²</td></tr><tr><th style="text-align:left;padding:9px;border-bottom:1px solid #ddd">Obstáculos classificados incorretamente como livres</th><td style="text-align:right;padding:9px;border-bottom:1px solid #ddd">0.26 m²</td></tr></tbody></table>
+    <p><b>Interpretação:</b> IoU/precisão/recall entre 0 e 1 (maior é melhor); erro de borda em metros (menor é melhor).
+    <b>Não conhecido ≠ classificado livre.</b> O LiDAR observa superfícies, não necessariamente o interior de objetos opacos.
+    A IoU sobre caixas sólidas deve ser interpretada junto da cobertura e do erro de borda.</p>
+    <h3>Obstáculos individuais (diagnóstico aproximado)</h3><p>Centroides são estimados a partir de células ocupadas próximas ao objeto; não são uma medição independente do seu centro geométrico.</p><table style="width:100%;border-collapse:collapse"><thead><tr><th>Objeto</th><th>Área real (m²)</th><th>Área observada ocupada (m²)</th><th>Distância entre centroides (m)</th></tr></thead><tbody><tr><th style="text-align:left">obstacle_1</th><td>1.00</td><td>0.33</td><td>0.115</td></tr><tr><th style="text-align:left">obstacle_2</th><td>0.90</td><td>0.32</td><td>0.141</td></tr><tr><th style="text-align:left">obstacle_3</th><td>0.90</td><td>0.28</td><td>0.195</td></tr></tbody></table>
+    <p>Arquivos: <code>geometria/metricas_geometricas.json</code>, <code>geometria/obstaculos_por_objeto.csv</code>
+    e <code>geometria/sobreposicao_mapa_gazebo.png</code>.</p></section>
+</main></body></html>

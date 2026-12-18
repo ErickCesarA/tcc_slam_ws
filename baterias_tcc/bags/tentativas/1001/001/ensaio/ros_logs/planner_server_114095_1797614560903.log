@@ -1,0 +1,79 @@
+[INFO] [1797614560.982520868] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797614560.984434440] [planner_server]: Creating
+[INFO] [1797614560.993318164] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797614560.993630912] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1797614562.264158156] [planner_server]: Configuring
+[INFO] [1797614562.264526826] [global_costmap.global_costmap]: Configuring
+[INFO] [1797614562.273267868] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1797614562.276211689] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797614562.278129700] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1797614562.278160334] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797614562.278280044] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1797614562.280722528] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797614562.280759401] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1797614562.280885688] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797614562.303957883] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[WARN] [1797614562.304008886] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+Map origin: (-10, -10) | Resolution: 0
+[INFO] [1797614562.304362229] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1797614562.304393367] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1797614562.304626643] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1797614563.337206096] [planner_server]: Activating
+[INFO] [1797614563.337254392] [global_costmap.global_costmap]: Activating
+[INFO] [1797614563.337272609] [global_costmap.global_costmap]: Checking transform
+[INFO] [1797614563.337351796] [global_costmap.global_costmap]: start
+[INFO] [1797614563.888474627] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1797614563.890673523] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[WARN] [1797614569.702619550] [planner_server]: No planner was specified in action call. Server will use only plugin loaded GridBased . This warning will appear once.
+[INFO] [1797614569.703096763] [planner_server]: Computing path to goal.
+[WARN] [1797614569.703183357] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[INFO] [1797614569.706845514] [planner_server]: Computing path to goal.
+[INFO] [1797614569.712997635] [planner_server]: Computing path to goal.
+[INFO] [1797614569.718163204] [planner_server]: Computing path to goal.
+[INFO] [1797614569.722807836] [planner_server]: Computing path to goal.
+[INFO] [1797614569.729588793] [planner_server]: Computing path to goal.
+[INFO] [1797614581.642108991] [planner_server]: Computing path to goal.
+[INFO] [1797614581.648086299] [planner_server]: Computing path to goal.
+[INFO] [1797614581.650045471] [planner_server]: Computing path to goal.
+[INFO] [1797614581.654747589] [planner_server]: Computing path to goal.
+[INFO] [1797614581.659363508] [planner_server]: Computing path to goal.
+[INFO] [1797614581.665472534] [planner_server]: Computing path to goal.
+[INFO] [1797614582.695430316] [planner_server]: Computing path to goal.
+[INFO] [1797614583.885641442] [planner_server]: Computing path to goal.
+[INFO] [1797614584.896072749] [planner_server]: Computing path to goal.
+[WARN] [1797614585.357410275] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1692 Hz Waited 0.460000s for costmap update.
+[INFO] [1797614586.375845100] [planner_server]: Computing path to goal.
+[INFO] [1797614587.395857254] [planner_server]: Computing path to goal.
+[INFO] [1797614588.425795060] [planner_server]: Computing path to goal.
+[INFO] [1797614589.445795430] [planner_server]: Computing path to goal.
+[INFO] [1797614590.475603437] [planner_server]: Computing path to goal.
+[WARN] [1797614590.857183753] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6178 Hz Waited 0.381000s for costmap update.
+[INFO] [1797614591.885569036] [planner_server]: Computing path to goal.
+[INFO] [1797614592.896072074] [planner_server]: Computing path to goal.
+[INFO] [1797614593.925552730] [planner_server]: Computing path to goal.
+[INFO] [1797614594.945798541] [planner_server]: Computing path to goal.
+[INFO] [1797614595.640965082] [planner_server]: Computing path to goal.
+[INFO] [1797614595.646993598] [planner_server]: Computing path to goal.
+[INFO] [1797614595.650097137] [planner_server]: Computing path to goal.
+[INFO] [1797614595.655508577] [planner_server]: Computing path to goal.
+[INFO] [1797614595.965763841] [planner_server]: Computing path to goal.
+[INFO] [1797614596.995458997] [planner_server]: Computing path to goal.
+[WARN] [1797614597.356577097] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.7701 Hz Waited 0.360000s for costmap update.
+[INFO] [1797614603.632507488] [planner_server]: Computing path to goal.
+[WARN] [1797614603.854994037] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.4843 Hz Waited 0.220000s for costmap update.
+[INFO] [1797614603.857469909] [planner_server]: Computing path to goal.
+[INFO] [1797614603.859778227] [planner_server]: Computing path to goal.
+[INFO] [1797614603.863439254] [planner_server]: Computing path to goal.
+[INFO] [1797614603.867154776] [planner_server]: Computing path to goal.
+[INFO] [1797614611.661490615] [planner_server]: Computing path to goal.
+[WARN] [1797614611.862062474] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.9751 Hz Waited 0.200000s for costmap update.
+[INFO] [1797614616.036245667] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797614616.036284883] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1797614616.036385229] [planner_server]: Deactivating
+[INFO] [1797614616.036414559] [global_costmap.global_costmap]: Deactivating

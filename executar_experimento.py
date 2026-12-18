@@ -383,6 +383,7 @@ def registrar_proveniencia(workspace, sdf):
         ("tcc_slam_uncertainty", "sensor_uncertainty"),
         ("tcc_slam_exploration", "frontier_explorer"),
         ("tcc_slam_exploration", "fixed_route"),
+        ("tcc_slam_exploration", "validacao_chegada"),
     ):
         # find_spec evita importar os modulos e iniciar nos ROS.
         from importlib.util import find_spec

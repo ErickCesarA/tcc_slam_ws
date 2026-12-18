@@ -1,0 +1,76 @@
+{
+  "event_count": 0,
+  "infra_fresh": true,
+  "lifecycle_managers": [
+    "lifecycle_manager_navigation"
+  ],
+  "nav_actions_ready": false,
+  "nav_states": {
+    "behavior_server": "unconfigured",
+    "bt_navigator": "unconfigured",
+    "collision_monitor": "unconfigured",
+    "controller_server": "inactive",
+    "planner_server": "unconfigured",
+    "route_server": "unconfigured",
+    "smoother_server": "unconfigured",
+    "velocity_smoother": "unconfigured",
+    "waypoint_follower": "unconfigured"
+  },
+  "nav_velocity_chain": {
+    "/cmd_vel": false,
+    "/cmd_vel_nav": false,
+    "/cmd_vel_smoothed": false
+  },
+  "nav_velocity_endpoints": {
+    "/cmd_vel": {
+      "publishers": [],
+      "subscribers": [
+        "rosbag2_recorder",
+        "sensor_bridge"
+      ]
+    },
+    "/cmd_vel_nav": {
+      "publishers": [
+        "controller_server"
+      ],
+      "subscribers": [
+        "rosbag2_recorder"
+      ]
+    },
+    "/cmd_vel_smoothed": {
+      "publishers": [],
+      "subscribers": []
+    }
+  },
+  "nodes": [
+    "mrpt_rbpf_slam",
+    "transform_listener_impl_568298676a50",
+    "controller_server",
+    "local_costmap",
+    "transform_listener_impl_5fb2f24a6840",
+    "smoother_server",
+    "planner_server",
+    "global_costmap",
+    "route_server",
+    "behavior_server",
+    "bt_navigator",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor",
+    "docking_server",
+    "following_server",
+    "lifecycle_manager_navigation",
+    "rosbag2_recorder",
+    "monitor_experimento",
+    "robot_state_publisher",
+    "sensor_bridge",
+    "tf_bridge",
+    "sensor_uncertainty",
+    "ground_truth_odom"
+  ],
+  "phase": "startup",
+  "recorder": true,
+  "sim_s": 112.944,
+  "start_sim_s": null,
+  "wall_monotonic": 9774.878837133
+}

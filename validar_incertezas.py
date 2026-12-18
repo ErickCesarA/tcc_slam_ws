@@ -201,7 +201,12 @@ def main():
     classes={n:get_message(t) for n,t in types.items()}
     r.set_filter(rosbag2_py.StorageFilter(topics=list(types)))
     while r.has_next():
-        topic,raw,_=r.read_next(); msg=deserialize_message(raw,classes[topic])
+        topic,raw,_=r.read_next()
+        # O filtro do storage pode entregar mensagens de outros canais.
+        # Nunca desserializar um topico que nao pertence a auditoria sensorial.
+        if topic not in classes:
+            continue
+        msg=deserialize_message(raw,classes[topic])
         if topic=='/sensor_uncertainty/status':
             status.append(json.loads(msg.data)); continue
         if topic=='/tf':

@@ -1,0 +1,13 @@
+id,id_canonico,metodo,movimentacao,mapa,repeticao,incertezas,seed,id_nominal,duracao,goal_timeout_sim_s,route_timeout_sim_s,ordem,grupo,pasta,status,execucoes,validado
+1001,101,graph,fronteiras,1,1,sim,1020232832,901,45.0,60.0,300.0,1,exp_1001_mtd_graph_time_45_map_1_perfil_adverso,exp_1001_mtd_graph_time_45_map_1_perfil_adverso/repeticao_01_exp_1001,concluido,1,True
+1025,125,ekf,fronteiras,1,1,sim,1020232832,925,45.0,60.0,300.0,2,exp_1025_mtd_ekf_time_45_map_1_perfil_adverso,exp_1025_mtd_ekf_time_45_map_1_perfil_adverso/repeticao_01_exp_1025,concluido,1,True
+913,13,rbpf,fronteiras,1,1,nao,1020232832,913,45.0,60.0,300.0,3,exp_913_mtd_rbpf_time_45_map_1_perfil_nominal,exp_913_mtd_rbpf_time_45_map_1_perfil_nominal/repeticao_01_exp_913,falha_operacional,1,True
+925,25,ekf,fronteiras,1,1,nao,1020232832,925,45.0,60.0,300.0,4,exp_925_mtd_ekf_time_45_map_1_perfil_nominal,exp_925_mtd_ekf_time_45_map_1_perfil_nominal/repeticao_01_exp_925,concluido,2,True
+1013,113,rbpf,fronteiras,1,1,sim,1020232832,913,45.0,60.0,300.0,5,exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso,exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso/repeticao_01_exp_1013,falha_operacional,1,True
+901,1,graph,fronteiras,1,1,nao,1020232832,901,45.0,60.0,300.0,6,exp_901_mtd_graph_time_45_map_1_perfil_nominal,exp_901_mtd_graph_time_45_map_1_perfil_nominal/repeticao_01_exp_901,concluido,1,True
+952,52,rbpf,rota_fixa,2,1,nao,277989610,952,,60.0,300.0,7,exp_952_mtd_rbpf_time_auto_map_2_perfil_nominal,exp_952_mtd_rbpf_time_auto_map_2_perfil_nominal/repeticao_01_exp_952,concluido,1,True
+940,40,graph,rota_fixa,2,1,nao,277989610,940,,60.0,300.0,8,exp_940_mtd_graph_time_auto_map_2_perfil_nominal,exp_940_mtd_graph_time_auto_map_2_perfil_nominal/repeticao_01_exp_940,concluido,1,True
+1064,164,ekf,rota_fixa,2,1,sim,277989610,964,,60.0,300.0,9,exp_1064_mtd_ekf_time_auto_map_2_perfil_adverso,exp_1064_mtd_ekf_time_auto_map_2_perfil_adverso/repeticao_01_exp_1064,falha_operacional,2,True
+1052,152,rbpf,rota_fixa,2,1,sim,277989610,952,,60.0,300.0,10,exp_1052_mtd_rbpf_time_auto_map_2_perfil_adverso,exp_1052_mtd_rbpf_time_auto_map_2_perfil_adverso/repeticao_01_exp_1052,concluido,1,True
+1040,140,graph,rota_fixa,2,1,sim,277989610,940,,60.0,300.0,11,exp_1040_mtd_graph_time_auto_map_2_perfil_adverso,exp_1040_mtd_graph_time_auto_map_2_perfil_adverso/repeticao_01_exp_1040,concluido,1,True
+964,64,ekf,rota_fixa,2,1,nao,277989610,964,,60.0,300.0,12,exp_964_mtd_ekf_time_auto_map_2_perfil_nominal,exp_964_mtd_ekf_time_auto_map_2_perfil_nominal/repeticao_01_exp_964,falha_operacional,1,True

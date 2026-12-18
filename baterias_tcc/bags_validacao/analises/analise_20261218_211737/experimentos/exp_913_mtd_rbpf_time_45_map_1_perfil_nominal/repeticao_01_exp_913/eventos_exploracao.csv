@@ -1,0 +1,5 @@
+cached,candidate_calls,candidate_ms_mean,event,frontier_cache_hits,frontier_ms_max,frontier_ms_mean,frontier_scans,gain_calls,gain_ms_mean,map_changes,map_messages,map_revision,safe_cell_checks,timestamp,unchanged_maps,vectorized,tempo_s,cache_frontiers,information_gain_radius_m,information_gain_weight,optimize_frontier_detection,reevaluation_enabled,reevaluation_period_s,switch_improvement_fraction,version,tempo_relativo_s
+,,,EXPLORATION_STARTED,,,,,,,,,,,44.0,,,44.0,True,3.0,0.75,True,True,8.0,0.3,5.0,0.0
+True,0.0,0.0,EXPLORATION_PERFORMANCE,0.0,0.891,0.891,1.0,0.0,0.0,1.0,23.0,1.0,0.0,45.0,22.0,True,45.0,,,,,,,,,1.0
+True,0.0,0.0,EXPLORATION_PERFORMANCE,7.0,0.891,0.875,2.0,0.0,0.0,2.0,173.0,2.0,0.0,60.0,171.0,True,60.0,,,,,,,,,16.0
+True,0.0,0.0,EXPLORATION_PERFORMANCE,14.0,0.891,0.875,2.0,0.0,0.0,2.0,323.0,2.0,0.0,75.0,321.0,True,75.0,,,,,,,,,31.0

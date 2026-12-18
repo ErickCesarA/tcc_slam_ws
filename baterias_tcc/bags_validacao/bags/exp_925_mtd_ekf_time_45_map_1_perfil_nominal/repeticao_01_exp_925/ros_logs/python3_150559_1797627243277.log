@@ -1,0 +1,8 @@
+[INFO] [1797627243.630187728] [ekf_map_builder]: EKF Map Builder iniciado.
+[INFO] [1797627254.032078449] [ekf_map_builder]: Mapa publicado. Scans integrados: 20; descartados: 0
+[INFO] [1797627264.091655936] [ekf_map_builder]: Mapa publicado. Scans integrados: 40; descartados: 0
+[INFO] [1797627274.195966189] [ekf_map_builder]: Mapa publicado. Scans integrados: 60; descartados: 0
+[INFO] [1797627284.198224555] [ekf_map_builder]: Mapa publicado. Scans integrados: 80; descartados: 0
+[INFO] [1797627294.197202382] [ekf_map_builder]: Mapa publicado. Scans integrados: 100; descartados: 0
+[INFO] [1797627304.198602781] [ekf_map_builder]: Mapa publicado. Scans integrados: 120; descartados: 0
+[INFO] [1797627314.197670536] [ekf_map_builder]: Mapa publicado. Scans integrados: 140; descartados: 0

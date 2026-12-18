@@ -1,0 +1,242 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,17:23:36.057560
+################################################################################
+
+Edge Registration Decider Strategy [ERD]: 
+ICP Goodness-based Registration Procedure Summary: 
+################################################################################
+
+
+------------------- CICPCriteriaERD: MRPT CTimeLogger report --------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+CICPCriteriaERD::getICPEdge                3028 358.4us 844.8us   2.1ms   2.6 s
+------------------- CICPCriteriaERD: MRPT CTimeLogger report --------------------
+
+
+[14:22:21.0172|DEBUG|CICPCriteriaERD] Initialized time, output logger instances.
+[14:22:21.0172|DEBUG|CICPCriteriaERD] Initialized class object
+[14:22:21.0176|DEBUG|CICPCriteriaERD] Fetched the graph pointer successfully
+[14:22:21.0176|DEBUG|CICPCriteriaERD] Fetched the CCRiticalSection successfully
+[14:22:21.0179|DEBUG|CICPCriteriaERD] Loading corresponding parameters
+[14:22:21.0180|DEBUG|CICPCriteriaERD] Successfully loaded parameters. 
+[14:22:26.2112|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:26.2112|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 2
+[14:22:27.4312|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:27.4312|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 3
+[14:22:28.6514|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:28.6514|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 4
+[14:22:29.8719|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:29.8719|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 5
+[14:22:31.0912|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:31.0912|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 6
+[14:22:32.3112|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:32.3112|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 7
+[14:22:33.5312|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:33.5312|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 8
+[14:22:50.4376|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:50.4376|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 9
+[14:22:50.9173|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:50.9173|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 10
+[14:22:51.3572|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:51.3572|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 11
+[14:22:51.7974|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:51.7974|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 12
+[14:22:52.2373|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:52.2373|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 13
+[14:22:52.6772|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:52.6772|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 14
+[14:22:53.0974|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:53.0974|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 15
+[14:22:53.4772|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:53.4772|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 16
+[14:22:53.8574|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:53.8574|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 17
+[14:22:54.2573|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:54.2573|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 18
+[14:22:54.6573|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:54.6573|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 19
+[14:22:55.0573|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:55.0573|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 20
+[14:22:55.4773|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:55.4773|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 21
+[14:22:55.8972|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:55.8972|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 22
+[14:22:56.3173|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:56.3173|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 23
+[14:22:56.7373|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:56.7373|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 24
+[14:22:57.1572|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:57.1572|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 25
+[14:22:57.5772|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:57.5772|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 26
+[14:22:57.9973|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:57.9973|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 27
+[14:22:58.3972|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:58.3972|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 28
+[14:22:58.7973|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:58.7973|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 29
+[14:22:59.1985|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:59.1985|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 30
+[14:22:59.5985|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:22:59.5985|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 31
+[14:23:00.0584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:00.0584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 32
+[14:23:02.5384|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:02.5384|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 33
+[14:23:02.9784|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:02.9784|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 34
+[14:23:03.3783|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:03.3783|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 35
+[14:23:03.7384|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:03.7384|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 36
+[14:23:04.0984|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:04.0984|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 37
+[14:23:04.4584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:04.4584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 38
+[14:23:04.8386|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:04.8386|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 39
+[14:23:05.3384|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:05.3384|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 40
+[14:23:05.7584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:05.7584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 41
+[14:23:06.1783|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:06.1783|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 42
+[14:23:06.5984|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:06.5984|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 43
+[14:23:07.0185|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:07.0185|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 44
+[14:23:07.4385|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:07.4385|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 45
+[14:23:07.8585|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:07.8585|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 46
+[14:23:08.2784|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:08.2784|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 47
+[14:23:08.6984|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:08.6984|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 48
+[14:23:09.1184|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:09.1184|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 49
+[14:23:09.5385|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:09.5385|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 50
+[14:23:09.9584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:09.9584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 51
+[14:23:10.3785|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:10.3785|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 52
+[14:23:10.7984|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:10.7984|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 53
+[14:23:11.2185|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:11.2185|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 54
+[14:23:11.6185|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:11.6185|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 55
+[14:23:12.0183|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:12.0183|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 56
+[14:23:12.4583|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:12.4583|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 57
+[14:23:12.8787|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:12.8787|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 58
+[14:23:13.2986|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:13.2986|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 59
+[14:23:13.7184|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:13.7184|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 60
+[14:23:14.1384|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:14.1384|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 61
+[14:23:14.5184|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:14.5184|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 62
+[14:23:14.8984|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:14.8984|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 63
+[14:23:15.2785|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:15.2785|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 64
+[14:23:15.6584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:15.6584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 65
+[14:23:16.0384|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:16.0384|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 66
+[14:23:16.4584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:16.4584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 67
+[14:23:16.8783|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:16.8783|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 68
+[14:23:17.2785|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:17.2785|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 69
+[14:23:17.6585|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:17.6585|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 70
+[14:23:18.0583|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:18.0583|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 71
+[14:23:18.4387|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:18.4387|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 72
+[14:23:18.8184|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:18.8184|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 73
+[14:23:19.2386|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:19.2386|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 74
+[14:23:19.6584|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:19.6584|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 75
+[14:23:20.0995|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:20.0995|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 76
+[14:23:20.5196|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:20.5196|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 77
+[14:23:20.9395|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:20.9395|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 78
+[14:23:21.3596|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:21.3596|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 79
+[14:23:21.7795|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:21.7795|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 80
+[14:23:22.1996|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:22.1996|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 81
+[14:23:22.5996|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:22.5996|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 82
+[14:23:23.0194|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:23.0194|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 83
+[14:23:23.4399|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:23.4399|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 84
+[14:23:23.8615|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:23.8615|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 85
+[14:23:24.2814|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:24.2814|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 86
+[14:23:24.7014|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:24.7014|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 87
+[14:23:25.1217|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:25.1217|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 88
+[14:23:25.5418|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:25.5418|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 89
+[14:23:25.9614|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:25.9614|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 90
+[14:23:26.3814|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:26.3814|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 91
+[14:23:26.8035|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:26.8035|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 92
+[14:23:27.2234|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:27.2234|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 93
+[14:23:27.6434|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:27.6434|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 94
+[14:23:28.0636|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:28.0636|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 95
+[14:23:28.4834|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:28.4834|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 96
+[14:23:28.9034|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:28.9034|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 97
+[14:23:29.3233|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:29.3234|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 98
+[14:23:29.7234|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:29.7234|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 99
+[14:23:30.1434|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:30.1434|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 100
+[14:23:30.5634|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:30.5634|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 101
+[14:23:30.9833|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:30.9833|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 102
+[14:23:31.4034|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:31.4034|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 103
+[14:23:31.8434|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:31.8434|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 104
+[14:23:32.2434|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:32.2434|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 105
+[14:23:32.6434|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:32.6434|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 106
+[14:23:33.0439|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:33.0439|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 107
+[14:23:33.4434|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:33.4434|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 108
+[14:23:33.8833|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:23:33.8833|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 109
+
+

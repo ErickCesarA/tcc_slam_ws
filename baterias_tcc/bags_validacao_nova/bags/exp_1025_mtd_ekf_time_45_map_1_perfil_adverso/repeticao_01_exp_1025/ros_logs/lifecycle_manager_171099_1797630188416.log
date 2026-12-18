@@ -1,0 +1,38 @@
+[INFO] [1797630188.499892688] [lifecycle_manager_navigation]: Creating
+[INFO] [1797630188.501047113] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[INFO] [1797630188.502091985] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1797630190.508863319] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[INFO] [1797630190.995032237] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[INFO] [1797630193.137714460] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1797630193.137768826] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1797630193.229114926] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1797630193.273181199] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1797630193.342677644] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1797630193.449035655] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1797630193.535407204] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1797630193.552487604] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1797630193.598217357] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1797630193.733905518] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1797630193.788720823] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1797630194.250838018] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1797630194.250906910] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1797630194.506910111] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1797630194.507091818] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1797630195.318200642] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1797630195.318257280] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[INFO] [1797630195.574667165] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[INFO] [1797630195.574718326] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1797630195.830186680] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1797630195.830240846] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1797630196.086130160] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1797630196.086183319] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[INFO] [1797630196.343307297] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[INFO] [1797630196.343359216] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1797630196.683491559] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1797630196.683542760] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1797630196.940971801] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1797630196.941035125] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1797630196.941054739] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1797630251.646026239] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797630251.646101467] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[INFO] [1797630251.646155104] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m

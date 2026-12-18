@@ -1,0 +1,303 @@
+{
+  "perfil_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+  "seed": 277989610,
+  "verificacoes": {
+    "status_perfil_seed": true,
+    "status_final_disponivel": true,
+    "status_sem_reset": true,
+    "status_modelos_ativos": true,
+    "pareamento_scan": true,
+    "pareamento_imu/data": true,
+    "pareamento_odom": true,
+    "lidar_limites_estrutura": true,
+    "imu_estrutura": true,
+    "odom_tf_coerentes": true,
+    "odom_tf_sem_duplicatas": true,
+    "odom_frames": true,
+    "odom_modelo_incremental": true
+  },
+  "avisos": [],
+  "status_final": {
+    "relay_version": "common_v2",
+    "invalid_ranges": "unknown_nan",
+    "mode": "adverso",
+    "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+    "profile": {
+      "versao": "adverso_v1",
+      "lidar": {
+        "range_noise_std_m": 0.03,
+        "dropout_probability": 0.05,
+        "effective_range_factor": 0.8
+      },
+      "imu": {
+        "vibration_frequency_hz": 15.0,
+        "acceleration_amplitude_m_s2": 0.3,
+        "acceleration_noise_std_m_s2": 0.1,
+        "angular_amplitude_rad_s": 0.03,
+        "angular_noise_std_rad_s": 0.01,
+        "angular_bias_std_rad_s": 0.005
+      },
+      "odometry": {
+        "wheel_separation_m": 0.32,
+        "wheel_scale_bias": 0.05,
+        "wheel_scale_std": 0.02,
+        "slip_min": 0.15,
+        "slip_max": 0.25,
+        "slip_duration_min_s": 1.0,
+        "slip_duration_max_s": 2.0,
+        "slip_mean_interval_s": 20.0
+      }
+    },
+    "seed": 277989610,
+    "count": {
+      "scan": 1590,
+      "imu": 7949,
+      "odom": 7948,
+      "tf_raw_odom": 7948,
+      "tf_other": 0,
+      "duplicates": 0
+    },
+    "first_stamp_s": {
+      "imu": 0.038,
+      "odom": 0.04,
+      "scan": 0.039
+    },
+    "last_stamp_s": {
+      "imu": 158.98,
+      "odom": 158.98,
+      "scan": 158.9
+    },
+    "max_callback_ms": {
+      "imu": 1.7493039995315485,
+      "odom": 2.4728879980102647,
+      "scan": 0.7077810005284846
+    },
+    "lidar": {
+      "scans": 1590,
+      "eligible": 501760,
+      "dropout": 24872,
+      "attenuated": 37451,
+      "out_of_range": 385,
+      "noise_n": 501760,
+      "noise_sum": -6.053692917009526,
+      "noise_sq_sum": 451.8974743213736
+    },
+    "imu_phases": [
+      [
+        5.7199936018606685,
+        5.958649255092282,
+        5.535430231480616
+      ],
+      [
+        4.479239812556702,
+        0.6936352372299568,
+        3.8753534335896176
+      ]
+    ],
+    "imu_bias_rad_s": [
+      0.009314318193621558,
+      0.006543557377916212,
+      -0.002062610443510161
+    ],
+    "imu_origin_s": 0.038,
+    "wheel_scale_R_L": [
+      1.0110072435779949,
+      1.0604300973699599
+    ],
+    "slip_events": [
+      {
+        "start_s": 5.796153812646506,
+        "end_s": 7.384852079169432,
+        "wheel": 0,
+        "extra": 0.2285375887376638
+      },
+      {
+        "start_s": 61.46862650537241,
+        "end_s": 62.60447378162469,
+        "wheel": 0,
+        "extra": 0.17692948322205776
+      },
+      {
+        "start_s": 80.23546066263964,
+        "end_s": 81.35123864038412,
+        "wheel": 0,
+        "extra": 0.22006412141765797
+      },
+      {
+        "start_s": 100.89491389135134,
+        "end_s": 102.78643443894207,
+        "wheel": 0,
+        "extra": 0.22496356381416643
+      },
+      {
+        "start_s": 149.96107892505327,
+        "end_s": 151.09630273921144,
+        "wheel": 0,
+        "extra": 0.1868097882963357
+      },
+      {
+        "start_s": 152.0445931757152,
+        "end_s": 153.50565624046615,
+        "wheel": 1,
+        "extra": 0.17042300566685734
+      }
+    ]
+  },
+  "scan": {
+    "n_raw": 1181,
+    "n_perturbado": 1181,
+    "n_pares": 1181,
+    "fracao_pareada": 1.0,
+    "hz_raw": 10.0,
+    "hz_perturbado": 10.0,
+    "feixes_elegiveis_longe_limites": 355150,
+    "dropout_observado": 0.04935097845980572,
+    "feixes_atenuados": 32603,
+    "feixes_atenuados_nan": 32603,
+    "residuo_distancia_m": {
+      "n": 337623,
+      "media": 4.500283351866365e-05,
+      "dp": 0.029980184049806752,
+      "rmse": 0.029980173427459223,
+      "max_abs": 0.1418847143650055
+    }
+  },
+  "imu/data": {
+    "n_raw": 5903,
+    "n_perturbado": 5903,
+    "n_pares": 5903,
+    "fracao_pareada": 1.0,
+    "hz_raw": 50.0,
+    "hz_perturbado": 50.0,
+    "ruido_residual_aceleracao": {
+      "n": 17709,
+      "media": 0.0009523497815033715,
+      "dp": 0.09947133810293703,
+      "rmse": 0.09947308854275307,
+      "max_abs": 0.40802437523704743
+    },
+    "ruido_residual_giroscopio": {
+      "n": 17709,
+      "media": -8.079399396487307e-05,
+      "dp": 0.00999541859285137,
+      "rmse": 0.009995462912864935,
+      "max_abs": 0.040757593002717855
+    },
+    "bias_rad_s": [
+      0.009314318193621558,
+      0.006543557377916212,
+      -0.002062610443510161
+    ],
+    "frequencia_modelada_hz": 15.0
+  },
+  "odom": {
+    "n_raw": 5903,
+    "n_perturbado": 5903,
+    "n_pares": 5903,
+    "fracao_pareada": 1.0,
+    "hz_raw": 50.0,
+    "hz_perturbado": 50.0,
+    "n_tf_stamps": 5903,
+    "n_tf_pareados": 5903,
+    "fracao_tf_pareada": 1.0,
+    "erro_tf_posicao_m": {
+      "n": 5903,
+      "media": 0.0,
+      "dp": 0.0,
+      "rmse": 0.0,
+      "max_abs": 0.0
+    },
+    "erro_tf_yaw_rad": {
+      "n": 5903,
+      "media": 0.0,
+      "dp": 0.0,
+      "rmse": 0.0,
+      "max_abs": 0.0
+    },
+    "tf_duplicados": 0,
+    "escala_rodas_R_L": [
+      1.0110072435779949,
+      1.0604300973699599
+    ],
+    "eventos_slip": [
+      {
+        "start_s": 5.796153812646506,
+        "end_s": 7.384852079169432,
+        "wheel": 0,
+        "extra": 0.2285375887376638
+      },
+      {
+        "start_s": 61.46862650537241,
+        "end_s": 62.60447378162469,
+        "wheel": 0,
+        "extra": 0.17692948322205776
+      },
+      {
+        "start_s": 80.23546066263964,
+        "end_s": 81.35123864038412,
+        "wheel": 0,
+        "extra": 0.22006412141765797
+      },
+      {
+        "start_s": 100.89491389135134,
+        "end_s": 102.78643443894207,
+        "wheel": 0,
+        "extra": 0.22496356381416643
+      },
+      {
+        "start_s": 149.96107892505327,
+        "end_s": 151.09630273921144,
+        "wheel": 0,
+        "extra": 0.1868097882963357
+      },
+      {
+        "start_s": 152.0445931757152,
+        "end_s": 153.50565624046615,
+        "wheel": 1,
+        "extra": 0.17042300566685734
+      }
+    ],
+    "residuo_modelo_incremental_pos_m": {
+      "n": 5902,
+      "media": 8.463923077427097e-18,
+      "dp": 6.711590981297553e-17,
+      "rmse": 6.764185183997549e-17,
+      "max_abs": 9.930136612989092e-16
+    },
+    "residuo_modelo_incremental_yaw_rad": {
+      "n": 5902,
+      "media": 8.538760038709339e-17,
+      "dp": 2.356233348093453e-16,
+      "rmse": 2.5059926477231276e-16,
+      "max_abs": 2.220446049250313e-15
+    },
+    "residuo_modelo_twist": {
+      "n": 5902,
+      "media": 2.1299216566683346e-13,
+      "dp": 2.37813488088231e-13,
+      "rmse": 3.192355484026579e-13,
+      "max_abs": 1.1209561128890593e-12
+    }
+  },
+  "status": "ok",
+  "escopo": "Integridade e coerencia das perturbacoes; estatisticas descritivas de piloto. Nao certifica desempenho SLAM nem causalidade.",
+  "experimento": 1064,
+  "intervalo_oficial_s": [
+    42.5,
+    158.553
+  ],
+  "janela_validacao_sensorial_s": [
+    41.5,
+    159.553
+  ],
+  "topicos_presentes": [
+    "/imu/data",
+    "/odom",
+    "/raw/imu/data",
+    "/raw/odom",
+    "/raw/scan",
+    "/scan",
+    "/sensor_uncertainty/status",
+    "/tf"
+  ]
+}

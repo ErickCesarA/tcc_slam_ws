@@ -1,0 +1,43 @@
+[INFO] [1797626997.546394895] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797626997.547936482] [bt_navigator]: Creating
+[INFO] [1797627002.012310361] [bt_navigator]: Configuring
+[INFO] [1797627002.024062526] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[WARN] [1797627002.028400541] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+Make sure these match your BT and there are not other sources of error codes youreported to your application
+[INFO] [1797627002.047481061] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627002.106909046] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[WARN] [1797627002.108350310] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+Make sure these match your BT and there are not other sources of error codes youreported to your application
+[INFO] [1797627002.124854213] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627004.733924845] [bt_navigator]: Activating
+[INFO] [1797627004.776914908] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[INFO] [1797627004.819793609] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[INFO] [1797627004.820798591] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1797627013.456263784] [bt_navigator]: Begin navigating from current location (0.81, -0.07) to (1.63, 0.13)
+[WARN] [1797627017.506991940] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [22]
+[INFO] [1797627021.596603130] [bt_navigator]: Goal succeeded
+[INFO] [1797627023.466001538] [bt_navigator]: Begin navigating from current location (1.70, 0.01) to (-3.17, 0.43)
+[INFO] [1797627050.111354218] [bt_navigator]: Goal succeeded
+[INFO] [1797627051.466347378] [bt_navigator]: Begin navigating from current location (-3.13, 0.42) to (-4.67, 1.23)
+[INFO] [1797627058.337127436] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1797627058.337242973] [bt_navigator]: Goal canceled
+[INFO] [1797627059.493650093] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797627059.493703783] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1797627059.493796441] [bt_navigator]: Deactivating
+[INFO] [1797627059.493822685] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1797627059.594192523] [bt_navigator]: Cleaning up
+[INFO] [1797627059.619284734] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[WARN] [1797627059.619331388] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1797627059.626745147] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[WARN] [1797627059.626779274] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1797627059.628835624] [bt_navigator]: Completed Cleaning up
+[INFO] [1797627059.628865346] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

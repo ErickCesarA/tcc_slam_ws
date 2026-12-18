@@ -1,0 +1,13 @@
+mapa,movimentacao,incertezas,metodo,planejados,aquisicoes_validas,concluidos,falhas_funcionais,falhas_operacionais,nao_validados,aptos_todas_metricas,taxa_conclusao_pct
+1,fronteiras,nao,ekf,1,1,1,0,0,0,0,100.0
+1,fronteiras,nao,graph,1,1,1,0,0,0,0,100.0
+1,fronteiras,nao,rbpf,1,1,0,0,1,0,0,0.0
+1,fronteiras,sim,ekf,1,1,1,0,0,0,0,100.0
+1,fronteiras,sim,graph,1,1,1,0,0,0,0,100.0
+1,fronteiras,sim,rbpf,1,1,0,0,1,0,0,0.0
+2,rota_fixa,nao,ekf,1,1,0,0,1,0,0,0.0
+2,rota_fixa,nao,graph,1,1,1,0,0,0,0,100.0
+2,rota_fixa,nao,rbpf,1,1,1,0,0,0,0,100.0
+2,rota_fixa,sim,ekf,1,1,0,0,1,0,0,0.0
+2,rota_fixa,sim,graph,1,1,1,0,0,0,0,100.0
+2,rota_fixa,sim,rbpf,1,1,1,0,0,0,0,100.0

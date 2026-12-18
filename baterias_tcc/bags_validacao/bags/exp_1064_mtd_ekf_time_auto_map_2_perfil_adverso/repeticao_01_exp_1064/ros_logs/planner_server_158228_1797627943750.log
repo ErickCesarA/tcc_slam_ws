@@ -1,0 +1,134 @@
+[INFO] [1797627944.500886053] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627944.502383329] [planner_server]: Creating
+[INFO] [1797627944.513041279] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627944.513497644] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1797627949.608698744] [planner_server]: Configuring
+[INFO] [1797627949.608774050] [global_costmap.global_costmap]: Configuring
+[INFO] [1797627949.617168191] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1797627949.620323796] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797627949.622325315] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1797627949.622362129] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797627949.622473109] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1797627949.625396737] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797627949.625442970] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1797627949.625609052] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797627949.652487743] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[WARN] [1797627949.652543493] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+Map origin: (-10, -10) | Resolution: 0
+[INFO] [1797627949.652935985] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1797627949.652974091] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1797627949.653213828] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1797627950.782879602] [planner_server]: Activating
+[INFO] [1797627950.782925533] [global_costmap.global_costmap]: Activating
+[INFO] [1797627950.782935548] [global_costmap.global_costmap]: Checking transform
+[INFO] [1797627950.783022298] [global_costmap.global_costmap]: start
+[INFO] [1797627951.333851253] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1797627951.334998854] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1797627959.678172372] [planner_server]: Computing path to goal.
+[INFO] [1797627968.021222621] [planner_server]: Computing path to goal.
+[INFO] [1797627973.863128655] [planner_server]: Computing path to goal.
+[INFO] [1797627986.548198355] [planner_server]: Computing path to goal.
+[INFO] [1797627998.979665538] [planner_server]: Computing path to goal.
+[INFO] [1797628015.414407391] [planner_server]: Computing path to goal.
+[INFO] [1797628016.444667845] [planner_server]: Computing path to goal.
+[INFO] [1797628018.474913537] [planner_server]: Computing path to goal.
+[INFO] [1797628019.496165508] [planner_server]: Computing path to goal.
+[INFO] [1797628020.526252473] [planner_server]: Computing path to goal.
+[INFO] [1797628021.546135594] [planner_server]: Computing path to goal.
+[INFO] [1797628023.577505214] [planner_server]: Computing path to goal.
+[INFO] [1797628026.619177209] [planner_server]: Computing path to goal.
+[INFO] [1797628027.639880248] [planner_server]: Computing path to goal.
+[INFO] [1797628029.668844673] [planner_server]: Computing path to goal.
+[WARN] [1797628029.672896310] [planner_server]: GridBasedplugin failed to plan from (3.62, 2.88) [q: 0.00, 0.00, 0.77, 0.64] (yaw: 1.74) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628029.672966012] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.62, 2.88) [q: 0.00, 0.00, 0.77, 0.64] (yaw: 1.74) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628029.688742456] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628029.688822407] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628029.689719197] [planner_server]: Computing path to goal.
+[WARN] [1797628029.833978817] [planner_server]: GridBasedplugin failed to plan from (3.56, 2.92) [q: 0.00, 0.00, 0.72, 0.69] (yaw: 1.62) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628029.834074604] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.56, 2.92) [q: 0.00, 0.00, 0.72, 0.69] (yaw: 1.62) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628029.889764159] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628029.889806589] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628029.890606899] [planner_server]: Computing path to goal.
+[WARN] [1797628030.335536446] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2523 Hz Waited 0.439000s for costmap update.
+[INFO] [1797628031.352917690] [planner_server]: Computing path to goal.
+[INFO] [1797628032.374410035] [planner_server]: Computing path to goal.
+[INFO] [1797628033.395295774] [planner_server]: Computing path to goal.
+[INFO] [1797628034.415024703] [planner_server]: Computing path to goal.
+[WARN] [1797628034.422144779] [planner_server]: GridBasedplugin failed to plan from (3.43, 2.74) [q: 0.00, 0.00, -0.74, 0.67] (yaw: -1.68) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628034.422211382] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.43, 2.74) [q: 0.00, 0.00, -0.74, 0.67] (yaw: -1.68) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628034.434862344] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628034.434915568] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628034.435250279] [planner_server]: Computing path to goal.
+[WARN] [1797628034.830031976] [planner_server]: GridBasedplugin failed to plan from (3.43, 2.65) [q: 0.00, 0.00, -0.69, 0.72] (yaw: -1.52) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628034.830106356] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.43, 2.65) [q: 0.00, 0.00, -0.69, 0.72] (yaw: -1.52) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628036.665631072] [planner_server]: Computing path to goal.
+[WARN] [1797628036.672278389] [planner_server]: GridBasedplugin failed to plan from (3.46, 2.56) [q: 0.00, 0.00, 0.08, 1.00] (yaw: 0.15) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628036.672357096] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.46, 2.56) [q: 0.00, 0.00, 0.08, 1.00] (yaw: 0.15) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628036.684919651] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628036.684982941] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628036.685717998] [planner_server]: Computing path to goal.
+[INFO] [1797628037.845577946] [planner_server]: Computing path to goal.
+[INFO] [1797628038.866574635] [planner_server]: Computing path to goal.
+[INFO] [1797628039.896971644] [planner_server]: Computing path to goal.
+[INFO] [1797628040.926649694] [planner_server]: Computing path to goal.
+[INFO] [1797628041.946760301] [planner_server]: Computing path to goal.
+[INFO] [1797628042.966967664] [planner_server]: Computing path to goal.
+[INFO] [1797628043.997347468] [planner_server]: Computing path to goal.
+[INFO] [1797628045.017175744] [planner_server]: Computing path to goal.
+[INFO] [1797628046.038686958] [planner_server]: Computing path to goal.
+[INFO] [1797628047.059135256] [planner_server]: Computing path to goal.
+[INFO] [1797628048.083386786] [planner_server]: Computing path to goal.
+[INFO] [1797628049.113865088] [planner_server]: Computing path to goal.
+[INFO] [1797628050.144040952] [planner_server]: Computing path to goal.
+[WARN] [1797628050.150457474] [planner_server]: GridBasedplugin failed to plan from (3.44, 1.74) [q: 0.00, 0.00, 0.91, 0.41] (yaw: 2.30) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628050.150506443] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.44, 1.74) [q: 0.00, 0.00, 0.91, 0.41] (yaw: 2.30) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628050.163253055] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628050.163301513] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628050.163642632] [planner_server]: Computing path to goal.
+[INFO] [1797628051.353567539] [planner_server]: Computing path to goal.
+[INFO] [1797628052.383455461] [planner_server]: Computing path to goal.
+[INFO] [1797628053.405387971] [planner_server]: Computing path to goal.
+[WARN] [1797628053.412147414] [planner_server]: GridBasedplugin failed to plan from (3.48, 1.75) [q: 0.00, 0.00, -0.80, 0.60] (yaw: -1.84) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628053.412212220] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.48, 1.75) [q: 0.00, 0.00, -0.80, 0.60] (yaw: -1.84) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628053.415368814] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628053.415418237] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628053.415726295] [planner_server]: Computing path to goal.
+[WARN] [1797628053.840794572] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3474 Hz Waited 0.421000s for costmap update.
+[INFO] [1797628054.865890606] [planner_server]: Computing path to goal.
+[INFO] [1797628055.885342253] [planner_server]: Computing path to goal.
+[INFO] [1797628056.906345988] [planner_server]: Computing path to goal.
+[INFO] [1797628057.916710241] [planner_server]: Computing path to goal.
+[INFO] [1797628058.946759879] [planner_server]: Computing path to goal.
+[INFO] [1797628059.967601799] [planner_server]: Computing path to goal.
+[INFO] [1797628061.006599776] [planner_server]: Computing path to goal.
+[INFO] [1797628062.017682182] [planner_server]: Computing path to goal.
+[INFO] [1797628063.047734175] [planner_server]: Computing path to goal.
+[INFO] [1797628064.070254827] [planner_server]: Computing path to goal.
+[INFO] [1797628065.090335400] [planner_server]: Computing path to goal.
+[INFO] [1797628066.120439052] [planner_server]: Computing path to goal.
+[INFO] [1797628067.150504962] [planner_server]: Computing path to goal.
+[INFO] [1797628068.179982336] [planner_server]: Computing path to goal.
+[INFO] [1797628069.200531692] [planner_server]: Computing path to goal.
+[INFO] [1797628070.221588580] [planner_server]: Computing path to goal.
+[INFO] [1797628071.371443993] [planner_server]: Computing path to goal.
+[INFO] [1797628072.411980038] [planner_server]: Computing path to goal.
+[INFO] [1797628073.441336261] [planner_server]: Computing path to goal.
+[WARN] [1797628073.449878131] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[ERROR] [1797628073.449906367] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[WARN] [1797628073.450006832] [planner_server]: GridBasedplugin failed to plan from (3.41, 0.44) [q: 0.00, 0.00, -0.76, 0.66] (yaw: -1.71) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"
+[WARN] [1797628073.450030290] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (3.41, 0.44) [q: 0.00, 0.00, -0.76, 0.66] (yaw: -1.71) to (3.95, 3.65) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Failed to create plan with tolerance of: 0.150000"'.
+[INFO] [1797628073.462049494] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[INFO] [1797628073.462112274] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[INFO] [1797628073.462515394] [planner_server]: Computing path to goal.
+[WARN] [1797628073.846767590] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6042 Hz Waited 0.380000s for costmap update.
+[INFO] [1797628074.871246553] [planner_server]: Computing path to goal.
+[INFO] [1797628077.080362987] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797628077.080403136] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1797628077.080460716] [planner_server]: Deactivating
+[INFO] [1797628077.080490111] [global_costmap.global_costmap]: Deactivating

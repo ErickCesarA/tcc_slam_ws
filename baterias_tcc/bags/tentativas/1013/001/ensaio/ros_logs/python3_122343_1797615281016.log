@@ -1,0 +1,6 @@
+[INFO] [1797615281.058849365] [readiness_monitor_pre_nav]: Monitor iniciado: pre_nav
+[INFO] [1797615282.050623714] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797615283.050519084] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797615284.050503372] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797615285.050534704] [readiness_monitor_pre_nav]: Aguardando: clock
+[INFO] [1797615286.050506666] [readiness_monitor_pre_nav]: Todas as condições foram atendidas.

@@ -1,0 +1,9 @@
+[INFO] [1797616440.296794399] [smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616440.298442505] [smoother_server]: Creating smoother server
+[WARN] [1797616441.130819005] [smoother_server.rclcpp]: failed to send response to /smoother_server/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:164, at ./src/rcl/service.c:392
+[INFO] [1797616530.519635265] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797616530.519689689] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1797616530.519764135] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.

@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "topics": {
+    "/global_costmap/costmap": {
+      "samples": 2,
+      "stamp_s": 32.024,
+      "wall": 24130.008097402
+    },
+    "/local_costmap/costmap": {
+      "samples": 2,
+      "stamp_s": 31.601,
+      "wall": 24129.584466947
+    }
+  }
+}

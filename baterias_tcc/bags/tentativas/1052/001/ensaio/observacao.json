@@ -1,0 +1,124 @@
+{
+  "classificacao": "inconclusivo",
+  "eventos_monitor_quantidade": 0,
+  "fase": "startup",
+  "fim_previsto_simulado_s": null,
+  "infra_fresh_final": true,
+  "inicio_simulado_s": null,
+  "motivo": "Nav2 nao ativo dentro do limite real; estados={'controller_server': 'inactive', 'smoother_server': 'unconfigured', 'planner_server': 'unconfigured', 'route_server': 'unconfigured', 'behavior_server': 'unconfigured', 'velocity_smoother': 'unconfigured', 'collision_monitor': 'unconfigured', 'bt_navigator': 'unconfigured', 'waypoint_follower': 'unconfigured'}, actions=False, cmd_vel={'/cmd_vel_nav': False, '/cmd_vel_smoothed': False, '/cmd_vel': False}",
+  "status_sensorial_final": {
+    "count": {
+      "duplicates": 0,
+      "imu": 5648,
+      "odom": 5648,
+      "scan": 1130,
+      "tf_other": 0,
+      "tf_raw_odom": 5648
+    },
+    "first_stamp_s": {
+      "imu": 0.041,
+      "odom": 0.043000000000000003,
+      "scan": 0.042
+    },
+    "imu_bias_rad_s": [
+      0.009314318193621558,
+      0.006543557377916212,
+      -0.002062610443510161
+    ],
+    "imu_origin_s": 0.041,
+    "imu_phases": [
+      [
+        5.7199936018606685,
+        5.958649255092282,
+        5.535430231480616
+      ],
+      [
+        4.479239812556702,
+        0.6936352372299568,
+        3.8753534335896176
+      ]
+    ],
+    "invalid_ranges": "unknown_nan",
+    "last_stamp_s": {
+      "imu": 112.98,
+      "odom": 112.983,
+      "scan": 112.9
+    },
+    "lidar": {
+      "attenuated": 15067,
+      "dropout": 19466,
+      "eligible": 391733,
+      "noise_n": 391733,
+      "noise_sq_sum": 352.8650203606171,
+      "noise_sum": -16.70690226990237,
+      "out_of_range": 82,
+      "scans": 1130
+    },
+    "max_callback_ms": {
+      "imu": 2.8455199990276014,
+      "odom": 1.5414350000355626,
+      "scan": 0.5250070007605245
+    },
+    "mode": "adverso",
+    "profile": {
+      "imu": {
+        "acceleration_amplitude_m_s2": 0.3,
+        "acceleration_noise_std_m_s2": 0.1,
+        "angular_amplitude_rad_s": 0.03,
+        "angular_bias_std_rad_s": 0.005,
+        "angular_noise_std_rad_s": 0.01,
+        "vibration_frequency_hz": 15.0
+      },
+      "lidar": {
+        "dropout_probability": 0.05,
+        "effective_range_factor": 0.8,
+        "range_noise_std_m": 0.03
+      },
+      "odometry": {
+        "slip_duration_max_s": 2.0,
+        "slip_duration_min_s": 1.0,
+        "slip_max": 0.25,
+        "slip_mean_interval_s": 20.0,
+        "slip_min": 0.15,
+        "wheel_scale_bias": 0.05,
+        "wheel_scale_std": 0.02,
+        "wheel_separation_m": 0.32
+      },
+      "versao": "adverso_v1"
+    },
+    "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+    "relay_version": "common_v2",
+    "seed": 277989610,
+    "slip_events": [
+      {
+        "end_s": 7.387852079169432,
+        "extra": 0.2285375887376638,
+        "start_s": 5.799153812646506,
+        "wheel": 0
+      },
+      {
+        "end_s": 62.60747378162469,
+        "extra": 0.17692948322205776,
+        "start_s": 61.47162650537241,
+        "wheel": 0
+      },
+      {
+        "end_s": 81.35423864038411,
+        "extra": 0.22006412141765797,
+        "start_s": 80.23846066263962,
+        "wheel": 0
+      },
+      {
+        "end_s": 102.78943443894205,
+        "extra": 0.22496356381416643,
+        "start_s": 100.89791389135132,
+        "wheel": 0
+      }
+    ],
+    "wheel_scale_R_L": [
+      1.0110072435779949,
+      1.0604300973699599
+    ]
+  },
+  "ultimo_clock_s": 113.16
+}

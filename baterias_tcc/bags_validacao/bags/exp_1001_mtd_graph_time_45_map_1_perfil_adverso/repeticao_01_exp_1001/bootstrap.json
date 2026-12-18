@@ -1,0 +1,23 @@
+{
+  "policy": "common_fixed_sim_time_v1",
+  "method": "graph",
+  "duration_sim_s": 10.0,
+  "settle_sim_s": 1.0,
+  "speed_m_s": 0.08,
+  "clearance_m": 0.3,
+  "status": "ok",
+  "start_sim_s": 5.722,
+  "start_gt_xyz": [
+    -1.0218188304961866e-08,
+    -3.026832123669279e-10,
+    0.049999652233390354
+  ],
+  "end_sim_s": 16.722,
+  "end_gt_xyz": [
+    0.8000561980421185,
+    -1.662702900525644e-09,
+    0.04999972445678658
+  ],
+  "gt_displacement_m": 0.8000562082603068,
+  "final_clock_s": 16.722
+}

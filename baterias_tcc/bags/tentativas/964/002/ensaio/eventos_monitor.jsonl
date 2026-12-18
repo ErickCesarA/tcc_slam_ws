@@ -1,0 +1,15 @@
+{"event": "ROUTE_LOADED", "timestamp": 33.5, "mode": "rota_fixa", "map_id": 2, "waypoints": 8, "loop": false, "route_file": "mapa_2.json"}
+{"event": "ROUTE_STARTED", "timestamp": 33.5, "mode": "rota_fixa", "map_id": 2, "waypoints": 8, "route_sha256": "874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807"}
+{"event": "GOAL_SENT", "timestamp": 33.5, "mode": "rota_fixa", "map_id": 2, "goal_id": 1, "waypoint_index": 1, "x": 0.0, "y": -1.0, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 33.502, "mode": "rota_fixa", "map_id": 2, "goal_id": 1, "waypoint_index": 1}
+{"event": "GOAL_REACHED", "timestamp": 56.132, "mode": "rota_fixa", "map_id": 2, "goal_id": 1, "waypoint_index": 1, "x": 0.0, "y": -1.0}
+{"event": "GOAL_SENT", "timestamp": 56.132, "mode": "rota_fixa", "map_id": 2, "goal_id": 2, "waypoint_index": 2, "x": 1.15, "y": -1.0, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 56.133, "mode": "rota_fixa", "map_id": 2, "goal_id": 2, "waypoint_index": 2}
+{"event": "GOAL_REACHED", "timestamp": 69.973, "mode": "rota_fixa", "map_id": 2, "goal_id": 2, "waypoint_index": 2, "x": 1.15, "y": -1.0}
+{"event": "GOAL_SENT", "timestamp": 69.973, "mode": "rota_fixa", "map_id": 2, "goal_id": 3, "waypoint_index": 3, "x": 1.15, "y": -3.65, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 69.975, "mode": "rota_fixa", "map_id": 2, "goal_id": 3, "waypoint_index": 3}
+{"event": "GOAL_REACHED", "timestamp": 82.015, "mode": "rota_fixa", "map_id": 2, "goal_id": 3, "waypoint_index": 3, "x": 1.15, "y": -3.65}
+{"event": "GOAL_SENT", "timestamp": 82.015, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4, "x": 3.95, "y": -3.65, "lap": 1}
+{"event": "GOAL_ACCEPTED", "timestamp": 82.017, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4}
+{"event": "GOAL_TIMEOUT", "timestamp": 142.5, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4, "reason": "goal_timeout"}
+{"event": "ROUTE_FAILED", "timestamp": 142.518, "mode": "rota_fixa", "map_id": 2, "goal_id": 4, "waypoint_index": 4, "reason": "goal_timeout; status terminal=5"}

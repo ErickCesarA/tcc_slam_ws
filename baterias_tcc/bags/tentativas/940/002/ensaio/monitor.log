@@ -1,0 +1,33 @@
+[INFO] [1797616013.966369412] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1797616014.766460923] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1797616015.023326723] [fixed_route_runner]: Aguardando TF map -> base_link...
+[INFO] [1797616015.909816272] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1797616015.910208201] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1797616015.911112868] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1797616015.912315132] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1797616024.652884324] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0}
+[INFO] [1797616024.653497388] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0, 'lap': 1}
+[INFO] [1797616024.654150820] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 2, 'waypoint_index': 2}
+[INFO] [1797616030.785142509] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0}
+[INFO] [1797616030.785788685] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65, 'lap': 1}
+[INFO] [1797616030.786472981] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 3, 'waypoint_index': 3}
+[INFO] [1797616043.376226222] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65}
+[INFO] [1797616043.376877463] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65, 'lap': 1}
+[INFO] [1797616043.377520868] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1797616057.648021310] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65}
+[INFO] [1797616057.648634646] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -0.3, 'lap': 1}
+[INFO] [1797616057.649309893] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 5, 'waypoint_index': 5}
+[INFO] [1797616073.852107824] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -0.3}
+[INFO] [1797616073.852776851] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 6, 'waypoint_index': 6, 'x': 3.95, 'y': 3.65, 'lap': 1}
+[INFO] [1797616073.853551917] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 6, 'waypoint_index': 6}
+[INFO] [1797616092.347237833] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 6, 'waypoint_index': 6, 'x': 3.95, 'y': 3.65}
+[INFO] [1797616092.348032628] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 7, 'waypoint_index': 7, 'x': 1.8, 'y': 3.65, 'lap': 1}
+[INFO] [1797616092.348877166] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 7, 'waypoint_index': 7}
+[INFO] [1797616102.979123988] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 7, 'waypoint_index': 7, 'x': 1.8, 'y': 3.65}
+[INFO] [1797616102.979980098] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 8, 'waypoint_index': 8, 'x': 0.0, 'y': 3.65, 'lap': 1}
+[INFO] [1797616102.980839944] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 8, 'waypoint_index': 8}
+[INFO] [1797616110.911289741] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 8, 'waypoint_index': 8, 'x': 0.0, 'y': 3.65}
+[INFO] [1797616110.911514899] [fixed_route_runner]: Evento: ROUTE_LAP_COMPLETED | {'lap': 1, 'waypoints': 8}
+[INFO] [1797616110.911701253] [fixed_route_runner]: Evento: ROUTE_COMPLETED | {'lap': 1, 'elapsed_sim_s': 94.992}
+[INFO] [1797616110.911904458] [fixed_route_runner]: Rota concluida. Aguardando o executor finalizar a gravacao.
+[ros2run]: Received signal:  Interrupt

@@ -1,0 +1,19 @@
+{
+  "directory": "/home/erick/tcc_slam_ws/baterias_tcc/bags/tentativas/1013/002/ensaio",
+  "trial": {
+    "duracao": 45.0,
+    "goal_timeout_sim_s": 60.0,
+    "id": 1013,
+    "id_canonico": 113,
+    "id_nominal": 913,
+    "incertezas": "sim",
+    "mapa": 1,
+    "metodo": "rbpf",
+    "movimentacao": "fronteiras",
+    "ordem": 5,
+    "pasta": "exp_1013_mtd_rbpf_time_45_map_1",
+    "repeticao": 1,
+    "route_timeout_sim_s": 300.0,
+    "seed": 1020232832
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "eventos": [
+    {
+      "cache_frontiers": true,
+      "event": "EXPLORATION_STARTED",
+      "information_gain_radius_m": 3.0,
+      "information_gain_weight": 0.75,
+      "optimize_frontier_detection": true,
+      "reevaluation_enabled": true,
+      "reevaluation_period_s": 8.0,
+      "switch_improvement_fraction": 0.3,
+      "timestamp": 40.0,
+      "version": "5.0"
+    },
+    {
+      "distance": 0.8404503155254324,
+      "event": "FRONTIER_SELECTED",
+      "frontier_size": 20,
+      "goal_id": 1,
+      "information_gain_cells": 377,
+      "information_gain_ratio": 0.37624750499001997,
+      "information_gain_weight": 0.75,
+      "path_length_m": 1.386841953670936,
+      "score": 0.24185834039476475,
+      "timestamp": 40.402,
+      "x": 1.6250001732259989,
+      "y": 0.1250001508742571
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 1,
+      "information_gain_cells": 377,
+      "path_length_m": 1.386841953670936,
+      "timestamp": 40.402,
+      "x": 1.6250001732259989,
+      "y": 0.1250001508742571
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 1,
+      "timestamp": 40.404,
+      "x": 1.6250001732259989,
+      "y": 0.1250001508742571
+    },
+    {
+      "cached": true,
+      "candidate_calls": 1,
+      "candidate_ms_mean": 88.652,
+      "event": "EXPLORATION_PERFORMANCE",
+      "frontier_cache_hits": 0,
+      "frontier_ms_max": 0.962,
+      "frontier_ms_mean": 0.962,
+      "frontier_scans": 1,
+      "gain_calls": 14,
+      "gain_ms_mean": 0.863,
+      "map_changes": 21,
+      "map_messages": 21,
+      "map_revision": 21,
+      "safe_cell_checks": 11648,
+      "timestamp": 45.0,
+      "unchanged_maps": 0,
+      "vectorized": true
+    },
+    {
+      "duration_s": 8.141999999999996,
+      "event": "GOAL_REACHED",
+      "goal_id": 1,
+      "status": 4,
+      "timestamp": 48.544,
+      "x": 1.6250001732259989,
+      "y": 0.1250001508742571
+    },
+    {
+      "distance": 4.895701547761773,
+      "event": "FRONTIER_SELECTED",
+      "frontier_size": 97,
+      "goal_id": 2,
+      "information_gain_cells": 713,
+      "information_gain_ratio": 0.8056497175141243,
+      "information_gain_weight": 0.75,
+      "path_length_m": 5.749999308475486,
+      "score": 0.36392619661438064,
+      "timestamp": 50.408,
+      "x": -3.174999898299575,
+      "y": 0.42500015534460545
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 2,
+      "information_gain_cells": 713,
+      "path_length_m": 5.749999308475486,
+      "timestamp": 50.408,
+      "x": -3.174999898299575,
+      "y": 0.42500015534460545
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 2,
+      "timestamp": 50.414,
+      "x": -3.174999898299575,
+      "y": 0.42500015534460545
+    },
+    {
+      "cached": true,
+      "candidate_calls": 2,
+      "candidate_ms_mean": 130.879,
+      "event": "EXPLORATION_PERFORMANCE",
+      "frontier_cache_hits": 0,
+      "frontier_ms_max": 1.74,
+      "frontier_ms_mean": 1.351,
+      "frontier_scans": 2,
+      "gain_calls": 42,
+      "gain_ms_mean": 0.759,
+      "map_changes": 51,
+      "map_messages": 51,
+      "map_revision": 51,
+      "safe_cell_checks": 37440,
+      "timestamp": 60.0,
+      "unchanged_maps": 0,
+      "vectorized": true
+    },
+    {
+      "candidates": 4,
+      "event": "GOAL_REEVALUATION_STARTED",
+      "goal_id": 2,
+      "remaining_euclidean_m": 2.749252290228022,
+      "timestamp": 64.0
+    },
+    {
+      "alternative_score": 0.3541879251590043,
+      "alternative_x": -1.1749998684972525,
+      "alternative_y": 2.2750001829117537,
+      "current_score": 0.21183455920052885,
+      "event": "GOAL_REEVALUATED",
+      "goal_id": 2,
+      "improvement_fraction": -0.6720025594299728,
+      "switch_threshold": 0.3,
+      "timestamp": 64.403
+    },
+    {
+      "candidates": 5,
+      "event": "GOAL_REEVALUATION_STARTED",
+      "goal_id": 2,
+      "remaining_euclidean_m": 0.9848872499226553,
+      "timestamp": 72.0
+    },
+    {
+      "alternative_score": 0.5411754910146372,
+      "alternative_x": -2.374999886378646,
+      "alternative_y": 3.8250002060085535,
+      "current_score": 0.08739974267513334,
+      "event": "GOAL_REEVALUATED",
+      "goal_id": 2,
+      "improvement_fraction": -5.1919574869481915,
+      "switch_threshold": 0.3,
+      "timestamp": 72.401
+    },
+    {
+      "cached": true,
+      "candidate_calls": 4,
+      "candidate_ms_mean": 107.769,
+      "event": "EXPLORATION_PERFORMANCE",
+      "frontier_cache_hits": 0,
+      "frontier_ms_max": 1.74,
+      "frontier_ms_mean": 1.384,
+      "frontier_scans": 4,
+      "gain_calls": 68,
+      "gain_ms_mean": 0.794,
+      "map_changes": 81,
+      "map_messages": 81,
+      "map_revision": 81,
+      "safe_cell_checks": 59072,
+      "timestamp": 75.0,
+      "unchanged_maps": 0,
+      "vectorized": true
+    },
+    {
+      "duration_s": 26.646,
+      "event": "GOAL_REACHED",
+      "goal_id": 2,
+      "status": 4,
+      "timestamp": 77.054,
+      "x": -3.174999898299575,
+      "y": 0.42500015534460545
+    },
+    {
+      "distance": 1.74117202937952,
+      "event": "FRONTIER_SELECTED",
+      "frontier_size": 8,
+      "goal_id": 3,
+      "information_gain_cells": 1,
+      "information_gain_ratio": 0.017543859649122806,
+      "information_gain_weight": 0.75,
+      "path_length_m": 1.7723490703733527,
+      "score": 0.6184821007668247,
+      "timestamp": 78.404,
+      "x": -4.674999920651317,
+      "y": 1.2250001672655344
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 3,
+      "information_gain_cells": 1,
+      "path_length_m": 1.7723490703733527,
+      "timestamp": 78.404,
+      "x": -4.674999920651317,
+      "y": 1.2250001672655344
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 3,
+      "timestamp": 78.41,
+      "x": -4.674999920651317,
+      "y": 1.2250001672655344
+    }
+  ],
+  "versao": 1
+}

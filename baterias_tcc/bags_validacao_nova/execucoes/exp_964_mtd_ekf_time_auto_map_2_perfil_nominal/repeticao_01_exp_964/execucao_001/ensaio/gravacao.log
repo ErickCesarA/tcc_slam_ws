@@ -1,0 +1,44 @@
+[INFO] [1797631540.482495769] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797631540.482499295] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797631540.485436630] [rosbag2_recorder]: Starting recording to '/home/erick/tcc_slam_ws/baterias_tcc/bags_validacao_nova/execucoes/exp_964_mtd_ekf_time_auto_map_2_perfil_nominal/repeticao_01_exp_964/execucao_001/ensaio/dados/ground_truth'
+[WARN] [1797631540.485459145] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1797631540.487031498] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[INFO] [1797631540.487101827] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797631540.487116208] [rosbag2_recorder]: Recording...
+[INFO] [1797631540.487149801] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797631540.764404572] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[INFO] [1797631540.779512736] [rosbag2_recorder]: Subscribed to topic '/exploration/events_ack'
+[INFO] [1797631540.823014701] [rosbag2_recorder]: Subscribed to topic '/exploration/events'
+[INFO] [1797631541.989650720] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[INFO] [1797631542.225781696] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1797631542.229204335] [rosbag2_recorder]: Subscribed to topic '/raw/scan'
+[INFO] [1797631542.231418546] [rosbag2_recorder]: Subscribed to topic '/raw/tf'
+[INFO] [1797631542.232123011] [rosbag2_recorder]: Subscribed to topic '/raw/odom'
+[INFO] [1797631542.232950320] [rosbag2_recorder]: Subscribed to topic '/raw/imu/data'
+[INFO] [1797631542.313638661] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1797631542.314450610] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1797631542.322670612] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1797631542.323534239] [rosbag2_recorder]: Subscribed to topic '/sensor_uncertainty/status'
+[INFO] [1797631542.324250781] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1797631542.324880529] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1797631548.342566557] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1797631548.344328149] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1797631548.345128066] [rosbag2_recorder]: Subscribed to topic '/ekf/map_builder_status'
+[INFO] [1797631548.367526048] [rosbag2_recorder]: Subscribed to topic '/landmark_observations'
+[INFO] [1797631550.093401424] [rosbag2_recorder]: Subscribed to topic '/state_viz'
+[INFO] [1797631550.094380212] [rosbag2_recorder]: Subscribed to topic '/data_association_viz'
+[INFO] [1797631550.095268221] [rosbag2_recorder]: Subscribed to topic '/ekf/pose_at_update'
+[INFO] [1797631574.298922857] [rosbag2_recorder]: Subscribed to topic '/local_costmap/costmap'
+[INFO] [1797631574.366014640] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1797631574.469784806] [rosbag2_recorder]: Subscribed to topic '/global_costmap/costmap'
+[INFO] [1797631574.501518199] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1797631574.511911239] [rosbag2_recorder]: Subscribed to topic '/compute_path_to_pose/_action/status'
+[INFO] [1797631574.709793527] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1797631574.808404249] [rosbag2_recorder]: Subscribed to topic '/navigate_to_pose/_action/feedback'
+[INFO] [1797631574.811293074] [rosbag2_recorder]: Subscribed to topic '/navigate_to_pose/_action/status'
+[INFO] [1797631574.811349343] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797631574.811358182] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1797631619.624566362] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1797631619.633801382] [rosbag2_recorder]: Recording stopped
+[WARN] [1797631619.633826457] [rosbag2_recorder]: Number of messages lost on the transport layer: 355
+[INFO] [1797631619.638335784] [rosbag2_recorder]: Event publisher thread: Exited

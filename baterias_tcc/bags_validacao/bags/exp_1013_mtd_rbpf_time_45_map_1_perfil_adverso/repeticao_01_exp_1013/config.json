@@ -1,0 +1,20 @@
+{
+  "directory": "/home/erick/tcc_slam_ws/baterias_tcc/bags_validacao/execucoes/exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso/repeticao_01_exp_1013/execucao_001/ensaio",
+  "trial": {
+    "duracao": 45.0,
+    "goal_timeout_sim_s": 60.0,
+    "grupo": "exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso",
+    "id": 1013,
+    "id_canonico": 113,
+    "id_nominal": 913,
+    "incertezas": "sim",
+    "mapa": 1,
+    "metodo": "rbpf",
+    "movimentacao": "fronteiras",
+    "ordem": 5,
+    "pasta": "exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso/repeticao_01_exp_1013",
+    "repeticao": 1,
+    "route_timeout_sim_s": 300.0,
+    "seed": 1020232832
+  }
+}

@@ -1,0 +1,16 @@
+/home/erick/tcc_slam_ws/validar_incertezas.py:204: DeprecationWarning: Use read_next_ext() which returns both send and receive timestamps instead of just receive timestamp.
+  topic,raw,_=r.read_next()
+Validacao sensorial: ok | /home/erick/tcc_slam_ws/baterias_tcc/bags_validacao_nova/analises/analise_20261218_222044/experimentos/exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso/repeticao_01_exp_1013/validacao_sensorial.json
+status_perfil_seed: True
+status_final_disponivel: True
+status_sem_reset: True
+status_modelos_ativos: True
+pareamento_scan: True
+pareamento_imu/data: True
+pareamento_odom: True
+lidar_limites_estrutura: True
+imu_estrutura: True
+odom_tf_coerentes: True
+odom_tf_sem_duplicatas: True
+odom_frames: True
+odom_modelo_incremental: True

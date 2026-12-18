@@ -1,0 +1,40 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,17:56:25.923114
+################################################################################
+
+Edge Registration Decider Strategy [ERD]: 
+ICP Goodness-based Registration Procedure Summary: 
+################################################################################
+
+
+------------------- CICPCriteriaERD: MRPT CTimeLogger report --------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+CICPCriteriaERD::getICPEdge                  21 653.5us 989.9us   2.1ms  20.8ms
+------------------- CICPCriteriaERD: MRPT CTimeLogger report --------------------
+
+
+[14:55:48.8292|DEBUG|CICPCriteriaERD] Initialized time, output logger instances.
+[14:55:48.8292|DEBUG|CICPCriteriaERD] Initialized class object
+[14:55:48.8296|DEBUG|CICPCriteriaERD] Fetched the graph pointer successfully
+[14:55:48.8297|DEBUG|CICPCriteriaERD] Fetched the CCRiticalSection successfully
+[14:55:48.8299|DEBUG|CICPCriteriaERD] Loading corresponding parameters
+[14:55:48.8301|DEBUG|CICPCriteriaERD] Successfully loaded parameters. 
+[14:55:54.3402|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:55:54.3402|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 2
+[14:55:55.5602|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:55:55.5602|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 3
+[14:55:56.7802|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:55:56.7802|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 4
+[14:55:58.0002|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:55:58.0002|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 5
+[14:55:59.2202|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:55:59.2202|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 6
+[14:56:00.4404|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:56:00.4404|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 7
+[14:56:01.6603|DEBUG|CICPCriteriaERD] New node has been registered!
+[14:56:01.6603|DEBUG|CICPCriteriaERD] Added laser scans of nodeID: 8
+
+

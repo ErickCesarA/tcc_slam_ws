@@ -1,0 +1,295 @@
+[INFO] [1797616131.123557891] [landmark_detector]: Detector automatico de landmarks iniciado.
+[INFO] [1797616134.719338929] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 29
+Segmentos de reta: 21
+Agrupamentos com 2+ retas: 3
+Landmarks detectados: 0
+=================================
+[INFO] [1797616137.719436422] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 27
+Segmentos de reta: 17
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616140.718902855] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 22
+Segmentos de reta: 12
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616143.719103852] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 17
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616146.746829212] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 22
+Segmentos de reta: 14
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616149.748690597] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 25
+Segmentos de reta: 19
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 2
+=================================
+[INFO] [1797616152.794847169] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 32
+Segmentos de reta: 16
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616155.807171433] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 23
+Segmentos de reta: 15
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 0
+=================================
+[INFO] [1797616158.830230432] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 15
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 1
+=================================
+[INFO] [1797616161.829766526] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 16
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 2
+=================================
+[INFO] [1797616164.829234620] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 19
+Segmentos de reta: 10
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616167.829097256] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 17
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616170.831399775] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 20
+Agrupamentos com 2+ retas: 4
+Landmarks detectados: 0
+=================================
+[INFO] [1797616173.831166717] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 16
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616176.830810180] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 20
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 0
+=================================
+[INFO] [1797616179.830871349] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 20
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616182.831383506] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 20
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616185.831614948] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 19
+Segmentos de reta: 12
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 1
+=================================
+[INFO] [1797616188.831773758] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 20
+Segmentos de reta: 12
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616191.831515971] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 21
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616194.832183827] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 30
+Segmentos de reta: 13
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616197.831596096] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 23
+Segmentos de reta: 16
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 3
+=================================
+[INFO] [1797616200.831530089] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 7
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616203.832000000] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 23
+Segmentos de reta: 10
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616206.831938186] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 22
+Segmentos de reta: 8
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616209.833624888] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 23
+Segmentos de reta: 15
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616212.832330483] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 13
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616215.833205853] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 32
+Segmentos de reta: 14
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616218.832115645] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 30
+Segmentos de reta: 12
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616221.832112881] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 17
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616224.833316346] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 25
+Segmentos de reta: 14
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================
+[INFO] [1797616227.831161576] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616230.834408236] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 24
+Segmentos de reta: 13
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616233.834719304] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 24
+Segmentos de reta: 12
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 1
+=================================
+[INFO] [1797616236.834518236] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 5
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616239.834548073] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 10
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616242.836194811] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 28
+Segmentos de reta: 12
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 1
+=================================
+[INFO] [1797616245.836359133] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 29
+Segmentos de reta: 15
+Agrupamentos com 2+ retas: 2
+Landmarks detectados: 0
+=================================
+[INFO] [1797616248.836631535] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 17
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 2
+=================================
+[INFO] [1797616251.836054708] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 26
+Segmentos de reta: 8
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616254.837349045] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 30
+Segmentos de reta: 13
+Agrupamentos com 2+ retas: 0
+Landmarks detectados: 0
+=================================
+[INFO] [1797616257.836095951] [landmark_detector]: 
+========== DIAGNOSTICO ==========
+Agrupamentos: 29
+Segmentos de reta: 11
+Agrupamentos com 2+ retas: 1
+Landmarks detectados: 0
+=================================

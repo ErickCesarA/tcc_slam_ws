@@ -1,0 +1,13 @@
+{
+  "aptos_metricas_completas": 11,
+  "aquisicoes_validas": 12,
+  "classificacoes": {
+    "concluido": 11,
+    "falha_operacional": 1
+  },
+  "status_analise": {
+    "falha_registrada": 1,
+    "ok": 11
+  },
+  "total": 12
+}

@@ -26,13 +26,33 @@ class PausaBateria(RuntimeError): pass
 def cmd(args, env=None, timeout=30):
     return subprocess.run(args,cwd=WS,env=env,check=True,capture_output=True,text=True,timeout=timeout).stdout.strip()
 
+def snapshot_local(ws):
+    """Assina todos os arquivos rastreados e nao ignorados sem alterar o index."""
+    raw=subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard","-z"],cwd=ws)
+    entries={}
+    for name in sorted(set(os.fsdecode(x) for x in raw.split(b"\0") if x)):
+        path=ws/name
+        if path.is_symlink():
+            entries[name]={"link":os.readlink(path),"sha256":sha(path) if path.is_file() else None}
+        elif path.is_file():
+            entries[name]={"sha256":sha(path)}
+        elif not path.exists():
+            entries[name]={"ausente":True}
+        else:
+            raise PausaBateria("Snapshot local nao pode assinar diretorio/submodulo: "+name)
+    return {"sha256":digest(entries),"arquivos":len(entries)}
+
+
 def fingerprint(args):
     from executar_experimento import registrar_proveniencia
     from ament_index_python.packages import get_package_share_directory
     if Path(cmd(["git","rev-parse","--show-toplevel"])).resolve()!=WS:
         raise PausaBateria("Execute no repositorio original.")
-    if cmd(["git","status","--porcelain"]):
-        raise PausaBateria("Git possui alteracoes. Revise e faca commit antes da aquisicao.")
+    local=getattr(args,"piloto_local",False)
+    if local and args.modo!="piloto":
+        raise PausaBateria("--piloto-local e exclusivo para validacao; oficial exige commit limpo.")
+    if cmd(["git","status","--porcelain"]) and not local:
+        raise PausaBateria("Git possui alteracoes. Para validacao sem commit, use --modo piloto --piloto-local.")
     worlds=WS/"src/tcc_slam_description/worlds"
     prov=registrar_proveniencia(WS,worlds/"tcc_world.sdf")
     installed=Path(get_package_share_directory("tcc_slam_description"))/"worlds"
@@ -53,6 +73,10 @@ def fingerprint(args):
     packages["nav2/navigation_launch.py"]=sha(nav2_launch)
     try: dpkg=digest(cmd(["dpkg-query","-W","-f=${Package}=${Version}\\n"],timeout=30))
     except (OSError,subprocess.SubprocessError): dpkg=None
+    # O piloto local nao pode liberar a bateria oficial: sua assinatura e
+    # distinta e inclui o snapshot completo do codigo ainda nao commitado.
+    if local:
+        prov["snapshot_piloto_local"]=snapshot_local(WS)
     return {"proveniencia":prov,"worlds":maps,"packages":packages,"dpkg_sha256":dpkg,
             "host":platform.node(),"machine":platform.machine(),"cpu_count":os.cpu_count(),
             "environment":{k:os.environ.get(k) for k in ("ROS_DISTRO","RMW_IMPLEMENTATION","CYCLONEDDS_URI","FASTRTPS_DEFAULT_PROFILES_FILE","AMENT_PREFIX_PATH","ROS_SECURITY_ENABLE")},
@@ -413,6 +437,7 @@ def main():
     p.add_argument("--planejar",action="store_true",help="Imprime plano JSON sem iniciar ROS")
     p.add_argument("--domain",type=int,default=41)
     p.add_argument("--gui",action="store_true",help="Executa todos os ensaios com GUI, em vez de headless")
+    p.add_argument("--piloto-local",action="store_true",help="Valida codigo local sem git add/commit; nunca libera aquisicao oficial")
     p.add_argument("--tag")
     p.add_argument("--piloto-aprovado",type=name)
     p.add_argument("--max-execucoes",type=int,default=2)

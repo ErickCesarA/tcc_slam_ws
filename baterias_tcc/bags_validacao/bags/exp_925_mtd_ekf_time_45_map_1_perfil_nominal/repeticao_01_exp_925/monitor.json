@@ -1,0 +1,91 @@
+{
+  "event_count": 20,
+  "infra_fresh": true,
+  "lifecycle_managers": [
+    "lifecycle_manager_navigation"
+  ],
+  "nav_actions_ready": true,
+  "nav_states": {
+    "behavior_server": "active",
+    "bt_navigator": "active",
+    "collision_monitor": "active",
+    "controller_server": "active",
+    "planner_server": "active",
+    "route_server": "active",
+    "smoother_server": "active",
+    "velocity_smoother": "active",
+    "waypoint_follower": "active"
+  },
+  "nav_velocity_chain": {
+    "/cmd_vel": true,
+    "/cmd_vel_nav": true,
+    "/cmd_vel_smoothed": true
+  },
+  "nav_velocity_endpoints": {
+    "/cmd_vel": {
+      "publishers": [
+        "collision_monitor"
+      ],
+      "subscribers": [
+        "rosbag2_recorder",
+        "sensor_bridge"
+      ]
+    },
+    "/cmd_vel_nav": {
+      "publishers": [
+        "behavior_server",
+        "controller_server"
+      ],
+      "subscribers": [
+        "rosbag2_recorder",
+        "velocity_smoother"
+      ]
+    },
+    "/cmd_vel_smoothed": {
+      "publishers": [
+        "velocity_smoother"
+      ],
+      "subscribers": [
+        "collision_monitor",
+        "rosbag2_recorder"
+      ]
+    }
+  },
+  "nodes": [
+    "landmark_detector",
+    "mrpt_ekf_slam_2d",
+    "transform_listener_impl_64ba92bc38b0",
+    "ekf_map_builder",
+    "rosbag2_recorder",
+    "monitor_experimento",
+    "controller_server",
+    "local_costmap",
+    "transform_listener_impl_606d9915dfd0",
+    "smoother_server",
+    "planner_server",
+    "global_costmap",
+    "transform_listener_impl_62f72cfde2c0",
+    "route_server",
+    "behavior_server",
+    "bt_navigator",
+    "bt_navigator_navigate_to_pose_rclcpp_node",
+    "bt_navigator_navigate_through_poses_rclcpp_node",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor",
+    "docking_server",
+    "following_server",
+    "lifecycle_manager_navigation",
+    "frontier_explorer",
+    "robot_state_publisher",
+    "sensor_bridge",
+    "tf_bridge",
+    "sensor_uncertainty",
+    "ground_truth_odom"
+  ],
+  "phase": "motion",
+  "recorder": true,
+  "sim_s": 82.651,
+  "start_sim_s": 38.0,
+  "wall_monotonic": 20567.367775955
+}

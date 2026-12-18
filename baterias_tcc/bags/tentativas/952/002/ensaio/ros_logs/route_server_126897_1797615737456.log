@@ -1,0 +1,7 @@
+[INFO] [1797615737.809299220] [route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797615827.439532885] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797615827.439596271] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[INFO] [1797615827.439674892] [route_server]: Destroying bond (route_server) to lifecycle manager.

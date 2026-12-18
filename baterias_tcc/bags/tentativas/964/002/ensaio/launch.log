@@ -1,0 +1,1323 @@
+[INFO] [launch]: All log files can be found below /home/erick/tcc_slam_ws/baterias_tcc/bags/tentativas/964/002/ensaio/ros_logs/2026-12-18-15-02-26-460278-erick-pc-134484
+[INFO] [launch]: Default logging verbosity is set to INFO
+Perfil sensorial: nominal; seed=277989610
+
+
+============================================================
+ MAPA SELECIONADO: 2
+ ARQUIVO SDF: tcc_world_2.sdf
+ WORLD GAZEBO: tcc_world_2
+============================================================
+
+
+[INFO] [launch.user]: Iniciando simulacao com o mapa 2: tcc_world_2
+[INFO] [gz-1]: process started with pid [134499]
+[INFO] [robot_state_publisher-2]: process started with pid [134500]
+[INFO] [parameter_bridge-3]: process started with pid [134501]
+[INFO] [parameter_bridge-4]: process started with pid [134502]
+[INFO] [sensor_uncertainty-5]: process started with pid [134503]
+[INFO] [ground_truth_odom-6]: process started with pid [134504]
+[INFO] [ros2-7]: process started with pid [134505]
+[INFO] [navigation_gate_pre_slam-8]: process started with pid [134506]
+[robot_state_publisher-2] [WARN] [1797616946.593665547] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1797616946.593754812] [robot_state_publisher]: Robot initialized
+[ground_truth_odom-6] [INFO] [1797616946.603454610] [ground_truth_odom]: Assinado em: /world/tcc_world_2/pose/info
+[ground_truth_odom-6] [INFO] [1797616946.603527092] [ground_truth_odom]: Modelo monitorado: tcc_robot
+[parameter_bridge-4] [INFO] [1797616946.611470809] [tf_bridge]: Creating GZ->ROS Bridge: [/model/tcc_robot/tf (gz.msgs.Pose_V) -> /model/tcc_robot/tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797616946.622267716] [sensor_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797616946.623495430] [sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797616946.626110672] [sensor_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797616946.627459289] [sensor_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797616946.628153296] [sensor_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[INFO] [ros2-7]: process has finished cleanly [pid 134505]
+[INFO] [launch.user]: URDF gerado. Inserindo robo...
+[INFO] [create-9]: process started with pid [134645]
+[navigation_gate_pre_slam-8] [INFO] [1797616947.349876346] [navigation_gate_pre_slam]: Monitor iniciado: pre_slam
+[sensor_uncertainty-5] [INFO] [1797616947.353656674] [sensor_uncertainty]: Perfil nominal; seed=277989610; SHA256=ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d; wheel_scale_R_L=[1.0, 1.0]
+[navigation_gate_pre_slam-8] [INFO] [1797616948.345009405] [navigation_gate_pre_slam]: Aguardando: clock, ground_truth, scan, odom, tf_odom_lidar
+[create-9] [INFO] [1797616948.884312912] [spawn_robot]: Entity creation successful.
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="tcc_robot"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/tmp/tcc_robot_88d5avhq/robot.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [create-9]: process has finished cleanly [pid 134645]
+[INFO] [launch.user]: Robo inserido. Verificando sensores e TF...
+[INFO] [python3-10]: process started with pid [134763]
+[navigation_gate_pre_slam-8] [INFO] [1797616949.345099833] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797616949.466813467] [readiness_monitor_pre_slam]: Monitor iniciado: pre_slam
+[navigation_gate_pre_slam-8] [INFO] [1797616950.344737114] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797616950.461893014] [readiness_monitor_pre_slam]: Aguardando: clock, tf_odom_lidar
+[navigation_gate_pre_slam-8] [INFO] [1797616951.345288416] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797616951.461853655] [readiness_monitor_pre_slam]: Aguardando: clock
+[navigation_gate_pre_slam-8] [INFO] [1797616952.344891315] [navigation_gate_pre_slam]: Todas as condições foram atendidas.
+[python3-10] [INFO] [1797616952.461602941] [readiness_monitor_pre_slam]: Aguardando: clock
+[INFO] [navigation_gate_pre_slam-8]: process has finished cleanly [pid 134506]
+[INFO] [launch.user]: Gazebo, sensores e TF prontos. Iniciando o SLAM selecionado...
+[INFO] [launch.user]: MRPT EKF-SLAM selecionado
+[INFO] [landmark_detector-11]: process started with pid [134811]
+[INFO] [mrpt_ekf_slam_2d-12]: process started with pid [134812]
+[INFO] [ekf_map_builder-13]: process started with pid [134813]
+[INFO] [bootstrap_comum-14]: process started with pid [134814]
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643019791] [mrpt_ekf_slam_2d]: READ PARAM FROM LAUNCH FILE
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643131475] [mrpt_ekf_slam_2d]: ellipse_scale: 1.000000
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643143438] [mrpt_ekf_slam_2d]: rawlog_play_delay: 0.100000
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643153890] [mrpt_ekf_slam_2d]: rawlog_filename: 
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643161220] [mrpt_ekf_slam_2d]: ini_filename: /home/erick/tcc_slam_ws/install/tcc_slam_bringup/share/tcc_slam_bringup/config/mrpt/ekf_slam.ini
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643168976] [mrpt_ekf_slam_2d]: global_frame_id: map
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643175765] [mrpt_ekf_slam_2d]: odom_frame_id: odom
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643182240] [mrpt_ekf_slam_2d]: base_frame_id: base_link
+[mrpt_ekf_slam_2d-12] [INFO] [1797616952.643190226] [mrpt_ekf_slam_2d]: sensor_source: /landmark_observations
+[landmark_detector-11] [INFO] [1797616953.140002049] [landmark_detector]: Detector automatico de landmarks iniciado.
+[mrpt_ekf_slam_2d-12] [INFO] [1797616953.170645389] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616953.170698362] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[ekf_map_builder-13] [INFO] [1797616953.458264525] [ekf_map_builder]: EKF Map Builder iniciado.
+[python3-10] [INFO] [1797616953.462008906] [readiness_monitor_pre_slam]: Aguardando: clock
+[parameter_bridge-3] [INFO] [1797616954.108722894] [sensor_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[python3-10] [INFO] [1797616954.462133708] [readiness_monitor_pre_slam]: Todas as condições foram atendidas.
+[INFO] [python3-10]: process has finished cleanly [pid 134763]
+[INFO] [launch.user]: Sensores e TF disponiveis. Inicializacao concluida.
+[landmark_detector-11] [INFO] [1797616956.049808650] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616956.269817484] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616956.269850226] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] ----------- [TKF_options] ------------ 
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] method                                  = kfEKFNaive
+[mrpt_ekf_slam_2d-12] verbosity_level                         = INFO
+[mrpt_ekf_slam_2d-12] IKF_iterations                          = 5
+[mrpt_ekf_slam_2d-12] enable_profiler                         = N
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] ----------- [CRangeBearingKFSLAM2D::TOptions] ------------ 
+[mrpt_ekf_slam_2d-12] 
+[mrpt_ekf_slam_2d-12] std_sensor_range                        = 0.080000 m
+[mrpt_ekf_slam_2d-12] std_sensor_yaw                          = 1.500000 deg
+[mrpt_ekf_slam_2d-12] stds_Q_no_odo                           = [0.100000 m, 0.100000 m, 4.000000 deg]
+[mrpt_ekf_slam_2d-12] create_simplemap                        = N
+[mrpt_ekf_slam_2d-12] quantiles_3D_representation             = 3.000000
+[mrpt_ekf_slam_2d-12] data_assoc_method                       = assocNN
+[mrpt_ekf_slam_2d-12] data_assoc_metric                       = metricMaha
+[mrpt_ekf_slam_2d-12] data_assoc_IC_chi2_thres                = 0.950000
+[mrpt_ekf_slam_2d-12] data_assoc_IC_metric                    = metricMaha
+[mrpt_ekf_slam_2d-12] data_assoc_IC_ml_threshold              = 0.000000
+[mrpt_ekf_slam_2d-12] 
+[landmark_detector-11] [INFO] [1797616959.052428736] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616959.270846489] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616959.270883210] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797616962.053357019] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616962.371912230] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616962.371953498] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[ekf_map_builder-13] [INFO] [1797616964.151873230] [ekf_map_builder]: Mapa publicado. Scans integrados: 20; descartados: 1
+[landmark_detector-11] [INFO] [1797616965.052733005] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616965.371917318] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616965.371958391] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bootstrap_comum-14] TCC_BOOTSTRAP {"policy": "common_fixed_sim_time_v1", "method": "ekf", "duration_sim_s": 10.0, "settle_sim_s": 1.0, "speed_m_s": 0.08, "clearance_m": 0.3, "status": "ok", "start_sim_s": 6.963, "start_gt_xyz": [-1.0218188304961866e-08, -3.026832123669279e-10, 0.049999652233390354], "end_sim_s": 17.963, "end_gt_xyz": [0.8000561980420012, -1.6627028935854517e-09, 0.04999972445678658], "gt_displacement_m": 0.8000562082601895, "final_clock_s": 17.963}
+[INFO] [bootstrap_comum-14]: process has finished cleanly [pid 134814]
+[INFO] [launch.user]: Bootstrap comum concluido. Janela de movimento e repouso concluida.
+[INFO] [launch.user]: Iniciando monitor pre-Nav2...
+[INFO] [readiness_monitor_pre_nav-15]: process started with pid [134917]
+[readiness_monitor_pre_nav-15] [INFO] [1797616968.013518873] [readiness_monitor_pre_nav]: Monitor iniciado: pre_nav
+[landmark_detector-11] [INFO] [1797616968.066075843] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616968.385886730] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616968.385944457] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[readiness_monitor_pre_nav-15] [INFO] [1797616969.008715957] [readiness_monitor_pre_nav]: Aguardando: clock
+[readiness_monitor_pre_nav-15] [INFO] [1797616970.008710522] [readiness_monitor_pre_nav]: Aguardando: clock
+[readiness_monitor_pre_nav-15] [INFO] [1797616971.008677503] [readiness_monitor_pre_nav]: Aguardando: clock
+[landmark_detector-11] [INFO] [1797616971.066160429] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616971.485903150] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616971.485942521] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[readiness_monitor_pre_nav-15] [INFO] [1797616972.008683213] [readiness_monitor_pre_nav]: Aguardando: clock
+[readiness_monitor_pre_nav-15] [INFO] [1797616973.008855210] [readiness_monitor_pre_nav]: Todas as condições foram atendidas.
+[INFO] [readiness_monitor_pre_nav-15]: process has finished cleanly [pid 134917]
+[INFO] [launch.user]: Mapa, relogio e TF verificados. Iniciando Nav2...
+[INFO] [controller_server-16]: process started with pid [134945]
+[INFO] [smoother_server-17]: process started with pid [134946]
+[INFO] [planner_server-18]: process started with pid [134947]
+[INFO] [route_server-19]: process started with pid [134948]
+[INFO] [behavior_server-20]: process started with pid [134949]
+[INFO] [bt_navigator-21]: process started with pid [134950]
+[INFO] [waypoint_follower-22]: process started with pid [134951]
+[INFO] [velocity_smoother-23]: process started with pid [134952]
+[INFO] [collision_monitor-24]: process started with pid [134953]
+[INFO] [opennav_docking-25]: process started with pid [134954]
+[INFO] [opennav_following-26]: process started with pid [134955]
+[INFO] [lifecycle_manager-27]: process started with pid [134956]
+[waypoint_follower-22] [INFO] [1797616973.351704911] [waypoint_follower]: 
+[waypoint_follower-22] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-22] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-22] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-22] [INFO] [1797616973.353546539] [waypoint_follower]: Creating
+[velocity_smoother-23] [INFO] [1797616973.377785329] [velocity_smoother]: 
+[velocity_smoother-23] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-23] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-23] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797616973.382710142] [bt_navigator]: 
+[bt_navigator-21] 	bt_navigator lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[route_server-19] [INFO] [1797616973.388444333] [route_server]: 
+[route_server-19] 	route_server lifecycle node launched. 
+[route_server-19] 	Waiting on external lifecycle transitions to activate
+[route_server-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797616973.390892816] [bt_navigator]: Creating
+[opennav_following-26] [INFO] [1797616973.392074806] [following_server]: 
+[opennav_following-26] 	following_server lifecycle node launched. 
+[opennav_following-26] 	Waiting on external lifecycle transitions to activate
+[opennav_following-26] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_following-26] [INFO] [1797616973.392161129] [following_server]: Creating following_server
+[controller_server-16] [INFO] [1797616973.392099791] [controller_server]: 
+[controller_server-16] 	controller_server lifecycle node launched. 
+[controller_server-16] 	Waiting on external lifecycle transitions to activate
+[controller_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-20] [INFO] [1797616973.394759378] [behavior_server]: 
+[behavior_server-20] 	behavior_server lifecycle node launched. 
+[behavior_server-20] 	Waiting on external lifecycle transitions to activate
+[behavior_server-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-16] [INFO] [1797616973.402004453] [controller_server]: Creating controller server
+[lifecycle_manager-27] [INFO] [1797616973.403791157] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-27] [INFO] [1797616973.404088895] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-27] [INFO] [1797616973.405609432] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-17] [INFO] [1797616973.405635420] [smoother_server]: 
+[smoother_server-17] 	smoother_server lifecycle node launched. 
+[smoother_server-17] 	Waiting on external lifecycle transitions to activate
+[smoother_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-17] [INFO] [1797616973.407766132] [smoother_server]: Creating smoother server
+[planner_server-18] [INFO] [1797616973.410452190] [planner_server]: 
+[planner_server-18] 	planner_server lifecycle node launched. 
+[planner_server-18] 	Waiting on external lifecycle transitions to activate
+[planner_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797616973.412304980] [planner_server]: Creating
+[opennav_docking-25] [INFO] [1797616973.430272726] [docking_server]: 
+[opennav_docking-25] 	docking_server lifecycle node launched. 
+[opennav_docking-25] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-25] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-25] [INFO] [1797616973.430378540] [docking_server]: Creating docking_server
+[collision_monitor-24] [INFO] [1797616973.446918682] [collision_monitor]: 
+[collision_monitor-24] 	collision_monitor lifecycle node launched. 
+[collision_monitor-24] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-24] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797616973.449482260] [global_costmap.global_costmap]: 
+[planner_server-18] 	global_costmap lifecycle node launched. 
+[planner_server-18] 	Waiting on external lifecycle transitions to activate
+[planner_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797616973.449912361] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-16] [INFO] [1797616973.453783377] [local_costmap.local_costmap]: 
+[controller_server-16] 	local_costmap lifecycle node launched. 
+[controller_server-16] 	Waiting on external lifecycle transitions to activate
+[controller_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-16] [INFO] [1797616973.454264545] [local_costmap.local_costmap]: Creating Costmap
+[landmark_detector-11] [INFO] [1797616974.114483226] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[ekf_map_builder-13] [INFO] [1797616974.215109135] [ekf_map_builder]: Mapa publicado. Scans integrados: 40; descartados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797616974.636570695] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616974.636616370] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[lifecycle_manager-27] [INFO] [1797616974.771911625] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[lifecycle_manager-27] [INFO] [1797616974.785063090] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-27] [INFO] [1797616974.785110726] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-16] [INFO] [1797616974.787004645] [controller_server]: Configuring controller interface
+[controller_server-16] [INFO] [1797616974.787176073] [local_costmap.local_costmap]: Configuring
+[controller_server-16] [INFO] [1797616974.801854979] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-16] [INFO] [1797616974.805408901] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-16] [INFO] [1797616974.809142413] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-16] [INFO] [1797616974.809198311] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-16] [INFO] [1797616974.809337893] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-16] [INFO] [1797616974.858780308] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-16] [INFO] [1797616974.859563839] [controller_server]: getting progress checker plugins..
+[controller_server-16] [INFO] [1797616974.859774118] [controller_server]: getting goal checker plugins..
+[controller_server-16] [INFO] [1797616974.859935232] [controller_server]: getting controller plugins..
+[controller_server-16] [INFO] [1797616974.860099109] [controller_server]: getting path handler plugins..
+[controller_server-16] [INFO] [1797616974.860802603] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-16] [INFO] [1797616974.860949409] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-16] [INFO] [1797616974.861523445] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-16] [INFO] [1797616974.861627537] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-16] [INFO] [1797616974.862233428] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-16] [INFO] [1797616974.862371178] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-16] [INFO] [1797616974.864175162] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-16] [INFO] [1797616974.868206565] [controller_server]: Loaded motion model plugin: mppi::DiffDriveMotionModel
+[controller_server-16] [INFO] [1797616974.868252277] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-16] [INFO] [1797616974.869345565] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-16] [INFO] [1797616974.869371820] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-16] [INFO] [1797616974.869486983] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-16] [INFO] [1797616974.869499568] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-16] [INFO] [1797616974.869545218] [controller_server]: GoalCritic instantiated with 1 power and 8.000000 weight.
+[controller_server-16] [INFO] [1797616974.869552737] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-16] [INFO] [1797616974.869612402] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.200000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-16] [INFO] [1797616974.870846967] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-16] [INFO] [1797616974.872250846] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 10.000000 weight
+[controller_server-16] [INFO] [1797616974.872297359] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-16] [INFO] [1797616974.872384723] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-16] [INFO] [1797616974.872463175] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-16] [INFO] [1797616974.872504255] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-16] [INFO] [1797616974.872558705] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-16] [INFO] [1797616974.872565291] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-16] [INFO] [1797616974.874402393] [controller_server]: Loaded trajectory validator plugin: mppi::DefaultOptimalTrajectoryValidator
+[controller_server-16] [INFO] [1797616974.875754552] [controller_server]: Optimizer reset
+[controller_server-16] [INFO] [1797616974.879279901] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-16] [INFO] [1797616974.879307763] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-27] [INFO] [1797616974.892747209] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-17] [INFO] [1797616974.893805181] [smoother_server]: Configuring smoother server
+[smoother_server-17] [INFO] [1797616974.919415854] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-17] [INFO] [1797616974.919763252] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-27] [INFO] [1797616974.938674006] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-18] [INFO] [1797616974.939316220] [planner_server]: Configuring
+[planner_server-18] [INFO] [1797616974.939828962] [global_costmap.global_costmap]: Configuring
+[planner_server-18] [INFO] [1797616974.951082355] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-18] [INFO] [1797616974.954187757] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-18] [INFO] [1797616974.956097027] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-18] [INFO] [1797616974.956133676] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-18] [INFO] [1797616974.956244872] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-18] [INFO] [1797616974.959491808] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-18] [INFO] [1797616974.959546798] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-18] [INFO] [1797616974.959716667] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-18] [INFO] [1797616974.992456138] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[planner_server-18] [WARN] [1797616974.992517919] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-18] Map origin: (-10, -10) | Resolution: 0
+[planner_server-18] [INFO] [1797616974.992994652] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-18] [INFO] [1797616974.993026436] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-18] [INFO] [1797616974.993265181] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-27] [INFO] [1797616975.015841072] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-19] [INFO] [1797616975.016468949] [route_server]: Configuring
+[route_server-19] [INFO] [1797616975.071722756] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-19] [INFO] [1797616975.071995918] [route_server]: Configuring geojson graph file loader
+[route_server-19] [INFO] [1797616975.072018395] [route_server]: No graph file provided to load yet.
+[route_server-19] [INFO] [1797616975.074959217] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-19] [INFO] [1797616975.075015338] [route_server]: Configuring distance scorer.
+[route_server-19] [INFO] [1797616975.075078426] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-19] [INFO] [1797616975.075089441] [route_server]: Configuring adjust edges scorer.
+[route_server-19] [INFO] [1797616975.081607720] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-19] [INFO] [1797616975.083962704] [route_server]: Configuring Adjust speed limit operation.
+[route_server-19] [INFO] [1797616975.084929537] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-19] [INFO] [1797616975.084971442] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-27] [INFO] [1797616975.093256740] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-20] [INFO] [1797616975.093540603] [behavior_server]: Configuring
+[behavior_server-20] [INFO] [1797616975.100068229] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-20] [INFO] [1797616975.100825867] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-20] [INFO] [1797616975.101662565] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-20] [INFO] [1797616975.102347895] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-20] [INFO] [1797616975.112110464] [behavior_server]: Configuring spin
+[behavior_server-20] [INFO] [1797616975.127784480] [behavior_server]: Configuring backup
+[behavior_server-20] [INFO] [1797616975.144031571] [behavior_server]: Configuring drive_on_heading
+[behavior_server-20] [INFO] [1797616975.162507354] [behavior_server]: Configuring wait
+[lifecycle_manager-27] [INFO] [1797616975.175057664] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-23] [INFO] [1797616975.175871716] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-27] [INFO] [1797616975.190175520] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-24] [INFO] [1797616975.190377995] [collision_monitor]: Configuring
+[collision_monitor-24] [INFO] [1797616975.195358801] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-24] [INFO] [1797616975.212144526] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-24] [INFO] [1797616975.212240223] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-24] [INFO] [1797616975.213329340] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[collision_monitor-24] [INFO] [1797616975.226194861] [collision_monitor]: Collision monitor is enabled at startup.
+[lifecycle_manager-27] [INFO] [1797616975.227863624] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-21] [INFO] [1797616975.228175202] [bt_navigator]: Configuring
+[bt_navigator-21] [INFO] [1797616975.235559547] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-21] [WARN] [1797616975.238968248] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-21] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-21] [INFO] [1797616975.254093220] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-21] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-21] [INFO] [1797616975.311337099] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[bt_navigator-21] [WARN] [1797616975.313135254] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-21] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-21] [INFO] [1797616975.327111674] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+[bt_navigator-21] 	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+[bt_navigator-21] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-27] [INFO] [1797616975.334609827] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-22] [INFO] [1797616975.337228229] [waypoint_follower]: Configuring
+[waypoint_follower-22] [INFO] [1797616975.379564883] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-22] [INFO] [1797616975.380125403] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-27] [INFO] [1797616975.384081144] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-16] [INFO] [1797616975.384386919] [controller_server]: Activating
+[controller_server-16] [INFO] [1797616975.384436015] [local_costmap.local_costmap]: Activating
+[controller_server-16] [INFO] [1797616975.384452917] [local_costmap.local_costmap]: Checking transform
+[controller_server-16] [INFO] [1797616975.384551498] [local_costmap.local_costmap]: start
+[controller_server-16] [INFO] [1797616975.587264934] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-16] [INFO] [1797616975.587599887] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616975.847955234] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797616975.848008636] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-17] [INFO] [1797616975.848286495] [smoother_server]: Activating
+[smoother_server-17] [INFO] [1797616975.848325623] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616976.103128564] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797616976.103179379] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-18] [INFO] [1797616976.103402935] [planner_server]: Activating
+[planner_server-18] [INFO] [1797616976.103449792] [global_costmap.global_costmap]: Activating
+[planner_server-18] [INFO] [1797616976.103458896] [global_costmap.global_costmap]: Checking transform
+[planner_server-18] [INFO] [1797616976.103542338] [global_costmap.global_costmap]: start
+[planner_server-18] [INFO] [1797616976.654928492] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-18] [INFO] [1797616976.657075418] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616976.912882811] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797616976.912937791] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-19] [INFO] [1797616976.913214670] [route_server]: Activating
+[route_server-19] [INFO] [1797616976.913355159] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616977.168101741] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797616977.168149787] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-20] [INFO] [1797616977.168402920] [behavior_server]: Activating
+[behavior_server-20] [INFO] [1797616977.168440281] [behavior_server]: Activating spin
+[behavior_server-20] [INFO] [1797616977.168450516] [behavior_server]: Activating backup
+[behavior_server-20] [INFO] [1797616977.168459707] [behavior_server]: Activating drive_on_heading
+[behavior_server-20] [INFO] [1797616977.168468934] [behavior_server]: Activating wait
+[behavior_server-20] [INFO] [1797616977.168478093] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[landmark_detector-11] [INFO] [1797616977.169293509] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[lifecycle_manager-27] [INFO] [1797616977.423527088] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-27] [INFO] [1797616977.423594627] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-23] [INFO] [1797616977.423892918] [velocity_smoother]: Activating
+[velocity_smoother-23] [INFO] [1797616977.423967855] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616977.679287047] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-27] [INFO] [1797616977.679342223] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-24] [INFO] [1797616977.679595021] [collision_monitor]: Activating
+[collision_monitor-24] [INFO] [1797616977.679636871] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616977.935743550] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-27] [INFO] [1797616977.935791464] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-21] [INFO] [1797616977.936072473] [bt_navigator]: Activating
+[mrpt_ekf_slam_2d-12] [INFO] [1797616977.960698256] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616977.960743138] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [INFO] [1797616977.979285899] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[bt_navigator-21] [INFO] [1797616978.019836298] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[bt_navigator-21] [INFO] [1797616978.020616987] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616978.276197642] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-27] [INFO] [1797616978.276255019] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-22] [INFO] [1797616978.276550665] [waypoint_follower]: Activating
+[waypoint_follower-22] [INFO] [1797616978.276592386] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-27] [INFO] [1797616978.532044013] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-27] [INFO] [1797616978.532094697] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-27] [INFO] [1797616978.532109949] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[landmark_detector-11] [INFO] [1797616980.208681208] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616981.027285367] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616981.027320064] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [INFO] [1797616982.809660249] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (0.00, -1.00)
+[planner_server-18] [INFO] [1797616982.811123874] [planner_server]: Computing path to goal.
+[controller_server-16] [WARN] [1797616982.829733073] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-16] [WARN] [1797616982.829793470] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-16] [WARN] [1797616982.829808521] [controller_server]: No path handler was specified in parameter 'current_path_handler'. Server will use only plugin loaded PathHandler . This warning will appear once.
+[controller_server-16] [INFO] [1797616982.830043034] [controller_server]: Received a goal, begin computing control effort.
+[landmark_detector-11] [INFO] [1797616983.212632584] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 10
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[bt_navigator-21] [WARN] [1797616984.029677252] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-18] [INFO] [1797616984.030166407] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797616984.031143681] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616984.031171400] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[controller_server-16] [INFO] [1797616984.178827778] [controller_server]: Passing new path to controller.
+[ekf_map_builder-13] [INFO] [1797616984.312266874] [ekf_map_builder]: Mapa publicado. Scans integrados: 60; descartados: 1
+[bt_navigator-21] [WARN] [1797616986.180035010] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [16]
+[planner_server-18] [INFO] [1797616986.181022275] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797616986.212987898] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797616986.228926379] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797616987.030922600] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616987.030967828] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797616987.210158468] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [17]
+[planner_server-18] [INFO] [1797616987.210382376] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797616987.278876777] [controller_server]: Passing new path to controller.
+[bt_navigator-21] [WARN] [1797616988.229775963] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [21]
+[planner_server-18] [INFO] [1797616988.230560766] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797616988.278937522] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797616989.213619022] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616990.031992372] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616990.032028910] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797616990.269699047] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [54]
+[planner_server-18] [INFO] [1797616990.270041369] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797616990.328870564] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797616992.212644592] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[bt_navigator-21] [WARN] [1797616992.299649114] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [39]
+[planner_server-18] [INFO] [1797616992.299866469] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797616992.328863173] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797616993.034161058] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[mrpt_ekf_slam_2d-12] [INFO] [1797616993.034212455] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797616993.522569879] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-18] [INFO] [1797616993.522975511] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797616993.680856760] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797616993.934890528] [mrpt_ekf_slam_2d]: Map building executed in 0.037ms
+[ekf_map_builder-13] [INFO] [1797616994.316238660] [ekf_map_builder]: Mapa publicado. Scans integrados: 80; descartados: 1
+[landmark_detector-11] [INFO] [1797616995.214465937] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616996.035931838] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797616996.035981251] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797616998.215460336] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 10
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797616999.135355696] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797616999.135388896] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617000.635086477] [mrpt_ekf_slam_2d]: Map building executed in 0.100ms
+[landmark_detector-11] [INFO] [1797617001.216641054] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617002.134941854] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 2
+[mrpt_ekf_slam_2d-12] [INFO] [1797617002.134984391] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797617004.215627525] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 10
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[ekf_map_builder-13] [INFO] [1797617004.316669523] [ekf_map_builder]: Mapa publicado. Scans integrados: 100; descartados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797617005.234973204] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 2
+[mrpt_ekf_slam_2d-12] [INFO] [1797617005.235015421] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[controller_server-16] [INFO] [1797617005.431965059] [controller_server]: Reached the goal!
+[controller_server-16] [INFO] [1797617005.432340117] [controller_server]: Optimizer reset
+[bt_navigator-21] [INFO] [1797617005.442860756] [bt_navigator]: Goal succeeded
+[bt_navigator-21] [INFO] [1797617005.444422510] [bt_navigator]: Begin navigating from current location (-0.08, -1.06) to (1.15, -1.00)
+[planner_server-18] [INFO] [1797617005.445213253] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617005.655998498] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.7393 Hz Waited 0.210000s for costmap update.
+[controller_server-16] [INFO] [1797617005.674622245] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-21] [WARN] [1797617006.674706703] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [89]
+[planner_server-18] [INFO] [1797617006.674945316] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617006.723882440] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617007.214963146] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 10
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[bt_navigator-21] [WARN] [1797617007.704725958] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [83]
+[planner_server-18] [INFO] [1797617007.704943803] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617007.773988083] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617008.234972398] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 2
+[mrpt_ekf_slam_2d-12] [INFO] [1797617008.235030503] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797617008.734655772] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [69]
+[planner_server-18] [INFO] [1797617008.734891955] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617008.773899579] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617009.134013366] [mrpt_ekf_slam_2d]: Map building executed in 0.032ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617009.234959247] [mrpt_ekf_slam_2d]: Map building executed in 0.062ms
+[bt_navigator-21] [WARN] [1797617009.754915492] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [61]
+[planner_server-18] [INFO] [1797617009.755153754] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617009.823916338] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617010.214724907] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 8
+[landmark_detector-11] Segmentos de reta: 3
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[bt_navigator-21] [WARN] [1797617010.775062573] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [53]
+[planner_server-18] [INFO] [1797617010.775280043] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617010.823931977] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617011.334156210] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617011.334199428] [mrpt_ekf_slam_2d]: Map building executed in 0.045ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617011.434016196] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797617011.805025748] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [39]
+[planner_server-18] [INFO] [1797617011.805296956] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617011.873894467] [controller_server]: Passing new path to controller.
+[bt_navigator-21] [WARN] [1797617013.025396674] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-18] [INFO] [1797617013.025648571] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797617013.215562586] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 8
+[landmark_detector-11] Segmentos de reta: 4
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617013.223890669] [controller_server]: Passing new path to controller.
+[bt_navigator-21] [WARN] [1797617014.175353433] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [17]
+[planner_server-18] [INFO] [1797617014.175537844] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617014.223926012] [controller_server]: Passing new path to controller.
+[ekf_map_builder-13] [INFO] [1797617014.317241314] [ekf_map_builder]: Mapa publicado. Scans integrados: 120; descartados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797617014.336070631] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617014.434911150] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797617015.204656929] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [13]
+[planner_server-18] [INFO] [1797617015.204885218] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617015.273909809] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617016.214495072] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 7
+[landmark_detector-11] Segmentos de reta: 3
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[bt_navigator-21] [WARN] [1797617016.235070683] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [9]
+[planner_server-18] [INFO] [1797617016.235273175] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617016.273891527] [controller_server]: Passing new path to controller.
+[bt_navigator-21] [WARN] [1797617017.264568033] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [4]
+[planner_server-18] [INFO] [1797617017.264809311] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617017.324019761] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617017.335974160] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617017.535014530] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[bt_navigator-21] [WARN] [1797617018.285713553] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [3]
+[planner_server-18] [INFO] [1797617018.285926531] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617018.324988903] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617019.215523954] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 6
+[landmark_detector-11] Segmentos de reta: 3
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617019.274987911] [controller_server]: Reached the goal!
+[controller_server-16] [INFO] [1797617019.275319556] [controller_server]: Optimizer reset
+[bt_navigator-21] [INFO] [1797617019.285589954] [bt_navigator]: Goal succeeded
+[bt_navigator-21] [INFO] [1797617019.286878585] [bt_navigator]: Begin navigating from current location (1.35, -1.23) to (1.15, -3.65)
+[planner_server-18] [INFO] [1797617019.287882081] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617019.307695016] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617020.436063993] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[bt_navigator-21] [WARN] [1797617020.517139307] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-18] [INFO] [1797617020.517367589] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617020.536018168] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[controller_server-16] [INFO] [1797617020.706904341] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617022.217364217] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 8
+[landmark_detector-11] Segmentos de reta: 4
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617023.537060820] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617023.537110945] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[ekf_map_builder-13] [INFO] [1797617024.318213058] [ekf_map_builder]: Mapa publicado. Scans integrados: 140; descartados: 1
+[landmark_detector-11] [INFO] [1797617025.216542772] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 9
+[landmark_detector-11] Segmentos de reta: 4
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617026.635981323] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617026.636022697] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617027.335997458] [mrpt_ekf_slam_2d]: Map building executed in 0.053ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617027.735998929] [mrpt_ekf_slam_2d]: Map building executed in 0.048ms
+[landmark_detector-11] [INFO] [1797617028.219327245] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617028.636956518] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617029.538111224] [mrpt_ekf_slam_2d]: Map building executed in 0.048ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617029.637953988] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617029.638003555] [mrpt_ekf_slam_2d]: Map building executed in 0.062ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617029.737957390] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797617031.217280144] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 0
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617031.309056284] [controller_server]: Reached the goal!
+[controller_server-16] [INFO] [1797617031.309324695] [controller_server]: Optimizer reset
+[bt_navigator-21] [INFO] [1797617031.329670653] [bt_navigator]: Goal succeeded
+[bt_navigator-21] [INFO] [1797617031.330789843] [bt_navigator]: Begin navigating from current location (1.20, -3.46) to (3.95, -3.65)
+[planner_server-18] [INFO] [1797617031.332215051] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617031.665434133] [planner_server]: GridBasedplugin failed to plan from (1.19, -3.50) [q: 0.00, 0.00, -0.76, 0.65] (yaw: -1.73) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617031.665492009] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.19, -3.50) [q: 0.00, 0.00, -0.76, 0.65] (yaw: -1.73) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617031.681673984] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617031.681738896] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617031.681961321] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617031.682156949] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617032.165484252] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.0704 Hz Waited 0.480000s for costmap update.
+[controller_server-16] [INFO] [1797617032.182038564] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617032.637878674] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617032.837951059] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617033.191725574] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617033.197298092] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617033.197327769] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617033.197410030] [planner_server]: GridBasedplugin failed to plan from (1.19, -3.45) [q: 0.00, 0.00, -0.60, 0.80] (yaw: -1.30) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617033.197426501] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.19, -3.45) [q: 0.00, 0.00, -0.60, 0.80] (yaw: -1.30) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617033.211348713] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617033.211401384] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617033.211524088] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617033.212132246] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617033.667703050] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617033.667733885] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617033.667847826] [planner_server]: GridBasedplugin failed to plan from (1.19, -3.46) [q: 0.00, 0.00, -0.45, 0.89] (yaw: -0.94) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617033.667879561] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.19, -3.46) [q: 0.00, 0.00, -0.45, 0.89] (yaw: -0.94) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[controller_server-16] [INFO] [1797617033.683091736] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-16] [INFO] [1797617033.683143286] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-16] [INFO] [1797617033.683377157] [local_costmap.local_costmap]: Received request to clear entirely for all layers in local_costmap
+[controller_server-16] [INFO] [1797617033.683430150] [local_costmap.local_costmap]: Clearing all layers in costmap: local_costmap
+[controller_server-16] [INFO] [1797617033.683437526] [controller_server]: Optimizer reset
+[planner_server-18] [INFO] [1797617033.683603045] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617033.683647523] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617033.684209437] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617033.684418025] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617034.168461696] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.0747 Hz Waited 0.478000s for costmap update.
+[controller_server-16] [INFO] [1797617034.185000505] [controller_server]: Received a goal, begin computing control effort.
+[landmark_detector-11] [INFO] [1797617034.221204743] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 12
+[landmark_detector-11] Segmentos de reta: 1
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[ekf_map_builder-13] [INFO] [1797617034.322483197] [ekf_map_builder]: Mapa publicado. Scans integrados: 160; descartados: 1
+[planner_server-18] [INFO] [1797617035.195070539] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617035.200831869] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617035.200878302] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617035.200981601] [planner_server]: GridBasedplugin failed to plan from (1.23, -3.47) [q: 0.00, 0.00, -0.10, 1.00] (yaw: -0.20) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617035.200996090] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.23, -3.47) [q: 0.00, 0.00, -0.10, 1.00] (yaw: -0.20) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617035.214518475] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617035.214588314] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617035.214830423] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617035.215054424] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617035.643082699] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[planner_server-18] [WARN] [1797617035.668439313] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2124 Hz Waited 0.449000s for costmap update.
+[controller_server-16] [INFO] [1797617035.685909134] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617035.842437129] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617036.686131321] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617036.692031433] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617036.692062572] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617036.692163104] [planner_server]: GridBasedplugin failed to plan from (1.48, -3.40) [q: 0.00, 0.00, 0.24, 0.97] (yaw: 0.49) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617036.692178414] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.48, -3.40) [q: 0.00, 0.00, 0.24, 0.97] (yaw: 0.49) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617036.696052091] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617036.696121631] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617036.696238571] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617036.696444664] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617037.042084349] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[planner_server-18] [WARN] [1797617037.171872772] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617037.171909037] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617037.172016326] [planner_server]: GridBasedplugin failed to plan from (1.57, -3.35) [q: 0.00, 0.00, 0.28, 0.96] (yaw: 0.56) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617037.172038106] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.57, -3.35) [q: 0.00, 0.00, 0.28, 0.96] (yaw: 0.56) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[controller_server-16] [INFO] [1797617037.185962954] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-16] [INFO] [1797617037.186019254] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-16] [INFO] [1797617037.186360787] [controller_server]: Optimizer reset
+[behavior_server-20] [INFO] [1797617037.186742693] [behavior_server]: Running spin
+[behavior_server-20] [INFO] [1797617037.186875244] [behavior_server]: Turning 1.57 for spin behavior.
+[landmark_detector-11] [INFO] [1797617037.222454117] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 4
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617038.241164720] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617038.742978471] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 4
+[mrpt_ekf_slam_2d-12] [INFO] [1797617038.743026020] [mrpt_ekf_slam_2d]: Map building executed in 0.054ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617038.841046794] [mrpt_ekf_slam_2d]: Map building executed in 0.062ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617038.940936330] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617039.041353425] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[behavior_server-20] [INFO] [1797617039.085976739] [behavior_server]: spin completed successfully
+[bt_navigator-21] [WARN] [1797617039.105610209] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617039.105894155] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617039.171161427] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617039.171193188] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617039.171292218] [planner_server]: GridBasedplugin failed to plan from (1.61, -3.31) [q: 0.00, 0.00, 0.89, 0.46] (yaw: 2.19) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617039.171307638] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.61, -3.31) [q: 0.00, 0.00, 0.89, 0.46] (yaw: 2.19) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617039.185628387] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617039.185686977] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617039.185843005] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617039.186304260] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617039.641011437] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[planner_server-18] [WARN] [1797617039.669398823] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.0704 Hz Waited 0.480000s for costmap update.
+[controller_server-16] [INFO] [1797617039.686159160] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617039.742001586] [mrpt_ekf_slam_2d]: Map building executed in 0.048ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617039.842243227] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[landmark_detector-11] [INFO] [1797617040.222679620] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 4
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617040.695915774] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617040.735887038] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617040.942035176] [mrpt_ekf_slam_2d]: Map building executed in 0.040ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617041.342025065] [mrpt_ekf_slam_2d]: Map building executed in 0.037ms
+[planner_server-18] [INFO] [1797617041.725713005] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617041.786112735] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617041.841074707] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617041.940983841] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617042.041564297] [mrpt_ekf_slam_2d]: Map building executed in 0.042ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617042.441052867] [mrpt_ekf_slam_2d]: Map building executed in 0.066ms
+[planner_server-18] [INFO] [1797617042.746069545] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617042.785979771] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617043.222477303] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 10
+[landmark_detector-11] Segmentos de reta: 2
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617043.775541250] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617043.780983794] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617043.781018009] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617043.781107228] [planner_server]: GridBasedplugin failed to plan from (1.87, -3.20) [q: 0.00, 0.00, 0.23, 0.97] (yaw: 0.47) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617043.781123657] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.87, -3.20) [q: 0.00, 0.00, 0.23, 0.97] (yaw: 0.47) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617043.795763570] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617043.795981135] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617043.796121912] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617043.796308466] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617043.841342928] [mrpt_ekf_slam_2d]: Map building executed in 0.056ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.141029601] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[planner_server-18] [WARN] [1797617044.168620233] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6882 Hz Waited 0.370000s for costmap update.
+[controller_server-16] [INFO] [1797617044.235959628] [controller_server]: Passing new path to controller.
+[ekf_map_builder-13] [INFO] [1797617044.322219343] [ekf_map_builder]: Mapa publicado. Scans integrados: 180; descartados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.441975252] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.541996273] [mrpt_ekf_slam_2d]: Map building executed in 0.056ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.642038017] [mrpt_ekf_slam_2d]: Map building executed in 0.057ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.741004654] [mrpt_ekf_slam_2d]: Map building executed in 0.060ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.841170107] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617044.940996243] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617045.195878733] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617045.235891256] [controller_server]: Passing new path to controller.
+[planner_server-18] [INFO] [1797617046.215981352] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797617046.221639805] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 12
+[landmark_detector-11] Segmentos de reta: 3
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [WARN] [1797617046.221798147] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617046.221826380] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617046.221951584] [planner_server]: GridBasedplugin failed to plan from (2.41, -2.94) [q: 0.00, 0.00, 0.22, 0.97] (yaw: 0.45) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617046.221977298] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.41, -2.94) [q: 0.00, 0.00, 0.22, 0.97] (yaw: 0.45) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617046.235752002] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617046.235808798] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617046.236028889] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617046.236322604] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617046.672436631] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2936 Hz Waited 0.430000s for costmap update.
+[controller_server-16] [INFO] [1797617046.685963022] [controller_server]: Passing new path to controller.
+[planner_server-18] [INFO] [1797617047.685992798] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617047.692166812] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617047.692199790] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617047.692301980] [planner_server]: GridBasedplugin failed to plan from (2.53, -2.87) [q: 0.00, 0.00, 0.04, 1.00] (yaw: 0.09) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617047.692325038] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.53, -2.87) [q: 0.00, 0.00, 0.04, 1.00] (yaw: 0.09) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617047.695732601] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617047.695781747] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[planner_server-18] [INFO] [1797617047.696229604] [planner_server]: Computing path to goal.
+[bt_navigator-21] [WARN] [1797617047.696025289] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[mrpt_ekf_slam_2d-12] [INFO] [1797617047.841066855] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617047.841114402] [mrpt_ekf_slam_2d]: Map building executed in 0.056ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617048.041002440] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [WARN] [1797617048.168935942] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1142 Hz Waited 0.470000s for costmap update.
+[controller_server-16] [INFO] [1797617048.185905218] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617048.642016681] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[planner_server-18] [INFO] [1797617049.187305144] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797617049.223668164] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 12
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617049.237820341] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617049.442836963] [mrpt_ekf_slam_2d]: Map building executed in 0.061ms
+[planner_server-18] [INFO] [1797617050.207400638] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617050.212547574] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617050.212691193] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617050.212790015] [planner_server]: GridBasedplugin failed to plan from (2.55, -2.89) [q: 0.00, 0.00, -0.08, 1.00] (yaw: -0.16) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617050.212810162] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.55, -2.89) [q: 0.00, 0.00, -0.08, 1.00] (yaw: -0.16) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617050.227152833] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617050.227211471] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617050.227335239] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617050.227531607] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617050.442909613] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[planner_server-18] [WARN] [1797617050.670132153] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.2573 Hz Waited 0.441000s for costmap update.
+[controller_server-16] [INFO] [1797617050.687761520] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617050.843084409] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617051.043769547] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617051.687503138] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617051.737915240] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617052.224071206] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 12
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617052.698308825] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617052.738077779] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617053.542808155] [mrpt_ekf_slam_2d]: Map building executed in 0.062ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617053.642905798] [mrpt_ekf_slam_2d]: Map building executed in 0.063ms
+[planner_server-18] [INFO] [1797617053.728089759] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617053.733801071] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617053.733833388] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617053.733930717] [planner_server]: GridBasedplugin failed to plan from (2.97, -2.66) [q: 0.00, 0.00, -0.01, 1.00] (yaw: -0.02) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617053.733953429] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.97, -2.66) [q: 0.00, 0.00, -0.01, 1.00] (yaw: -0.02) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617053.742780621] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[planner_server-18] [INFO] [1797617053.747395388] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617053.747439844] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617053.747559706] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617053.747874419] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617053.842734616] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617053.842776154] [mrpt_ekf_slam_2d]: Map building executed in 0.060ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617053.945073610] [mrpt_ekf_slam_2d]: Map building executed in 0.037ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617054.045499791] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [WARN] [1797617054.170307434] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3697 Hz Waited 0.420000s for costmap update.
+[controller_server-16] [INFO] [1797617054.187672950] [controller_server]: Passing new path to controller.
+[ekf_map_builder-13] [INFO] [1797617054.324010345] [ekf_map_builder]: Mapa publicado. Scans integrados: 200; descartados: 1
+[planner_server-18] [INFO] [1797617055.197653119] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797617055.223813989] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 16
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617055.237688419] [controller_server]: Passing new path to controller.
+[planner_server-18] [INFO] [1797617056.227915510] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617056.287721110] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617056.842818381] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617057.142840204] [mrpt_ekf_slam_2d]: Map building executed in 0.060ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617057.243794142] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617057.248072924] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617057.287949481] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617057.842829159] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[landmark_detector-11] [INFO] [1797617058.223169097] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 13
+[landmark_detector-11] Segmentos de reta: 4
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617058.267500066] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617058.337818116] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617058.444091664] [mrpt_ekf_slam_2d]: Map building executed in 0.041ms
+[planner_server-18] [INFO] [1797617059.287963094] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617059.337812366] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617059.842861827] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 5
+[mrpt_ekf_slam_2d-12] [INFO] [1797617060.243876370] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617060.307723729] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617060.337733831] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617060.842829053] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[landmark_detector-11] [INFO] [1797617061.223991866] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 15
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617061.327669529] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617061.342877837] [mrpt_ekf_slam_2d]: Map building executed in 0.053ms
+[planner_server-18] [WARN] [1797617061.673266657] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8902 Hz Waited 0.341000s for costmap update.
+[controller_server-16] [INFO] [1797617061.737754943] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617061.843913544] [mrpt_ekf_slam_2d]: Map building executed in 0.066ms
+[planner_server-18] [INFO] [1797617062.689223288] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617062.739406882] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617062.844410172] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 6
+[mrpt_ekf_slam_2d-12] [INFO] [1797617063.246462606] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617063.545522852] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[planner_server-18] [INFO] [1797617063.699812283] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617063.739335824] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617063.944552386] [mrpt_ekf_slam_2d]: Map building executed in 0.064ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.045538728] [mrpt_ekf_slam_2d]: Map building executed in 0.061ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.144550036] [mrpt_ekf_slam_2d]: Map building executed in 0.044ms
+[landmark_detector-11] [INFO] [1797617064.225183443] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 14
+[landmark_detector-11] Segmentos de reta: 7
+[landmark_detector-11] Agrupamentos com 2+ retas: 2
+[landmark_detector-11] Landmarks detectados: 2
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.244534447] [mrpt_ekf_slam_2d]: Map building executed in 0.074ms
+[ekf_map_builder-13] [INFO] [1797617064.325588642] [ekf_map_builder]: Mapa publicado. Scans integrados: 220; descartados: 1
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.344466939] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.445424850] [mrpt_ekf_slam_2d]: Map building executed in 0.061ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.544714483] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.644467644] [mrpt_ekf_slam_2d]: Map building executed in 0.050ms
+[planner_server-18] [INFO] [1797617064.719518255] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617064.739811399] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.744485496] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617064.844432534] [mrpt_ekf_slam_2d]: Map building executed in 0.060ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617065.045758911] [mrpt_ekf_slam_2d]: Map building executed in 0.041ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617065.144527919] [mrpt_ekf_slam_2d]: Map building executed in 0.071ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617065.444710837] [mrpt_ekf_slam_2d]: Map building executed in 0.042ms
+[planner_server-18] [INFO] [1797617065.749144262] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617065.790633920] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617065.845631830] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[mrpt_ekf_slam_2d-12] [INFO] [1797617066.346621831] [mrpt_ekf_slam_2d]: Map building executed in 0.055ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617066.447878951] [mrpt_ekf_slam_2d]: Map building executed in 0.041ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617066.546672838] [mrpt_ekf_slam_2d]: Map building executed in 0.052ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617066.646711661] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617066.770804345] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617066.790577522] [controller_server]: Passing new path to controller.
+[landmark_detector-11] [INFO] [1797617067.226236290] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 14
+[landmark_detector-11] Segmentos de reta: 3
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617067.800220822] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617067.840521028] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617068.046684295] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617068.745792124] [mrpt_ekf_slam_2d]: Map building executed in 0.065ms
+[planner_server-18] [INFO] [1797617068.830309272] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617068.845629693] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[mrpt_ekf_slam_2d-12] [INFO] [1797617068.845674271] [mrpt_ekf_slam_2d]: Map building executed in 0.062ms
+[planner_server-18] [WARN] [1797617069.175457264] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8986 Hz Waited 0.340000s for costmap update.
+[controller_server-16] [INFO] [1797617069.240492772] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617069.446716754] [mrpt_ekf_slam_2d]: Map building executed in 0.062ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617069.546712770] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617069.646675557] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617069.747726688] [mrpt_ekf_slam_2d]: Map building executed in 0.060ms
+[planner_server-18] [INFO] [1797617070.200767893] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797617070.227084377] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 13
+[landmark_detector-11] Segmentos de reta: 3
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617070.240497900] [controller_server]: Passing new path to controller.
+[planner_server-18] [INFO] [1797617071.230547951] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617071.246691580] [mrpt_ekf_slam_2d]: Map building executed in 0.065ms
+[controller_server-16] [INFO] [1797617071.290577182] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617071.445706676] [mrpt_ekf_slam_2d]: Map building executed in 0.057ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617071.846655109] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[mrpt_ekf_slam_2d-12] [INFO] [1797617072.046104672] [mrpt_ekf_slam_2d]: Map building executed in 0.042ms
+[planner_server-18] [INFO] [1797617072.251284997] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617072.290769208] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617072.646599325] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617073.146104463] [mrpt_ekf_slam_2d]: Map building executed in 0.052ms
+[landmark_detector-11] [INFO] [1797617073.226993873] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 14
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617073.281010641] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617073.340599310] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617073.346105633] [mrpt_ekf_slam_2d]: Map building executed in 0.059ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617073.546194951] [mrpt_ekf_slam_2d]: Map building executed in 0.056ms
+[planner_server-18] [INFO] [1797617074.300850600] [planner_server]: Computing path to goal.
+[ekf_map_builder-13] [INFO] [1797617074.326813732] [ekf_map_builder]: Mapa publicado. Scans integrados: 240; descartados: 1
+[controller_server-16] [INFO] [1797617074.340568882] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617074.846545441] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[planner_server-18] [INFO] [1797617075.330271879] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617075.547017296] [mrpt_ekf_slam_2d]: Map building executed in 0.060ms
+[planner_server-18] [WARN] [1797617075.675560574] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8986 Hz Waited 0.340000s for costmap update.
+[controller_server-16] [INFO] [1797617075.740617966] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617075.747699413] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617075.946880488] [mrpt_ekf_slam_2d]: Map building executed in 0.058ms
+[landmark_detector-11] [INFO] [1797617076.227381637] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 14
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617076.691962996] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617076.741690053] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617077.447763426] [mrpt_ekf_slam_2d]: Map building executed in 0.063ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617077.548178956] [mrpt_ekf_slam_2d]: Map building executed in 0.040ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617077.647748385] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[planner_server-18] [INFO] [1797617077.711406630] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617077.741701695] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617077.946626188] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[planner_server-18] [INFO] [1797617078.741560792] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617078.791686871] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617078.846725141] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797617079.229284330] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617079.752041764] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617079.791694475] [controller_server]: Passing new path to controller.
+[planner_server-18] [INFO] [1797617080.773120378] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617080.842870911] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617080.948053402] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[planner_server-18] [INFO] [1797617081.793754008] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617081.844006405] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617081.849966255] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797617082.230481569] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 11
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617082.649031330] [mrpt_ekf_slam_2d]: Map building executed in 0.063ms
+[planner_server-18] [INFO] [1797617082.805163518] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617082.811482095] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617082.811510545] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617082.811608110] [planner_server]: GridBasedplugin failed to plan from (2.43, -1.57) [q: 0.00, 0.00, 0.99, 0.15] (yaw: 2.83) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617082.811632017] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.43, -1.57) [q: 0.00, 0.00, 0.99, 0.15] (yaw: 2.83) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617082.824599896] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617082.824669883] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617082.824810080] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617082.825046783] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617082.851252263] [mrpt_ekf_slam_2d]: Map building executed in 0.055ms
+[planner_server-18] [WARN] [1797617083.180820004] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8090 Hz Waited 0.351000s for costmap update.
+[controller_server-16] [INFO] [1797617083.245123834] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617083.952504185] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[planner_server-18] [INFO] [1797617084.195128425] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617084.202101330] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617084.202135676] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617084.202250996] [planner_server]: GridBasedplugin failed to plan from (2.26, -1.55) [q: 0.00, 0.00, 0.97, -0.25] (yaw: -2.63) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617084.202277866] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.26, -1.55) [q: 0.00, 0.00, 0.97, -0.25] (yaw: -2.63) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617084.205506911] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617084.205556397] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617084.205672650] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617084.205876337] [planner_server]: Computing path to goal.
+[ekf_map_builder-13] [INFO] [1797617084.332527722] [ekf_map_builder]: Mapa publicado. Scans integrados: 260; descartados: 1
+[planner_server-18] [WARN] [1797617084.680216574] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.1053 Hz Waited 0.470000s for costmap update.
+[controller_server-16] [INFO] [1797617084.745094367] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617084.950654261] [mrpt_ekf_slam_2d]: Map building executed in 0.044ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617085.051234903] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797617085.231144886] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 8
+[landmark_detector-11] Segmentos de reta: 6
+[landmark_detector-11] Agrupamentos com 2+ retas: 1
+[landmark_detector-11] Landmarks detectados: 1
+[landmark_detector-11] =================================
+[mrpt_ekf_slam_2d-12] [INFO] [1797617085.250216334] [mrpt_ekf_slam_2d]: Map building executed in 0.061ms
+[planner_server-18] [INFO] [1797617085.704863009] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617085.745392333] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617085.951239047] [mrpt_ekf_slam_2d]: Map building executed in 0.055ms
+[mrpt_ekf_slam_2d-12] [INFO] [1797617086.350388534] [mrpt_ekf_slam_2d]: Map building executed in 0.057ms
+[planner_server-18] [INFO] [1797617086.734972827] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617086.742261426] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617086.742290132] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617086.742375518] [planner_server]: GridBasedplugin failed to plan from (2.07, -1.90) [q: 0.00, 0.00, 0.90, -0.43] (yaw: -2.26) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617086.742388960] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (2.07, -1.90) [q: 0.00, 0.00, 0.90, -0.43] (yaw: -2.26) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617086.754725539] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617086.754775169] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617086.754877743] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617086.755099408] [planner_server]: Computing path to goal.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617087.051214751] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[planner_server-18] [WARN] [1797617087.182563209] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3364 Hz Waited 0.420000s for costmap update.
+[controller_server-16] [INFO] [1797617087.195115683] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617088.150508107] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[planner_server-18] [INFO] [1797617088.195099199] [planner_server]: Computing path to goal.
+[landmark_detector-11] [INFO] [1797617088.231551911] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 9
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[controller_server-16] [INFO] [1797617088.245280233] [controller_server]: Passing new path to controller.
+[planner_server-18] [INFO] [1797617089.205837869] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617089.245205316] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617090.051121388] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[planner_server-18] [INFO] [1797617090.234915448] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617090.240700213] [rclcpp]: [PathCalc] Path extraction exhausted: npath = 1600, max_cycles = 1600
+[planner_server-18] [ERROR] [1797617090.240725568] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-18] [WARN] [1797617090.240803593] [planner_server]: GridBasedplugin failed to plan from (1.92, -1.89) [q: 0.00, 0.00, -0.42, 0.91] (yaw: -0.87) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"
+[planner_server-18] [WARN] [1797617090.240817611] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:208, error_msg:'GridBasedplugin failed to plan from (1.92, -1.89) [q: 0.00, 0.00, -0.42, 0.91] (yaw: -0.87) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): "Failed to create plan with tolerance of: 0.150000"'.
+[planner_server-18] [INFO] [1797617090.254675637] [global_costmap.global_costmap]: Received request to clear entirely for all layers in global_costmap
+[planner_server-18] [INFO] [1797617090.254724374] [global_costmap.global_costmap]: Clearing all layers in costmap: global_costmap
+[bt_navigator-21] [WARN] [1797617090.254817334] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[planner_server-18] [INFO] [1797617090.255014564] [planner_server]: Computing path to goal.
+[planner_server-18] [WARN] [1797617090.681927330] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3419 Hz Waited 0.421000s for costmap update.
+[controller_server-16] [INFO] [1797617090.695097697] [controller_server]: Passing new path to controller.
+[mrpt_ekf_slam_2d-12] [INFO] [1797617091.150437210] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[landmark_detector-11] [INFO] [1797617091.230652555] [landmark_detector]: 
+[landmark_detector-11] ========== DIAGNOSTICO ==========
+[landmark_detector-11] Agrupamentos: 8
+[landmark_detector-11] Segmentos de reta: 5
+[landmark_detector-11] Agrupamentos com 2+ retas: 0
+[landmark_detector-11] Landmarks detectados: 0
+[landmark_detector-11] =================================
+[planner_server-18] [INFO] [1797617091.704937645] [planner_server]: Computing path to goal.
+[controller_server-16] [INFO] [1797617091.745195881] [controller_server]: Passing new path to controller.
+[controller_server-16] [INFO] [1797617091.845186260] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-16] [INFO] [1797617091.845241916] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-21] [INFO] [1797617091.845534131] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-16] [INFO] [1797617091.845648706] [controller_server]: Optimizer reset
+[bt_navigator-21] [INFO] [1797617091.845731018] [bt_navigator]: Goal canceled
+[mrpt_ekf_slam_2d-12] [INFO] [1797617093.051233235] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 7
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[route_server-19] [INFO] [1797617093.083603327] [rclcpp]: signal_handler(signum=2)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 134501]
+[planner_server-18] [INFO] [1797617093.083613805] [rclcpp]: signal_handler(signum=2)
+[planner_server-18] [INFO] [1797617093.083666184] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[velocity_smoother-23] [INFO] [1797617093.083622966] [rclcpp]: signal_handler(signum=2)
+[velocity_smoother-23] [INFO] [1797617093.083684317] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[opennav_docking-25] [INFO] [1797617093.083623462] [rclcpp]: signal_handler(signum=2)
+[opennav_docking-25] [INFO] [1797617093.083684688] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[waypoint_follower-22] [INFO] [1797617093.083627336] [rclcpp]: signal_handler(signum=2)
+[waypoint_follower-22] [INFO] [1797617093.083685129] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-22] [INFO] [1797617093.083755670] [waypoint_follower]: Deactivating
+[waypoint_follower-22] [INFO] [1797617093.083771133] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[parameter_bridge-3] [INFO] [1797617093.083630073] [rclcpp]: signal_handler(signum=2)
+[mrpt_ekf_slam_2d-12] [INFO] [1797617093.083637547] [rclcpp]: signal_handler(signum=2)
+[parameter_bridge-4] [INFO] [1797617093.083639377] [rclcpp]: signal_handler(signum=2)
+[robot_state_publisher-2] [INFO] [1797617093.083651574] [rclcpp]: signal_handler(signum=2)
+[planner_server-18] [INFO] [1797617093.083745705] [planner_server]: Deactivating
+[planner_server-18] [INFO] [1797617093.083778286] [global_costmap.global_costmap]: Deactivating
+[velocity_smoother-23] [INFO] [1797617093.083749127] [velocity_smoother]: Deactivating
+[velocity_smoother-23] [INFO] [1797617093.083770780] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[opennav_docking-25] [INFO] [1797617093.083766202] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[opennav_docking-25] [INFO] [1797617093.085694212] [docking_server]: Destroying
+[opennav_docking-25] [WARN] [1797617093.085712545] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[bt_navigator-21] [INFO] [1797617093.083816591] [rclcpp]: signal_handler(signum=2)
+[bt_navigator-21] [INFO] [1797617093.083851240] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-21] [INFO] [1797617093.083909593] [bt_navigator]: Deactivating
+[bt_navigator-21] [INFO] [1797617093.083929050] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[ground_truth_odom-6] [INFO] [1797617093.083938147] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-27] [INFO] [1797617093.084241787] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-27] [INFO] [1797617093.084297941] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-27] [INFO] [1797617093.084341118] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[collision_monitor-24] [INFO] [1797617093.084367973] [rclcpp]: signal_handler(signum=2)
+[collision_monitor-24] [INFO] [1797617093.084416048] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-24] [INFO] [1797617093.084489065] [collision_monitor]: Deactivating
+[collision_monitor-24] [INFO] [1797617093.084507214] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[behavior_server-20] [INFO] [1797617093.084540843] [rclcpp]: signal_handler(signum=2)
+[behavior_server-20] [INFO] [1797617093.084576538] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-20] [INFO] [1797617093.084647297] [behavior_server]: Deactivating
+[behavior_server-20] [INFO] [1797617093.084678482] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[route_server-19] [INFO] [1797617093.084614826] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-19] [INFO] [1797617093.084668763] [route_server]: Deactivating
+[route_server-19] [INFO] [1797617093.084680911] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[opennav_following-26] [INFO] [1797617093.084779155] [rclcpp]: signal_handler(signum=2)
+[opennav_following-26] [INFO] [1797617093.084830487] [following_server]: Running Nav2 LifecycleNode rcl preshutdown (following_server)
+[opennav_following-26] [INFO] [1797617093.084911459] [following_server]: Destroying bond (following_server) to lifecycle manager.
+[opennav_following-26] [INFO] [1797617093.092967282] [following_server]: Destroying
+[opennav_following-26] [WARN] [1797617093.092992805] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[smoother_server-17] [INFO] [1797617093.085759192] [rclcpp]: signal_handler(signum=2)
+[smoother_server-17] [INFO] [1797617093.085829726] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-17] [INFO] [1797617093.085897445] [smoother_server]: Deactivating
+[smoother_server-17] [INFO] [1797617093.085911686] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[controller_server-16] [INFO] [1797617093.089721665] [rclcpp]: signal_handler(signum=2)
+[controller_server-16] [INFO] [1797617093.089786118] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-16] [INFO] [1797617093.089851844] [controller_server]: Deactivating
+[controller_server-16] [INFO] [1797617093.089889555] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-16] [INFO] [1797617093.089899524] [local_costmap.local_costmap]: Deactivating
+[INFO] [gz-1]: process has finished cleanly [pid 134499]
+[waypoint_follower-22] [INFO] [1797617093.184073177] [waypoint_follower]: Cleaning up
+[bt_navigator-21] [INFO] [1797617093.184264848] [bt_navigator]: Cleaning up
+[route_server-19] [INFO] [1797617093.184953915] [route_server]: Cleaning up
+[velocity_smoother-23] [INFO] [1797617093.185180788] [velocity_smoother]: Cleaning up
+[velocity_smoother-23] [INFO] [1797617093.185225495] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[behavior_server-20] [INFO] [1797617093.185255327] [behavior_server]: Cleaning up
+[collision_monitor-24] [INFO] [1797617093.185759454] [collision_monitor]: Cleaning up
+[collision_monitor-24] [INFO] [1797617093.185806795] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-24] [INFO] [1797617093.185826867] [collision_monitor]: [scan]: Destroying Scan
+[smoother_server-17] [INFO] [1797617093.186196432] [smoother_server]: Cleaning up
+[velocity_smoother-23] [INFO] [1797617093.189867879] [velocity_smoother]: Destroying
+[velocity_smoother-23] [WARN] [1797617093.189952019] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[collision_monitor-24] [INFO] [1797617093.189928169] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[behavior_server-20] [INFO] [1797617093.190077728] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[smoother_server-17] [INFO] [1797617093.190477727] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-17] [INFO] [1797617093.192253580] [smoother_server]: Destroying
+[smoother_server-17] [WARN] [1797617093.192272458] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[collision_monitor-24] [INFO] [1797617093.193505392] [collision_monitor]: Destroying
+[collision_monitor-24] [WARN] [1797617093.193526184] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[route_server-19] [INFO] [1797617093.194806112] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[waypoint_follower-22] [INFO] [1797617093.195241531] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[route_server-19] [INFO] [1797617093.198912885] [route_server]: Destroying
+[route_server-19] [WARN] [1797617093.198937308] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[waypoint_follower-22] [INFO] [1797617093.199682191] [waypoint_follower]: Destroying
+[waypoint_follower-22] [WARN] [1797617093.199697978] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[behavior_server-20] [INFO] [1797617093.202254935] [behavior_server]: Destroying
+[behavior_server-20] [WARN] [1797617093.202278780] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[bt_navigator-21] [INFO] [1797617093.207198652] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[bt_navigator-21] [WARN] [1797617093.207251028] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [opennav_docking-25]: process has finished cleanly [pid 134954]
+[bt_navigator-21] [INFO] [1797617093.215400838] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[bt_navigator-21] [WARN] [1797617093.215441494] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [opennav_following-26]: process has finished cleanly [pid 134955]
+[INFO] [ground_truth_odom-6]: process has finished cleanly [pid 134504]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 134500]
+[bt_navigator-21] [INFO] [1797617093.217993532] [bt_navigator]: Completed Cleaning up
+[bt_navigator-21] [INFO] [1797617093.218027534] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-21] [INFO] [1797617093.220337636] [bt_navigator]: Destroying
+[bt_navigator-21] [WARN] [1797617093.220346508] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [ekf_map_builder-13]: process has finished cleanly [pid 134813]
+[INFO] [landmark_detector-11]: process has finished cleanly [pid 134811]
+[INFO] [sensor_uncertainty-5]: process has finished cleanly [pid 134503]
+[INFO] [velocity_smoother-23]: process has finished cleanly [pid 134952]
+[INFO] [smoother_server-17]: process has finished cleanly [pid 134946]
+[INFO] [collision_monitor-24]: process has finished cleanly [pid 134953]
+[INFO] [waypoint_follower-22]: process has finished cleanly [pid 134951]
+[INFO] [route_server-19]: process has finished cleanly [pid 134948]
+[INFO] [behavior_server-20]: process has finished cleanly [pid 134949]
+[INFO] [mrpt_ekf_slam_2d-12]: process has finished cleanly [pid 134812]
+[INFO] [bt_navigator-21]: process has finished cleanly [pid 134950]
+[lifecycle_manager-27] [INFO] [1797617093.384784763] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-27]: process has finished cleanly [pid 134956]
+[ERROR] [parameter_bridge-4]: process has died [pid 134502, exit code -11, cmd '/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /model/tcc_robot/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V --ros-args -r __node:=tf_bridge -r /model/tcc_robot/tf:=/raw/tf'].
+[ERROR] [planner_server-18]: process[planner_server-18] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [controller_server-16]: process[controller_server-16] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [planner_server-18]: sending signal 'SIGTERM' to process[planner_server-18]
+[INFO] [controller_server-16]: sending signal 'SIGTERM' to process[controller_server-16]
+[ERROR] [planner_server-18]: process[planner_server-18] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[ERROR] [controller_server-16]: process[controller_server-16] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [planner_server-18]: sending signal 'SIGKILL' to process[planner_server-18]
+[INFO] [controller_server-16]: sending signal 'SIGKILL' to process[controller_server-16]
+[ERROR] [planner_server-18]: process has died [pid 134947, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_0at67lp7 -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [controller_server-16]: process has died [pid 134945, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_0at67lp7 -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].

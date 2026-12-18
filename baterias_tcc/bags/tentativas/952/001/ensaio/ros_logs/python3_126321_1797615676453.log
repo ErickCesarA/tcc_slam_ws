@@ -1,0 +1,10 @@
+[INFO] [1797615676.507942868] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1797615676.911594710] [fixed_route_runner]: Aguardando mapa /map conhecido...
+[INFO] [1797615678.244746262] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1797615678.942301023] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1797615678.942636876] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1797615678.943345665] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1797615678.944176208] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1797615697.444714120] [fixed_route_runner]: Evento: GOAL_FAILED | {'goal_id': 1, 'waypoint_index': 1, 'reason': 'Nav2 status=6, error_code=207, error_msg=GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'}
+[INFO] [1797615697.444966905] [fixed_route_runner]: Evento: ROUTE_FAILED | {'goal_id': 1, 'waypoint_index': 1, 'reason': 'Nav2 status=6, error_code=207, error_msg=GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"'}
+[ERROR] [1797615697.445105488] [fixed_route_runner]: Nav2 status=6, error_code=207, error_msg=GridBasedplugin failed to plan from (0.00, 0.00) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (0.00, -1.00) [q: 0.00, 0.00, -0.71, 0.71] (yaw: -1.57): "Costmap timed out waiting for update"

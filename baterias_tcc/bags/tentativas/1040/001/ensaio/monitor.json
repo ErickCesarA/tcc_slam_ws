@@ -1,0 +1,88 @@
+{
+  "event_count": 0,
+  "infra_fresh": true,
+  "lifecycle_managers": [
+    "lifecycle_manager_navigation"
+  ],
+  "nav_actions_ready": true,
+  "nav_states": {
+    "behavior_server": "active",
+    "bt_navigator": "inactive",
+    "collision_monitor": "active",
+    "controller_server": "active",
+    "planner_server": "active",
+    "route_server": "active",
+    "smoother_server": "active",
+    "velocity_smoother": "active",
+    "waypoint_follower": "inactive"
+  },
+  "nav_velocity_chain": {
+    "/cmd_vel": true,
+    "/cmd_vel_nav": true,
+    "/cmd_vel_smoothed": true
+  },
+  "nav_velocity_endpoints": {
+    "/cmd_vel": {
+      "publishers": [
+        "collision_monitor"
+      ],
+      "subscribers": [
+        "rosbag2_recorder",
+        "sensor_bridge"
+      ]
+    },
+    "/cmd_vel_nav": {
+      "publishers": [
+        "behavior_server",
+        "controller_server"
+      ],
+      "subscribers": [
+        "rosbag2_recorder",
+        "velocity_smoother"
+      ]
+    },
+    "/cmd_vel_smoothed": {
+      "publishers": [
+        "velocity_smoother"
+      ],
+      "subscribers": [
+        "collision_monitor",
+        "rosbag2_recorder"
+      ]
+    }
+  },
+  "nodes": [
+    "mrpt_graphslam_2d",
+    "transform_listener_impl_55dcb80ed9a0",
+    "controller_server",
+    "local_costmap",
+    "transform_listener_impl_646de1ee8a30",
+    "smoother_server",
+    "planner_server",
+    "global_costmap",
+    "transform_listener_impl_60083686c450",
+    "route_server",
+    "behavior_server",
+    "bt_navigator",
+    "bt_navigator_navigate_to_pose_rclcpp_node",
+    "bt_navigator_navigate_through_poses_rclcpp_node",
+    "waypoint_follower",
+    "velocity_smoother",
+    "collision_monitor",
+    "docking_server",
+    "following_server",
+    "lifecycle_manager_navigation",
+    "rosbag2_recorder",
+    "monitor_experimento",
+    "robot_state_publisher",
+    "sensor_bridge",
+    "tf_bridge",
+    "sensor_uncertainty",
+    "ground_truth_odom"
+  ],
+  "phase": "startup",
+  "recorder": true,
+  "sim_s": 38.876,
+  "start_sim_s": null,
+  "wall_monotonic": 9829.615142058
+}

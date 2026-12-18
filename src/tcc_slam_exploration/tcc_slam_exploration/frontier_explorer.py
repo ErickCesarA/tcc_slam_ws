@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Frontier Explorer V5: V4 com deteccao vetorizada e cache de fronteiras.
-
-Mantem navegacao, gain, reavaliacao, cancelamento e eventos da V4.
-Altera somente processamento da grade e telemetria de desempenho.
-"""
+"""Exploracao por fronteiras probabilisticas, com alvos conservadores e cache."""
 import json
 import math
 import time
@@ -24,6 +20,7 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
+from .validacao_chegada import validar_tf_chegada
 
 
 def angle_from_quaternion(q):
@@ -38,12 +35,16 @@ class FrontierExplorer(Node):
         self.declare_parameter('map_frame', 'map')
         self.declare_parameter('robot_frame', 'base_link')
         self.declare_parameter('free_threshold', 25)
+        # Fronteira: ocupacao < 50% (mais provavelmente livre). O disco
+        # do destino continua exigindo <= 25%, para todos os metodos.
+        self.declare_parameter('frontier_free_threshold', 49)
         self.declare_parameter('min_frontier_size', 5)
         self.declare_parameter('blacklist_radius', 0.5)
         self.declare_parameter('exploration_period_s', 2.0)
         self.declare_parameter('safety_radius_m', 0.30)
         self.declare_parameter('standoff_min_m', 0.25)
         self.declare_parameter('standoff_max_m', 0.85)
+        self.declare_parameter('standoff_fallback_max_m', 1.50)
         self.declare_parameter('candidate_limit', 5)
         self.declare_parameter('goal_min_distance_m', 0.35)
         self.declare_parameter('plan_timeout_s', 8.0)
@@ -79,11 +80,15 @@ class FrontierExplorer(Node):
         self.map_frame = str(p('map_frame'))
         self.robot_frame = str(p('robot_frame'))
         self.free_threshold = int(p('free_threshold'))
+        self.frontier_free_threshold = int(p('frontier_free_threshold'))
+        if not 0 <= self.free_threshold <= self.frontier_free_threshold <= 49:
+            raise ValueError('Limiares de ocupacao invalidos: exigir 0 <= seguro <= fronteira < 50')
         self.min_frontier_size = int(p('min_frontier_size'))
         self.blacklist_radius = float(p('blacklist_radius'))
         self.safety_radius_m = float(p('safety_radius_m'))
         self.standoff_min_m = float(p('standoff_min_m'))
         self.standoff_max_m = float(p('standoff_max_m'))
+        self.standoff_fallback_max_m = float(p('standoff_fallback_max_m'))
         self.candidate_limit = max(1, int(p('candidate_limit')))
         self.goal_min_distance_m = float(p('goal_min_distance_m'))
         self.plan_timeout_s = float(p('plan_timeout_s'))
@@ -113,6 +118,8 @@ class FrontierExplorer(Node):
             raise ValueError('planning_weight_size deve estar entre 0 e 1')
         if self.standoff_min_m < 0 or self.standoff_max_m < self.standoff_min_m:
             raise ValueError('standoff_min_m/max_m invalidos')
+        if not self.standoff_max_m <= self.standoff_fallback_max_m <= 3.0:
+            raise ValueError('standoff_fallback_max_m invalido')
         if self.safety_radius_m < 0:
             raise ValueError('safety_radius_m nao pode ser negativo')
         if not math.isfinite(self.information_gain_weight) or self.information_gain_weight < 0:
@@ -199,12 +206,16 @@ class FrontierExplorer(Node):
         if self.performance_report_period_s > 0:
             self.create_timer(self.performance_report_period_s, self.report_performance)
         self.get_logger().info(
-            f'Frontier Explorer V5 iniciado: ganho peso={self.information_gain_weight:.2f}, '
+            f'Frontier Explorer V5.1 iniciado: ganho peso={self.information_gain_weight:.2f}, '
             f'alcance={self.information_gain_radius_m:.2f} m, raios={self.information_gain_rays}.')
         self.event_started = False
 
     def _publish_start(self):
-        self.publish_event('EXPLORATION_STARTED', version='5.0',
+        self.publish_event('EXPLORATION_STARTED', version='5.1',
+                           frontier_free_threshold=self.frontier_free_threshold,
+                           goal_free_threshold=self.free_threshold,
+                           standoff_max_m=self.standoff_max_m,
+                           standoff_fallback_max_m=self.standoff_fallback_max_m,
                            reevaluation_enabled=self.enable_goal_reevaluation,
                            reevaluation_period_s=self.reevaluation_period_s,
                            switch_improvement_fraction=self.switch_improvement_fraction,
@@ -288,9 +299,9 @@ class FrontierExplorer(Node):
             return None
 
     def is_frontier(self, x, y, width, height, data):
-        """Criterio de fronteira original da V4 (usado no modo legado)."""
+        """Criterio probabilistico de fronteira, implementacao escalar."""
         val = data[y * width + x]
-        if val < 0 or val > self.free_threshold:
+        if val < 0 or val > self.frontier_free_threshold:
             return False
         for dy in (-1, 0, 1):
             for dx in (-1, 0, 1):
@@ -303,9 +314,9 @@ class FrontierExplorer(Node):
         return False
 
     def frontier_mask_numpy(self):
-        """Mesmo criterio da V4, com 8 vizinhos e bordas sem wraparound."""
+        """Criterio probabilistico com 8 vizinhos e bordas sem wraparound."""
         unknown = (self.grid == -1)
-        free = (self.grid >= 0) & (self.grid <= self.free_threshold)
+        free = (self.grid >= 0) & (self.grid <= self.frontier_free_threshold)
         neighbors = np.zeros_like(unknown, dtype=np.bool_)
         h, w = unknown.shape
         for dy in (-1, 0, 1):
@@ -482,6 +493,18 @@ class FrontierExplorer(Node):
                                        / maximum if maximum > 0 else 0.0)
 
     def candidates(self, groups, robot_x, robot_y):
+        """Usar busca ampliada apenas se nao existir destino seguro proximo."""
+        result = self._candidates_at_standoff(groups, robot_x, robot_y, self.standoff_max_m)
+        if not result and groups and self.standoff_fallback_max_m > self.standoff_max_m:
+            result = self._candidates_at_standoff(
+                groups, robot_x, robot_y, self.standoff_fallback_max_m)
+            if result:
+                self.publish_event('FRONTIER_STANDOFF_EXPANDED',
+                                   max_distance_m=self.standoff_fallback_max_m,
+                                   frontier_groups=len(groups), candidates=len(result))
+        return result
+
+    def _candidates_at_standoff(self, groups, robot_x, robot_y, max_standoff):
         """Find free standoff cells around a group's centroid, rank cheaply.
 
         Limit scans to an annulus around each frontier center. Exclude cells
@@ -493,7 +516,7 @@ class FrontierExplorer(Node):
         if resolution <= 0:
             return []
         min_r = max(1, math.ceil(self.standoff_min_m / resolution))
-        max_r = max(min_r, math.ceil(self.standoff_max_m / resolution))
+        max_r = max(min_r, math.ceil(max_standoff / resolution))
         key = (min_r, max_r)
         if self.offsets_cache_key != key:
             self.offsets_cache_key = key
@@ -772,8 +795,18 @@ class FrontierExplorer(Node):
         try:
             response = future.result()
             if response.status == GoalStatus.STATUS_SUCCEEDED:
+                ok, evidence = validar_tf_chegada(
+                    self, self.tf_buffer, self.map_frame, self.robot_frame,
+                    self.current['x'], self.current['y'])
+                if not ok:
+                    self.publish_event('NAV2_RESULT_INCONSISTENT', goal_id=goal_id, **evidence)
+                    self.goal_terminal('GOAL_ERROR', goal_id, reason=evidence['reason'])
+                    return
+                # goal_terminal ja inclui x/y.
+                evidence.pop('x', None)
+                evidence.pop('y', None)
                 self.goal_terminal('GOAL_REACHED', goal_id,
-                                   status=int(response.status))
+                                   status=int(response.status), **evidence)
             elif response.status == GoalStatus.STATUS_CANCELED:
                 self.goal_terminal('GOAL_CANCELLED', goal_id,
                                    status=int(response.status))

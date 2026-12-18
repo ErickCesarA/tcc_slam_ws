@@ -1,0 +1,111 @@
+[INFO] [1797627188.044891877] [mrpt_ekf_slam_2d]: READ PARAM FROM LAUNCH FILE
+[INFO] [1797627188.045022608] [mrpt_ekf_slam_2d]: ellipse_scale: 1.000000
+[INFO] [1797627188.045621531] [mrpt_ekf_slam_2d]: rawlog_play_delay: 0.100000
+[INFO] [1797627188.045963541] [mrpt_ekf_slam_2d]: rawlog_filename: 
+[INFO] [1797627188.045984337] [mrpt_ekf_slam_2d]: ini_filename: /home/erick/tcc_slam_ws/install/tcc_slam_bringup/share/tcc_slam_bringup/config/mrpt/ekf_slam.ini
+[INFO] [1797627188.045998158] [mrpt_ekf_slam_2d]: global_frame_id: map
+[INFO] [1797627188.046009624] [mrpt_ekf_slam_2d]: odom_frame_id: odom
+[INFO] [1797627188.046021148] [mrpt_ekf_slam_2d]: base_frame_id: base_link
+[INFO] [1797627188.046034560] [mrpt_ekf_slam_2d]: sensor_source: /landmark_observations
+[WARN] [1797627188.799728064] [mrpt_ekf_slam_2d]: Failed to get transform target_frame (base_link) to source_frame (lidar_link): "base_link" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1797627189.156186389] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627189.156236342] [mrpt_ekf_slam_2d]: Map building executed in 0.061ms
+[INFO] [1797627189.156635523] [mrpt_ekf_slam_2d]: Map building executed in 0.076ms
+[INFO] [1797627189.241049850] [mrpt_ekf_slam_2d]: Map building executed in 0.045ms
+[INFO] [1797627189.341128160] [mrpt_ekf_slam_2d]: Map building executed in 0.052ms
+[INFO] [1797627189.442093310] [mrpt_ekf_slam_2d]: Map building executed in 0.033ms
+[INFO] [1797627189.541075835] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[INFO] [1797627189.640997904] [mrpt_ekf_slam_2d]: Map building executed in 0.041ms
+[INFO] [1797627189.741011749] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[INFO] [1797627189.841018815] [mrpt_ekf_slam_2d]: Map building executed in 0.045ms
+[INFO] [1797627189.941052961] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627190.040025043] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627190.141015426] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[INFO] [1797627190.240985482] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[INFO] [1797627190.341042171] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[INFO] [1797627190.440003580] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627190.941148854] [mrpt_ekf_slam_2d]: Map building executed in 0.057ms
+[INFO] [1797627191.041083780] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627191.141069148] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627191.241081094] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627191.341067673] [mrpt_ekf_slam_2d]: Map building executed in 0.048ms
+[INFO] [1797627191.441179599] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[INFO] [1797627191.543013077] [mrpt_ekf_slam_2d]: Map building executed in 0.042ms
+[INFO] [1797627191.642057248] [mrpt_ekf_slam_2d]: Map building executed in 0.049ms
+[INFO] [1797627191.741029015] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627191.841057677] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627191.941072943] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627192.040860586] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627192.160825390] [mrpt_ekf_slam_2d]: Map building executed in 0.050ms
+[INFO] [1797627192.253319530] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627192.253363312] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627192.354344262] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[INFO] [1797627192.455315696] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627192.854348781] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[INFO] [1797627192.955350871] [mrpt_ekf_slam_2d]: Map building executed in 0.054ms
+[INFO] [1797627193.054474375] [mrpt_ekf_slam_2d]: Map building executed in 0.053ms
+[INFO] [1797627193.155391799] [mrpt_ekf_slam_2d]: Map building executed in 0.041ms
+[INFO] [1797627193.255752963] [mrpt_ekf_slam_2d]: Map building executed in 0.052ms
+[INFO] [1797627193.354287189] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[INFO] [1797627193.454365148] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[INFO] [1797627193.554283622] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[INFO] [1797627193.654370274] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627193.754333734] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627193.854331886] [mrpt_ekf_slam_2d]: Map building executed in 0.048ms
+[INFO] [1797627193.955360123] [mrpt_ekf_slam_2d]: Map building executed in 0.049ms
+[INFO] [1797627194.055360019] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627194.155271102] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[INFO] [1797627194.255333601] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627194.354332509] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627194.453315971] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627194.856307109] [mrpt_ekf_slam_2d]: Map building executed in 0.033ms
+[INFO] [1797627194.955344835] [mrpt_ekf_slam_2d]: Map building executed in 0.045ms
+[INFO] [1797627195.055336348] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627195.155307975] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627195.255313756] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627195.255355823] [mrpt_ekf_slam_2d]: Map building executed in 0.046ms
+[INFO] [1797627195.355288586] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627195.454763376] [mrpt_ekf_slam_2d]: Map building executed in 0.044ms
+[INFO] [1797627195.555344911] [mrpt_ekf_slam_2d]: Map building executed in 0.057ms
+[INFO] [1797627195.654271458] [mrpt_ekf_slam_2d]: Map building executed in 0.047ms
+[INFO] [1797627195.754328447] [mrpt_ekf_slam_2d]: Map building executed in 0.035ms
+[INFO] [1797627195.854322908] [mrpt_ekf_slam_2d]: Map building executed in 0.050ms
+[INFO] [1797627195.955319221] [mrpt_ekf_slam_2d]: Map building executed in 0.048ms
+[INFO] [1797627196.055416950] [mrpt_ekf_slam_2d]: Map building executed in 0.053ms
+[INFO] [1797627196.154334391] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[INFO] [1797627196.254303643] [mrpt_ekf_slam_2d]: Map building executed in 0.037ms
+[INFO] [1797627196.354696921] [mrpt_ekf_slam_2d]: Map building executed in 0.032ms
+[INFO] [1797627196.855307767] [mrpt_ekf_slam_2d]: Map building executed in 0.037ms
+[INFO] [1797627196.955347789] [mrpt_ekf_slam_2d]: Map building executed in 0.038ms
+[INFO] [1797627197.055904989] [mrpt_ekf_slam_2d]: Map building executed in 0.043ms
+[INFO] [1797627197.154310297] [mrpt_ekf_slam_2d]: Map building executed in 0.038ms
+[INFO] [1797627197.254370507] [mrpt_ekf_slam_2d]: Map building executed in 0.042ms
+[INFO] [1797627197.356358613] [mrpt_ekf_slam_2d]: Map building executed in 0.036ms
+[INFO] [1797627197.455049092] [mrpt_ekf_slam_2d]: Map building executed in 0.055ms
+[INFO] [1797627197.556989578] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627197.655917499] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627197.755913482] [mrpt_ekf_slam_2d]: Map building executed in 0.052ms
+[INFO] [1797627197.855907163] [mrpt_ekf_slam_2d]: Map building executed in 0.050ms
+[INFO] [1797627197.956166904] [mrpt_ekf_slam_2d]: Map building executed in 0.051ms
+[INFO] [1797627198.056997838] [mrpt_ekf_slam_2d]: Map building executed in 0.052ms
+[INFO] [1797627198.155843390] [mrpt_ekf_slam_2d]: Map building executed in 0.043ms
+[INFO] [1797627198.255881308] [mrpt_ekf_slam_2d]: Map building executed in 0.039ms
+[INFO] [1797627198.354823996] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627198.354863914] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627201.354837935] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627201.354874748] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627204.378901693] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627204.378943582] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627207.390161830] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627207.390195302] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627210.521583076] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627210.521621679] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627213.521533065] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627213.521572970] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627216.562823902] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627216.562865546] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627219.562780081] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627219.562814537] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627222.562803440] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 1
+[INFO] [1797627222.562843142] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797627224.197592497] [rclcpp]: signal_handler(signum=2)

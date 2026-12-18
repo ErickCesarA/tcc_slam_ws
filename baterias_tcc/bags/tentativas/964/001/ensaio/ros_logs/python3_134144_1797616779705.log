@@ -1,0 +1,35 @@
+[INFO] [1797616780.100327909] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1797616780.360612782] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1797616780.824996260] [fixed_route_runner]: Aguardando TF map -> base_link...
+[INFO] [1797616781.553364173] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1797616781.553755877] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1797616781.554531865] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1797616781.555545794] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1797616802.196788231] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0}
+[INFO] [1797616802.197514032] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0, 'lap': 1}
+[INFO] [1797616802.198172128] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 2, 'waypoint_index': 2}
+[INFO] [1797616808.478886354] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0}
+[INFO] [1797616808.479699565] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65, 'lap': 1}
+[INFO] [1797616808.480488795] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 3, 'waypoint_index': 3}
+[INFO] [1797616826.181587348] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65}
+[INFO] [1797616826.182275648] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65, 'lap': 1}
+[INFO] [1797616826.183054247] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1797616851.543519222] [fixed_route_runner]: Evento: GOAL_INVALID_PATH_RETRY | {'goal_id': 4, 'waypoint_index': 4, 'attempt': 1, 'error_code': 103, 'error_msg': 'Resulting plan has 0 poses in it.'}
+[INFO] [1797616853.555917800] [fixed_route_runner]: Evento: GOAL_RETRY_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65, 'lap': 1}
+[INFO] [1797616853.556777964] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1797616874.866769273] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65}
+[INFO] [1797616874.867458239] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -0.3, 'lap': 1}
+[INFO] [1797616874.868251510] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 5, 'waypoint_index': 5}
+[INFO] [1797616892.087873760] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -0.3}
+[INFO] [1797616892.088537687] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 6, 'waypoint_index': 6, 'x': 3.95, 'y': 3.65, 'lap': 1}
+[INFO] [1797616892.089343941] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 6, 'waypoint_index': 6}
+[INFO] [1797616913.779126544] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 6, 'waypoint_index': 6, 'x': 3.95, 'y': 3.65}
+[INFO] [1797616913.779789443] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 7, 'waypoint_index': 7, 'x': 1.8, 'y': 3.65, 'lap': 1}
+[INFO] [1797616913.780421330] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 7, 'waypoint_index': 7}
+[INFO] [1797616919.740832027] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 7, 'waypoint_index': 7, 'x': 1.8, 'y': 3.65}
+[INFO] [1797616919.741447003] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 8, 'waypoint_index': 8, 'x': 0.0, 'y': 3.65, 'lap': 1}
+[INFO] [1797616919.742170051] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 8, 'waypoint_index': 8}
+[INFO] [1797616932.372146864] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 8, 'waypoint_index': 8, 'x': 0.0, 'y': 3.65}
+[INFO] [1797616932.372384368] [fixed_route_runner]: Evento: ROUTE_LAP_COMPLETED | {'lap': 1, 'waypoints': 8}
+[INFO] [1797616932.372632096] [fixed_route_runner]: Evento: ROUTE_COMPLETED | {'lap': 1, 'elapsed_sim_s': 150.816}
+[INFO] [1797616932.372812796] [fixed_route_runner]: Rota concluida. Aguardando o executor finalizar a gravacao.

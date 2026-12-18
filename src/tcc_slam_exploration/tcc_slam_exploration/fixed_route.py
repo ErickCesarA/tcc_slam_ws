@@ -30,6 +30,7 @@ from rclpy.time import Time
 from rclpy.clock import Clock, ClockType
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
+from .validacao_chegada import validar_tf_chegada
 
 
 class RotaFixa(Node):
@@ -102,6 +103,7 @@ class RotaFixa(Node):
         self.laps = 0
         self.goal_retries = 0
         self.retry_at = None
+        self.next_goal_at = None
         self.timeout_reason = None
         self.cancel_deadline = None
         self.goal_response_pending = False
@@ -230,6 +232,12 @@ class RotaFixa(Node):
             self._begin_timeout('GOAL_TIMEOUT', 'goal_timeout')
             return
 
+        if self.next_goal_at is not None:
+            if now_sim >= self.next_goal_at:
+                self.next_goal_at = None
+                self._send_next_goal()
+            return
+
         if self.retry_at is not None:
             if now_sim >= self.retry_at:
                 self.retry_at = None
@@ -351,11 +359,25 @@ class RotaFixa(Node):
             return
         x, y, _ = self.points[self.current_index]
         if status == GoalStatus.STATUS_SUCCEEDED:
+            ok, evidence = validar_tf_chegada(self, self.tf_buffer, 'map', 'base_link', x, y)
+            if not ok:
+                # A discrepancia pode ser um erro do Nav2 ou um salto do SLAM.
+                # Registrar como inconclusivo; jamais pular o waypoint.
+                self._event('NAV2_RESULT_INCONSISTENT', goal_id=self.goal_sent_id,
+                            waypoint_index=self.current_index+1, **evidence)
+                self._fail('ROUTE_FAILED', evidence['reason'])
+                return
             self._event('GOAL_REACHED', goal_id=self.goal_sent_id,
-                        waypoint_index=self.current_index+1, x=x, y=y)
+                        waypoint_index=self.current_index+1, **evidence)
             self.goal_retries = 0
             self.current_index += 1
-            self._send_next_goal()
+            self.goal_start_sim = None
+            if self.current_index >= len(self.points) and not self.loop:
+                self._send_next_goal()
+            else:
+                # Nao encadear nova action no callback anterior: dar tempo ao
+                # Nav2 para concluir halt/limpeza do planejamento precedente.
+                self.next_goal_at = self.now_sim() + 1.0
         elif status == GoalStatus.STATUS_CANCELED:
             self._fail('GOAL_CANCELLED', 'Nav2 cancelou objetivo.')
         elif status == GoalStatus.STATUS_ABORTED and code in (102, 103) and self.goal_retries < 2:

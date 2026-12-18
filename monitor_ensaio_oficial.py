@@ -126,6 +126,8 @@ class Monitor(MonitorExperimento):
             if e.get("goal_id")!=1 or (self.movimentacao=="rota_fixa" and e.get("waypoint_index")!=1):
                 self.erro_eventos="Primeiro GOAL_SENT nao corresponde ao objetivo 1"
             self.first_goal=t
+        if name=="NAV2_RESULT_INCONSISTENT":
+            self.erro_eventos="Resultado de navegacao inconclusivo: "+str(e.get("reason","sem motivo"))
         if name in ("ROUTE_COMPLETED","ROUTE_FAILED"):
             if self.event_terminal is not None:
                 self.erro_eventos="Evento terminal duplicado"

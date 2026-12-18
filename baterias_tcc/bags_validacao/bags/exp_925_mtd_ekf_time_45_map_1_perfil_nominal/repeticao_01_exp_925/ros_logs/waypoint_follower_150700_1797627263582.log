@@ -1,0 +1,16 @@
+[INFO] [1797627263.703440679] [waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627263.712611673] [waypoint_follower]: Creating
+[INFO] [1797627267.869078736] [waypoint_follower]: Configuring
+[INFO] [1797627267.916993574] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[INFO] [1797627267.917108547] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[INFO] [1797627270.806504014] [waypoint_follower]: Activating
+[INFO] [1797627270.806556683] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[INFO] [1797627324.046028403] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797627324.046075582] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[INFO] [1797627324.046131560] [waypoint_follower]: Deactivating
+[INFO] [1797627324.046145333] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [1797627324.147250326] [waypoint_follower]: Cleaning up
+[INFO] [1797627324.153468404] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.

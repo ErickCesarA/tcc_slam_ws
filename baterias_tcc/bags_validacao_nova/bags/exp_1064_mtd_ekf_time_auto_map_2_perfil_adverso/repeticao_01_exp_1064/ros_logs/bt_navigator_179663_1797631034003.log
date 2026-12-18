@@ -1,0 +1,137 @@
+[INFO] [1797631034.072430124] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797631034.074191208] [bt_navigator]: Creating
+[INFO] [1797631038.163258811] [bt_navigator]: Configuring
+[INFO] [1797631038.174505618] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[WARN] [1797631038.178362389] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+Make sure these match your BT and there are not other sources of error codes youreported to your application
+[INFO] [1797631038.198915234] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797631038.261121521] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[WARN] [1797631038.262694964] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+Make sure these match your BT and there are not other sources of error codes youreported to your application
+[INFO] [1797631038.277324351] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797631040.848050725] [bt_navigator]: Activating
+[INFO] [1797631040.889451725] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[INFO] [1797631040.932127031] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[INFO] [1797631040.933641223] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1797631046.605057877] [bt_navigator]: Begin navigating from current location (0.78, -0.00) to (0.00, -1.00)
+[WARN] [1797631047.835208460] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631049.315487236] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631050.815472066] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631052.315827344] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631055.447550846] [bt_navigator]: Goal succeeded
+[INFO] [1797631056.605972522] [bt_navigator]: Begin navigating from current location (0.00, -0.96) to (1.15, -1.00)
+[WARN] [1797631057.826376778] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631059.316450858] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631060.816587878] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631062.316436032] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[ERROR] [1797631062.386818938] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for compute_path_to_pose in node halt!
+[INFO] [1797631062.387016016] [bt_navigator]: Goal succeeded
+[INFO] [1797631063.607518258] [bt_navigator]: Begin navigating from current location (0.99, -0.99) to (1.15, -3.65)
+[WARN] [1797631064.838068361] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631067.318110179] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631068.810351052] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631071.318472687] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631072.818368321] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631074.318352874] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631076.038422205] [bt_navigator]: Goal succeeded
+[INFO] [1797631077.105824967] [bt_navigator]: Begin navigating from current location (1.06, -3.48) to (3.95, -3.65)
+[WARN] [1797631078.336594490] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631080.816127749] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631083.316063905] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631085.817125857] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631087.316420381] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631089.816282539] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631090.576324830] [bt_navigator]: Goal succeeded
+[INFO] [1797631091.605363478] [bt_navigator]: Begin navigating from current location (3.85, -3.56) to (3.95, -0.30)
+[WARN] [1797631092.825428577] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631094.315480050] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631095.815393965] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631097.315044685] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631098.816395589] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631101.315036170] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631102.815263017] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631105.316651362] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631107.286937606] [bt_navigator]: Goal succeeded
+[INFO] [1797631108.608363708] [bt_navigator]: Begin navigating from current location (3.91, -0.38) to (3.95, 3.65)
+[WARN] [1797631109.828845364] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631111.318829634] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631112.818718960] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631114.320335867] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631116.819980275] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631118.320328149] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631119.820047544] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631121.320077559] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631122.820380925] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631124.940375061] [bt_navigator]: Goal succeeded
+[INFO] [1797631126.109846158] [bt_navigator]: Begin navigating from current location (3.98, 3.52) to (1.80, 3.65)
+[WARN] [1797631127.340223191] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631128.820006168] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631130.320143247] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631132.820325531] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631135.319998593] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631136.820443016] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631137.440205679] [bt_navigator]: Goal succeeded
+[INFO] [1797631138.609450089] [bt_navigator]: Begin navigating from current location (1.95, 3.61) to (0.00, 3.65)
+[WARN] [1797631138.630323418] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631140.329721042] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631141.610640465] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [128]
+[WARN] [1797631142.831060141] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631144.320168610] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631145.820554081] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631147.110845951] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [75]
+[WARN] [1797631148.329851161] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631149.820103524] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631150.111282281] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631151.830493068] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631153.329844302] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631154.602041975] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [115]
+[WARN] [1797631155.822722070] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631157.322848703] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631158.613157616] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [64]
+[WARN] [1797631159.834536297] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631161.325565403] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631162.836307925] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631164.115851142] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [106]
+[WARN] [1797631165.337173255] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631165.627729102] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631167.330317432] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631168.830522116] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631170.330613026] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631171.622053319] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [67]
+[WARN] [1797631172.840946154] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631174.333221221] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631175.624166693] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [107]
+[WARN] [1797631176.845789626] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631178.335908419] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631178.616558612] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631179.137865036] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631179.635954189] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631181.336898652] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631182.835734017] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631183.136638431] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631185.655848601] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631186.126254096] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631191.645985033] [bt_navigator_navigate_to_pose_rclcpp_node]: Path is empty
+[WARN] [1797631193.346634374] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[WARN] [1797631194.835659545] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[INFO] [1797631195.808479098] [bt_navigator]: Goal succeeded
+[INFO] [1797631197.224253460] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797631197.224311425] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1797631197.224397788] [bt_navigator]: Deactivating
+[INFO] [1797631197.224422169] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1797631197.327573263] [bt_navigator]: Cleaning up
+[INFO] [1797631197.352879923] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[WARN] [1797631197.352938265] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1797631197.360950433] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[WARN] [1797631197.360985503] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1797631197.363218488] [bt_navigator]: Completed Cleaning up
+[INFO] [1797631197.363255835] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

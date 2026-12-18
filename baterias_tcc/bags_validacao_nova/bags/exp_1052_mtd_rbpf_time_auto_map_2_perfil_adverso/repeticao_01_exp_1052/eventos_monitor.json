@@ -1,0 +1,310 @@
+{
+  "eventos": [
+    {
+      "event": "ROUTE_LOADED",
+      "loop": false,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "route_file": "mapa_2.json",
+      "timestamp": 38.0,
+      "waypoints": 8
+    },
+    {
+      "event": "ROUTE_STARTED",
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "route_sha256": "874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807",
+      "timestamp": 38.0,
+      "waypoints": 8
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 1,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 38.0,
+      "waypoint_index": 1,
+      "x": 0.0,
+      "y": -1.0
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 38.002,
+      "waypoint_index": 1
+    },
+    {
+      "distancia_estimada_m": 0.08155162545550129,
+      "event": "GOAL_REACHED",
+      "goal_id": 1,
+      "idade_tf_s": 0.01899999999999835,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": -0.03137901899583713,
+      "pose_estimada_y": -1.075273001675855,
+      "timestamp": 48.019,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 1,
+      "x": 0.0,
+      "y": -1.0
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 2,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 49.5,
+      "waypoint_index": 2,
+      "x": 1.15,
+      "y": -1.0
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 2,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 49.501,
+      "waypoint_index": 2
+    },
+    {
+      "distancia_estimada_m": 0.17163453562063588,
+      "event": "GOAL_REACHED",
+      "goal_id": 2,
+      "idade_tf_s": 0.0030000000000001137,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": 0.9923996020612482,
+      "pose_estimada_y": -0.9320255313572924,
+      "timestamp": 55.961,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 2,
+      "x": 1.15,
+      "y": -1.0
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 3,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 57.0,
+      "waypoint_index": 3,
+      "x": 1.15,
+      "y": -3.65
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 3,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 57.001,
+      "waypoint_index": 3
+    },
+    {
+      "distancia_estimada_m": 0.1093272707454528,
+      "event": "GOAL_REACHED",
+      "goal_id": 3,
+      "idade_tf_s": 0.0040000000000048885,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": 1.24491823062392,
+      "pose_estimada_y": -3.7042492545927947,
+      "timestamp": 72.962,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 3,
+      "x": 1.15,
+      "y": -3.65
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 4,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 74.0,
+      "waypoint_index": 4,
+      "x": 3.95,
+      "y": -3.65
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 4,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 74.001,
+      "waypoint_index": 4
+    },
+    {
+      "distancia_estimada_m": 0.13487456236763773,
+      "event": "GOAL_REACHED",
+      "goal_id": 4,
+      "idade_tf_s": 0.0030000000000001137,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": 4.01626298682626,
+      "pose_estimada_y": -3.7674749511628955,
+      "timestamp": 89.381,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 4,
+      "x": 3.95,
+      "y": -3.65
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 5,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 90.5,
+      "waypoint_index": 5,
+      "x": 3.95,
+      "y": -0.3
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 5,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 90.5,
+      "waypoint_index": 5
+    },
+    {
+      "distancia_estimada_m": 0.08025452713897058,
+      "event": "GOAL_REACHED",
+      "goal_id": 5,
+      "idade_tf_s": 0.0020000000000095497,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": 3.889288738924618,
+      "pose_estimada_y": -0.24751255478748702,
+      "timestamp": 108.9,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 5,
+      "x": 3.95,
+      "y": -0.3
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 6,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 110.0,
+      "waypoint_index": 6,
+      "x": 3.95,
+      "y": 3.65
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 6,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 110.001,
+      "waypoint_index": 6
+    },
+    {
+      "distancia_estimada_m": 0.15309718024812308,
+      "event": "GOAL_REACHED",
+      "goal_id": 6,
+      "idade_tf_s": 0.001999999999995339,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": 3.872305159926263,
+      "pose_estimada_y": 3.5180823801539662,
+      "timestamp": 126.6,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 6,
+      "x": 3.95,
+      "y": 3.65
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 7,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 128.0,
+      "waypoint_index": 7,
+      "x": 1.8,
+      "y": 3.65
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 7,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 128.001,
+      "waypoint_index": 7
+    },
+    {
+      "distancia_estimada_m": 0.23570879713723913,
+      "event": "GOAL_REACHED",
+      "goal_id": 7,
+      "idade_tf_s": 0.0030000000000143245,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": 1.5894544035980886,
+      "pose_estimada_y": 3.5440321327776783,
+      "timestamp": 140.501,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 7,
+      "x": 1.8,
+      "y": 3.65
+    },
+    {
+      "event": "GOAL_SENT",
+      "goal_id": 8,
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 142.0,
+      "waypoint_index": 8,
+      "x": 0.0,
+      "y": 3.65
+    },
+    {
+      "event": "GOAL_ACCEPTED",
+      "goal_id": 8,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 142.001,
+      "waypoint_index": 8
+    },
+    {
+      "distancia_estimada_m": 0.11347146320694182,
+      "event": "GOAL_REACHED",
+      "goal_id": 8,
+      "idade_tf_s": 0.002999999999985903,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "pose_estimada_x": -0.07552310656879335,
+      "pose_estimada_y": 3.7346878582591567,
+      "timestamp": 151.701,
+      "tolerancia_consistencia_m": 0.4,
+      "waypoint_index": 8,
+      "x": 0.0,
+      "y": 3.65
+    },
+    {
+      "event": "ROUTE_LAP_COMPLETED",
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 151.701,
+      "waypoints": 8
+    },
+    {
+      "elapsed_sim_s": 113.701,
+      "event": "ROUTE_COMPLETED",
+      "lap": 1,
+      "map_id": 2,
+      "mode": "rota_fixa",
+      "timestamp": 151.701
+    }
+  ],
+  "versao": 1
+}

@@ -1,0 +1,32 @@
+[INFO] [1797631251.384543970] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1797631251.792777385] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1797631252.441998183] [fixed_route_runner]: Aguardando action /navigate_to_pose...
+[INFO] [1797631255.238259597] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1797631255.238560442] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1797631255.239295391] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1797631255.240051701] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1797631265.258488916] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 1, 'waypoint_index': 1, 'distancia_estimada_m': 0.08155162545550129, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': -0.03137901899583713, 'pose_estimada_y': -1.075273001675855, 'idade_tf_s': 0.01899999999999835, 'x': 0.0, 'y': -1.0}
+[INFO] [1797631266.739764384] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0, 'lap': 1}
+[INFO] [1797631266.740713809] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 2, 'waypoint_index': 2}
+[INFO] [1797631273.200901065] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 2, 'waypoint_index': 2, 'distancia_estimada_m': 0.17163453562063588, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 0.9923996020612482, 'pose_estimada_y': -0.9320255313572924, 'idade_tf_s': 0.0030000000000001137, 'x': 1.15, 'y': -1.0}
+[INFO] [1797631274.241040868] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65, 'lap': 1}
+[INFO] [1797631274.242070633] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 3, 'waypoint_index': 3}
+[INFO] [1797631290.204185895] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 3, 'waypoint_index': 3, 'distancia_estimada_m': 0.1093272707454528, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 1.24491823062392, 'pose_estimada_y': -3.7042492545927947, 'idade_tf_s': 0.0040000000000048885, 'x': 1.15, 'y': -3.65}
+[INFO] [1797631291.242167045] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65, 'lap': 1}
+[INFO] [1797631291.242922587] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1797631306.625028886] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 4, 'waypoint_index': 4, 'distancia_estimada_m': 0.13487456236763773, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 4.01626298682626, 'pose_estimada_y': -3.7674749511628955, 'idade_tf_s': 0.0030000000000001137, 'x': 3.95, 'y': -3.65}
+[INFO] [1797631307.743633184] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -0.3, 'lap': 1}
+[INFO] [1797631307.744372689] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 5, 'waypoint_index': 5}
+[INFO] [1797631326.145183515] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 5, 'waypoint_index': 5, 'distancia_estimada_m': 0.08025452713897058, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 3.889288738924618, 'pose_estimada_y': -0.24751255478748702, 'idade_tf_s': 0.0020000000000095497, 'x': 3.95, 'y': -0.3}
+[INFO] [1797631327.244877753] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 6, 'waypoint_index': 6, 'x': 3.95, 'y': 3.65, 'lap': 1}
+[INFO] [1797631327.245713149] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 6, 'waypoint_index': 6}
+[INFO] [1797631343.848276851] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 6, 'waypoint_index': 6, 'distancia_estimada_m': 0.15309718024812308, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 3.872305159926263, 'pose_estimada_y': 3.5180823801539662, 'idade_tf_s': 0.001999999999995339, 'x': 3.95, 'y': 3.65}
+[INFO] [1797631345.247813655] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 7, 'waypoint_index': 7, 'x': 1.8, 'y': 3.65, 'lap': 1}
+[INFO] [1797631345.248509874] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 7, 'waypoint_index': 7}
+[INFO] [1797631357.753367783] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 7, 'waypoint_index': 7, 'distancia_estimada_m': 0.23570879713723913, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 1.5894544035980886, 'pose_estimada_y': 3.5440321327776783, 'idade_tf_s': 0.0030000000000143245, 'x': 1.8, 'y': 3.65}
+[INFO] [1797631359.253986605] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 8, 'waypoint_index': 8, 'x': 0.0, 'y': 3.65, 'lap': 1}
+[INFO] [1797631359.254953703] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 8, 'waypoint_index': 8}
+[INFO] [1797631368.955171506] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 8, 'waypoint_index': 8, 'distancia_estimada_m': 0.11347146320694182, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': -0.07552310656879335, 'pose_estimada_y': 3.7346878582591567, 'idade_tf_s': 0.002999999999985903, 'x': 0.0, 'y': 3.65}
+[INFO] [1797631368.955403932] [fixed_route_runner]: Evento: ROUTE_LAP_COMPLETED | {'lap': 1, 'waypoints': 8}
+[INFO] [1797631368.955598825] [fixed_route_runner]: Evento: ROUTE_COMPLETED | {'lap': 1, 'elapsed_sim_s': 113.701}
+[INFO] [1797631368.955831325] [fixed_route_runner]: Rota concluida. Aguardando o executor finalizar a gravacao.

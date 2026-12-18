@@ -1,0 +1,5 @@
+{
+  "classificacao": "falha_operacional",
+  "motivo": "Nav2 status=6, error_code=208, error_msg=GridBasedplugin failed to plan from (2.33, 0.28) [q: 0.00, 0.00, 0.97, -0.24] (yaw: -2.65) to (3.95, -3.65) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00): \"Failed to create plan with tolerance of: 0.150000\"",
+  "validado": true
+}

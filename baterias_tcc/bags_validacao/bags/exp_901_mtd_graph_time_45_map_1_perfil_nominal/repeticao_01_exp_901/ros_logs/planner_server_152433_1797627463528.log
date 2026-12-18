@@ -1,0 +1,70 @@
+[INFO] [1797627463.596646340] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627463.600046818] [planner_server]: Creating
+[INFO] [1797627463.617973791] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797627463.618291704] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1797627467.381483817] [planner_server]: Configuring
+[INFO] [1797627467.381564731] [global_costmap.global_costmap]: Configuring
+[INFO] [1797627467.391192268] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1797627467.394117710] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797627467.395891397] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1797627467.395919408] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797627467.396021850] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1797627467.398376710] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797627467.398406569] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1797627467.398665558] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797627467.422362946] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[WARN] [1797627467.422411447] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+Map origin: (-10, -10) | Resolution: 0
+[INFO] [1797627467.423022806] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1797627467.423079912] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1797627467.423334192] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1797627468.461926830] [planner_server]: Activating
+[INFO] [1797627468.461988221] [global_costmap.global_costmap]: Activating
+[INFO] [1797627468.462007826] [global_costmap.global_costmap]: Checking transform
+[INFO] [1797627468.462130673] [global_costmap.global_costmap]: start
+[INFO] [1797627469.013061549] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1797627469.014435463] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[WARN] [1797627476.338568950] [planner_server]: No planner was specified in action call. Server will use only plugin loaded GridBased . This warning will appear once.
+[INFO] [1797627476.338811245] [planner_server]: Computing path to goal.
+[WARN] [1797627476.338892502] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[INFO] [1797627476.344382939] [planner_server]: Computing path to goal.
+[INFO] [1797627476.347255266] [planner_server]: Computing path to goal.
+[INFO] [1797627476.351314121] [planner_server]: Computing path to goal.
+[INFO] [1797627476.354748258] [planner_server]: Computing path to goal.
+[INFO] [1797627476.358478568] [planner_server]: Computing path to goal.
+[INFO] [1797627477.387625397] [planner_server]: Computing path to goal.
+[INFO] [1797627478.498102076] [planner_server]: Computing path to goal.
+[INFO] [1797627479.518137885] [planner_server]: Computing path to goal.
+[INFO] [1797627480.538197269] [planner_server]: Computing path to goal.
+[INFO] [1797627484.788966774] [planner_server]: Computing path to goal.
+[INFO] [1797627490.315796209] [planner_server]: Computing path to goal.
+[INFO] [1797627490.479541698] [planner_server]: Computing path to goal.
+[INFO] [1797627490.484178542] [planner_server]: Computing path to goal.
+[INFO] [1797627490.487191528] [planner_server]: Computing path to goal.
+[INFO] [1797627490.491499798] [planner_server]: Computing path to goal.
+[INFO] [1797627498.329998647] [planner_server]: Computing path to goal.
+[INFO] [1797627498.332801173] [planner_server]: Computing path to goal.
+[INFO] [1797627498.338750826] [planner_server]: Computing path to goal.
+[INFO] [1797627498.343020247] [planner_server]: Computing path to goal.
+[INFO] [1797627498.348528266] [planner_server]: Computing path to goal.
+[INFO] [1797627498.356765042] [planner_server]: Computing path to goal.
+[INFO] [1797627512.311215613] [planner_server]: Computing path to goal.
+[INFO] [1797627512.313457647] [planner_server]: Computing path to goal.
+[INFO] [1797627512.318723577] [planner_server]: Computing path to goal.
+[INFO] [1797627512.325506968] [planner_server]: Computing path to goal.
+[INFO] [1797627512.331472098] [planner_server]: Computing path to goal.
+[INFO] [1797627512.338537780] [planner_server]: Computing path to goal.
+[INFO] [1797627513.360995576] [planner_server]: Computing path to goal.
+[INFO] [1797627514.390507108] [planner_server]: Computing path to goal.
+[INFO] [1797627515.500759840] [planner_server]: Computing path to goal.
+[INFO] [1797627516.520804790] [planner_server]: Computing path to goal.
+[INFO] [1797627522.704319787] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797627522.704361333] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1797627522.704433506] [planner_server]: Deactivating
+[INFO] [1797627522.704461907] [global_costmap.global_costmap]: Deactivating

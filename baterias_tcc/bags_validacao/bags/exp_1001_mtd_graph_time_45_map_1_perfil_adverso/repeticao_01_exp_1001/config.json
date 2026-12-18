@@ -1,0 +1,20 @@
+{
+  "directory": "/home/erick/tcc_slam_ws/baterias_tcc/bags_validacao/execucoes/exp_1001_mtd_graph_time_45_map_1_perfil_adverso/repeticao_01_exp_1001/execucao_001/ensaio",
+  "trial": {
+    "duracao": 45.0,
+    "goal_timeout_sim_s": 60.0,
+    "grupo": "exp_1001_mtd_graph_time_45_map_1_perfil_adverso",
+    "id": 1001,
+    "id_canonico": 101,
+    "id_nominal": 901,
+    "incertezas": "sim",
+    "mapa": 1,
+    "metodo": "graph",
+    "movimentacao": "fronteiras",
+    "ordem": 1,
+    "pasta": "exp_1001_mtd_graph_time_45_map_1_perfil_adverso/repeticao_01_exp_1001",
+    "repeticao": 1,
+    "route_timeout_sim_s": 300.0,
+    "seed": 1020232832
+  }
+}

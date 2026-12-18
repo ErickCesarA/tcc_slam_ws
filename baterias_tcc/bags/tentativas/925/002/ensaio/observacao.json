@@ -1,0 +1,192 @@
+{
+  "classificacao": "falha_funcional",
+  "consumidores_sensores": {
+    "/imu/data": [
+      "monitor_experimento",
+      "rosbag2_recorder"
+    ],
+    "/odom": [
+      "bt_navigator",
+      "controller_server",
+      "monitor_experimento",
+      "rosbag2_recorder",
+      "velocity_smoother"
+    ],
+    "/scan": [
+      "collision_monitor",
+      "ekf_map_builder",
+      "global_costmap",
+      "landmark_detector",
+      "local_costmap",
+      "monitor_experimento",
+      "rosbag2_recorder"
+    ]
+  },
+  "eventos_monitor_quantidade": 3,
+  "fase": "motion",
+  "fim_observado_simulado_s": 46.409,
+  "fim_previsto_simulado_s": 46.409,
+  "infra_fresh_final": true,
+  "inicio_evento_tipo": "EXPLORATION_STARTED",
+  "inicio_exploracao_s": 32.0,
+  "inicio_simulado_s": 32.0,
+  "mapa_inicial_info": {
+    "frame": "map",
+    "height": 400,
+    "resolution": 0.05000000074505806,
+    "width": 400
+  },
+  "motivo": "No do metodo SLAM desapareceu com infraestrutura sensorial ativa",
+  "primeiro_goal_s": null,
+  "rota_concluida": null,
+  "seed_slam_efetiva": null,
+  "status_sensorial_final": {
+    "count": {
+      "duplicates": 0,
+      "imu": 2299,
+      "odom": 2299,
+      "scan": 460,
+      "tf_other": 0,
+      "tf_raw_odom": 2299
+    },
+    "first_stamp_s": {
+      "imu": 0.036000000000000004,
+      "odom": 0.038,
+      "scan": 0.037000000000000005
+    },
+    "imu_bias_rad_s": null,
+    "imu_origin_s": null,
+    "imu_phases": null,
+    "invalid_ranges": "unknown_nan",
+    "last_stamp_s": {
+      "imu": 45.98,
+      "odom": 45.998,
+      "scan": 45.9
+    },
+    "lidar": {
+      "attenuated": 0,
+      "dropout": 0,
+      "eligible": 0,
+      "noise_n": 0,
+      "noise_sq_sum": 0.0,
+      "noise_sum": 0.0,
+      "out_of_range": 0,
+      "scans": 0
+    },
+    "max_callback_ms": {
+      "imu": 0.8738430005905684,
+      "odom": 3.6863069999526488,
+      "scan": 3.8369590001821052
+    },
+    "mode": "nominal",
+    "profile": {
+      "imu": {
+        "acceleration_amplitude_m_s2": 0.3,
+        "acceleration_noise_std_m_s2": 0.1,
+        "angular_amplitude_rad_s": 0.03,
+        "angular_bias_std_rad_s": 0.005,
+        "angular_noise_std_rad_s": 0.01,
+        "vibration_frequency_hz": 15.0
+      },
+      "lidar": {
+        "dropout_probability": 0.05,
+        "effective_range_factor": 0.8,
+        "range_noise_std_m": 0.03
+      },
+      "odometry": {
+        "slip_duration_max_s": 2.0,
+        "slip_duration_min_s": 1.0,
+        "slip_max": 0.25,
+        "slip_mean_interval_s": 20.0,
+        "slip_min": 0.15,
+        "wheel_scale_bias": 0.05,
+        "wheel_scale_std": 0.02,
+        "wheel_separation_m": 0.32
+      },
+      "versao": "adverso_v1"
+    },
+    "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+    "relay_version": "common_v2",
+    "seed": 1020232832,
+    "slip_events": [],
+    "wheel_scale_R_L": [
+      1.0,
+      1.0
+    ]
+  },
+  "status_sensorial_inicial": {
+    "count": {
+      "duplicates": 0,
+      "imu": 1399,
+      "odom": 1399,
+      "scan": 280,
+      "tf_other": 0,
+      "tf_raw_odom": 1399
+    },
+    "first_stamp_s": {
+      "imu": 0.036000000000000004,
+      "odom": 0.038,
+      "scan": 0.037000000000000005
+    },
+    "imu_bias_rad_s": null,
+    "imu_origin_s": null,
+    "imu_phases": null,
+    "invalid_ranges": "unknown_nan",
+    "last_stamp_s": {
+      "imu": 27.98,
+      "odom": 27.998,
+      "scan": 27.9
+    },
+    "lidar": {
+      "attenuated": 0,
+      "dropout": 0,
+      "eligible": 0,
+      "noise_n": 0,
+      "noise_sq_sum": 0.0,
+      "noise_sum": 0.0,
+      "out_of_range": 0,
+      "scans": 0
+    },
+    "max_callback_ms": {
+      "imu": 0.8738430005905684,
+      "odom": 3.6863069999526488,
+      "scan": 3.8369590001821052
+    },
+    "mode": "nominal",
+    "profile": {
+      "imu": {
+        "acceleration_amplitude_m_s2": 0.3,
+        "acceleration_noise_std_m_s2": 0.1,
+        "angular_amplitude_rad_s": 0.03,
+        "angular_bias_std_rad_s": 0.005,
+        "angular_noise_std_rad_s": 0.01,
+        "vibration_frequency_hz": 15.0
+      },
+      "lidar": {
+        "dropout_probability": 0.05,
+        "effective_range_factor": 0.8,
+        "range_noise_std_m": 0.03
+      },
+      "odometry": {
+        "slip_duration_max_s": 2.0,
+        "slip_duration_min_s": 1.0,
+        "slip_max": 0.25,
+        "slip_mean_interval_s": 20.0,
+        "slip_min": 0.15,
+        "wheel_scale_bias": 0.05,
+        "wheel_scale_std": 0.02,
+        "wheel_separation_m": 0.32
+      },
+      "versao": "adverso_v1"
+    },
+    "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+    "relay_version": "common_v2",
+    "seed": 1020232832,
+    "slip_events": [],
+    "wheel_scale_R_L": [
+      1.0,
+      1.0
+    ]
+  },
+  "ultimo_clock_s": 46.409
+}

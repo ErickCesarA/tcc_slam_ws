@@ -1,0 +1,28 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,17:56:25.923197
+################################################################################
+
+Levenberg Marquardt Optimization Summary: 
+################################################################################
+
+
+--------------------- CLevMarqGSO: MRPT CTimeLogger report ----------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+CLevMarqGSO::_optimizeGraph                   4 157.8us 169.8us 188.7us 679.2us
+--------------------- CLevMarqGSO: MRPT CTimeLogger report ----------------------
+
+
+[14:55:48.8290|DEBUG|CLevMarqGSO] Initialized time, output logger instances.
+[14:55:48.8296|DEBUG|CLevMarqGSO] Fetched the graph pointer successfully
+[14:55:48.8297|DEBUG|CLevMarqGSO] Fetched the CCRiticalSection successfully
+[14:55:48.8301|DEBUG|CLevMarqGSO] Loading corresponding parameters
+[14:55:48.8303|DEBUG|CLevMarqGSO] Successfully loaded Params. 
+[14:55:58.0032|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000167s
+[14:55:59.2249|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000184s
+[14:56:00.4446|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000155s
+[14:56:01.6655|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000160s
+
+

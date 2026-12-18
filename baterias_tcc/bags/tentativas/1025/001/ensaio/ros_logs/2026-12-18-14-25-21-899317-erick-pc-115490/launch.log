@@ -1,0 +1,74 @@
+1797614721.8999033 [INFO] [launch]: All log files can be found below /home/erick/tcc_slam_ws/baterias_tcc/bags/tentativas/1025/001/ensaio/ros_logs/2026-12-18-14-25-21-899317-erick-pc-115490
+1797614721.8999860 [INFO] [launch]: Default logging verbosity is set to INFO
+1797614721.9511709 [INFO] [launch.user]: Iniciando simulacao com o mapa 1: tcc_world
+1797614722.0105126 [INFO] [gz-1]: process started with pid [115505]
+1797614722.0106544 [INFO] [robot_state_publisher-2]: process started with pid [115506]
+1797614722.0107224 [INFO] [parameter_bridge-3]: process started with pid [115507]
+1797614722.0107663 [INFO] [parameter_bridge-4]: process started with pid [115508]
+1797614722.0108023 [INFO] [sensor_uncertainty-5]: process started with pid [115509]
+1797614722.0108364 [INFO] [ground_truth_odom-6]: process started with pid [115510]
+1797614722.0108695 [INFO] [ros2-7]: process started with pid [115511]
+1797614722.0109019 [INFO] [navigation_gate_pre_slam-8]: process started with pid [115512]
+1797614722.4218481 [INFO] [ros2-7]: process has finished cleanly [pid 115511]
+1797614722.4220569 [INFO] [launch.user]: URDF gerado. Inserindo robo...
+1797614722.4230762 [INFO] [create-9]: process started with pid [115650]
+1797614724.4293332 [INFO] [create-9]: process has finished cleanly [pid 115650]
+1797614724.4295514 [INFO] [launch.user]: Robo inserido. Verificando sensores e TF...
+1797614724.4304230 [INFO] [python3-10]: process started with pid [115777]
+1797614727.9624627 [INFO] [navigation_gate_pre_slam-8]: process has finished cleanly [pid 115512]
+1797614727.9628270 [INFO] [launch.user]: Gazebo, sensores e TF prontos. Iniciando o SLAM selecionado...
+1797614727.9629123 [INFO] [launch.user]: MRPT EKF-SLAM selecionado
+1797614727.9777384 [INFO] [landmark_detector-11]: process started with pid [115815]
+1797614727.9778786 [INFO] [mrpt_ekf_slam_2d-12]: process started with pid [115816]
+1797614727.9779396 [INFO] [ekf_map_builder-13]: process started with pid [115817]
+1797614727.9779809 [INFO] [bootstrap_comum-14]: process started with pid [115818]
+1797614730.0523305 [INFO] [python3-10]: process has finished cleanly [pid 115777]
+1797614730.0525320 [INFO] [launch.user]: Sensores e TF disponiveis. Inicializacao concluida.
+1797614743.4256966 [INFO] [bootstrap_comum-14]: process has finished cleanly [pid 115818]
+1797614743.4259617 [INFO] [launch.user]: Bootstrap comum concluido. Janela de movimento e repouso concluida.
+1797614743.4260423 [INFO] [launch.user]: Iniciando monitor pre-Nav2...
+1797614743.4269555 [INFO] [readiness_monitor_pre_nav-15]: process started with pid [115922]
+1797614749.0651989 [INFO] [readiness_monitor_pre_nav-15]: process has finished cleanly [pid 115922]
+1797614749.0654840 [INFO] [launch.user]: Mapa, relogio e TF verificados. Iniciando Nav2...
+1797614749.1479998 [INFO] [controller_server-16]: process started with pid [115950]
+1797614749.1480951 [INFO] [smoother_server-17]: process started with pid [115951]
+1797614749.1481495 [INFO] [planner_server-18]: process started with pid [115952]
+1797614749.1481969 [INFO] [route_server-19]: process started with pid [115953]
+1797614749.1482384 [INFO] [behavior_server-20]: process started with pid [115954]
+1797614749.1482759 [INFO] [bt_navigator-21]: process started with pid [115955]
+1797614749.1483111 [INFO] [waypoint_follower-22]: process started with pid [115956]
+1797614749.1483457 [INFO] [velocity_smoother-23]: process started with pid [115957]
+1797614749.1483779 [INFO] [collision_monitor-24]: process started with pid [115958]
+1797614749.1484101 [INFO] [opennav_docking-25]: process started with pid [115959]
+1797614749.1484420 [INFO] [opennav_following-26]: process started with pid [115960]
+1797614749.1484735 [INFO] [lifecycle_manager-27]: process started with pid [115961]
+1797614805.0956964 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797614805.1181021 [INFO] [parameter_bridge-4]: process has finished cleanly [pid 115508]
+1797614805.1517646 [INFO] [gz-1]: process has finished cleanly [pid 115505]
+1797614805.2276011 [INFO] [robot_state_publisher-2]: process has finished cleanly [pid 115506]
+1797614805.2278175 [INFO] [ground_truth_odom-6]: process has finished cleanly [pid 115510]
+1797614805.2330115 [INFO] [opennav_docking-25]: process has finished cleanly [pid 115959]
+1797614805.2375791 [INFO] [opennav_following-26]: process has finished cleanly [pid 115960]
+1797614805.2402799 [INFO] [smoother_server-17]: process has finished cleanly [pid 115951]
+1797614805.2844176 [INFO] [landmark_detector-11]: process has finished cleanly [pid 115815]
+1797614805.2882643 [INFO] [sensor_uncertainty-5]: process has finished cleanly [pid 115509]
+1797614805.2894936 [INFO] [ekf_map_builder-13]: process has finished cleanly [pid 115817]
+1797614805.3146894 [INFO] [velocity_smoother-23]: process has finished cleanly [pid 115957]
+1797614805.3170507 [INFO] [collision_monitor-24]: process has finished cleanly [pid 115958]
+1797614805.3202047 [INFO] [waypoint_follower-22]: process has finished cleanly [pid 115956]
+1797614805.3206193 [INFO] [route_server-19]: process has finished cleanly [pid 115953]
+1797614805.3206804 [INFO] [behavior_server-20]: process has finished cleanly [pid 115954]
+1797614805.3357418 [INFO] [bt_navigator-21]: process has finished cleanly [pid 115955]
+1797614805.3362710 [INFO] [mrpt_ekf_slam_2d-12]: process has finished cleanly [pid 115816]
+1797614805.5097692 [INFO] [lifecycle_manager-27]: process has finished cleanly [pid 115961]
+1797614806.2152171 [ERROR] [parameter_bridge-3]: process has died [pid 115507, exit code -11, cmd '/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan /odom@nav_msgs/msg/Odometry[gz.msgs.Odometry /cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist /imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU --ros-args -r __node:=sensor_bridge -r /scan:=/raw/scan -r /imu/data:=/raw/imu/data -r /odom:=/raw/odom'].
+1797614810.1226158 [ERROR] [planner_server-18]: process[planner_server-18] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1797614810.1236165 [ERROR] [controller_server-16]: process[controller_server-16] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1797614810.1244175 [INFO] [planner_server-18]: sending signal 'SIGTERM' to process[planner_server-18]
+1797614810.1257675 [INFO] [controller_server-16]: sending signal 'SIGTERM' to process[controller_server-16]
+1797614815.1245492 [ERROR] [planner_server-18]: process[planner_server-18] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1797614815.1255784 [ERROR] [controller_server-16]: process[controller_server-16] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1797614815.1263931 [INFO] [planner_server-18]: sending signal 'SIGKILL' to process[planner_server-18]
+1797614815.1279469 [INFO] [controller_server-16]: sending signal 'SIGKILL' to process[controller_server-16]
+1797614815.1292078 [ERROR] [planner_server-18]: process has died [pid 115952, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_ve1dnd25 -r /tf:=tf -r /tf_static:=tf_static'].
+1797614815.1304278 [ERROR] [controller_server-16]: process has died [pid 115950, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_ve1dnd25 -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].

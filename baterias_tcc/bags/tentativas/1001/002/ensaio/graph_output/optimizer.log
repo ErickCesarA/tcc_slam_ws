@@ -1,0 +1,212 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,17:25:09.079360
+################################################################################
+
+Levenberg Marquardt Optimization Summary: 
+################################################################################
+
+
+--------------------- CLevMarqGSO: MRPT CTimeLogger report ----------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+CLevMarqGSO::_optimizeGraph                 110 176.0us   1.3ms  10.2ms 142.1ms
+--------------------- CLevMarqGSO: MRPT CTimeLogger report ----------------------
+
+
+[14:23:55.7224|DEBUG|CLevMarqGSO] Initialized time, output logger instances.
+[14:23:55.7231|DEBUG|CLevMarqGSO] Fetched the graph pointer successfully
+[14:23:55.7231|DEBUG|CLevMarqGSO] Fetched the CCRiticalSection successfully
+[14:23:55.7235|DEBUG|CLevMarqGSO] Loading corresponding parameters
+[14:23:55.7237|DEBUG|CLevMarqGSO] Successfully loaded Params. 
+[14:24:03.9219|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000185s
+[14:24:05.1418|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000198s
+[14:24:06.3626|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000173s
+[14:24:07.5853|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000329s
+[14:24:24.4116|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000249s
+[14:24:24.8921|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000203s
+[14:24:25.3331|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000221s
+[14:24:25.7736|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000343s
+[14:24:26.2162|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000317s
+[14:24:26.6361|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000269s
+[14:24:27.0554|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000262s
+[14:24:27.4554|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000370s
+[14:24:27.8392|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000382s
+[14:24:28.2190|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000376s
+[14:24:28.5998|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000340s
+[14:24:29.0193|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000316s
+[14:24:29.4451|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000496s
+[14:24:29.8604|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000334s
+[14:24:30.2833|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000390s
+[14:24:30.7032|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000531s
+[14:24:31.1246|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000517s
+[14:24:31.5431|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000573s
+[14:24:31.9634|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000560s
+[14:24:32.3828|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000377s
+[14:24:32.8066|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000344s
+[14:24:33.2227|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000367s
+[14:24:33.6222|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000343s
+[14:24:34.0226|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000347s
+[14:24:34.4241|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000427s
+[14:24:34.8480|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000467s
+[14:24:35.3231|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000393s
+[14:24:36.5510|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000498s
+[14:24:36.9500|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000427s
+[14:24:37.3101|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000466s
+[14:24:37.6520|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000763s
+[14:24:37.9933|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000687s
+[14:24:38.3556|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000666s
+[14:24:38.7148|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000835s
+[14:24:39.1350|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000796s
+[14:24:39.5959|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001033s
+[14:24:40.0190|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001238s
+[14:24:40.4407|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001311s
+[14:24:40.8610|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001341s
+[14:24:41.2821|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001458s
+[14:24:41.7032|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001755s
+[14:24:42.1130|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001821s
+[14:24:42.5322|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002522s
+[14:24:42.9491|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002644s
+[14:24:43.3937|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001947s
+[14:24:43.8295|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:43.8296|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:43.8330|DEBUG|CLevMarqGSO] Optimization of graph took: 0.003417s
+[14:24:44.2550|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001960s
+[14:24:44.6723|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:44.6724|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:44.6766|DEBUG|CLevMarqGSO] Optimization of graph took: 0.004229s
+[14:24:45.0952|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:45.0953|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:45.0992|DEBUG|CLevMarqGSO] Optimization of graph took: 0.003826s
+[14:24:45.5108|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:45.5108|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:45.5129|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002020s
+[14:24:45.9365|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:45.9366|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:45.9386|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002005s
+[14:24:46.3528|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:46.3529|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:46.3550|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002066s
+[14:24:46.7532|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:46.7533|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:46.7555|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002093s
+[14:24:47.1747|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:47.1748|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:47.1770|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002251s
+[14:24:47.5895|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:47.5896|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:47.5917|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002063s
+[14:24:48.0079|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:48.0080|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:48.0101|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002094s
+[14:24:48.4116|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:48.4117|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:48.4141|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002353s
+[14:24:48.8120|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:48.8121|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:48.8143|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002201s
+[14:24:49.1901|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:49.1903|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:49.1925|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002241s
+[14:24:49.5922|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:49.5923|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:49.5944|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002046s
+[14:24:49.9754|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:49.9755|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:49.9775|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002016s
+[14:24:50.3690|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:50.3691|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:50.3709|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001734s
+[14:24:50.7836|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:50.7837|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:50.7853|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001621s
+[14:24:51.2095|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:51.2097|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:51.2113|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001639s
+[14:24:51.5930|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:51.5932|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:51.5946|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001437s
+[14:24:51.9650|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:51.9652|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:51.9754|DEBUG|CLevMarqGSO] Optimization of graph took: 0.010186s
+[14:24:52.3466|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:52.3468|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:52.3542|DEBUG|CLevMarqGSO] Optimization of graph took: 0.007464s
+[14:24:52.7278|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:52.7280|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:52.7371|DEBUG|CLevMarqGSO] Optimization of graph took: 0.009055s
+[14:24:53.1406|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:53.1407|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:53.1430|DEBUG|CLevMarqGSO] Optimization of graph took: 0.002304s
+[14:24:53.5677|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:53.5679|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:53.5692|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001364s
+[14:24:53.9860|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:53.9861|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:53.9872|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001108s
+[14:24:54.3974|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:54.3976|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:54.3993|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001732s
+[14:24:54.8155|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:54.8156|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:54.8167|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001016s
+[14:24:55.2359|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:55.2360|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:55.2369|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000869s
+[14:24:55.6543|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:55.6545|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:55.6552|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000683s
+[14:24:56.0753|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:56.0755|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:56.0761|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000641s
+[14:24:56.4939|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:56.4941|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:56.4952|DEBUG|CLevMarqGSO] Optimization of graph took: 0.001108s
+[14:24:56.9177|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:56.9178|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:56.9184|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000574s
+[14:24:57.3340|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:57.3342|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:57.3348|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000603s
+[14:24:57.7533|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:57.7535|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:57.7540|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000492s
+[14:24:58.1690|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:58.1691|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:58.1697|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000519s
+[14:24:58.5891|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:58.5893|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:58.5900|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000700s
+[14:24:59.0059|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:59.0060|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:59.0067|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000629s
+[14:24:59.4062|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:59.4064|WARN |CLevMarqGSO] *PARTIAL* graph optimization.. ignoring new loop closure
+[14:24:59.4069|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000536s
+[14:24:59.8243|DEBUG|CLevMarqGSO] Registering loop closure... 
+[14:24:59.8245|WARN |CLevMarqGSO] Commencing with *FULL* graph optimization... 
+[14:24:59.8345|DEBUG|CLevMarqGSO] Optimization of graph took: 0.010028s
+[14:25:00.2623|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000501s
+[14:25:00.7040|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000634s
+[14:25:01.1214|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000552s
+[14:25:01.5427|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000605s
+[14:25:01.9613|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000521s
+[14:25:02.3817|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000538s
+[14:25:02.7874|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000708s
+[14:25:03.1890|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000605s
+[14:25:03.5847|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000421s
+[14:25:04.0044|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000452s
+[14:25:04.4246|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000482s
+[14:25:04.8450|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000534s
+[14:25:05.2664|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000534s
+[14:25:05.6873|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000502s
+[14:25:06.1263|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000473s
+[14:25:06.5466|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000492s
+[14:25:06.9691|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000547s
+[14:25:07.3867|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000508s
+[14:25:07.7865|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000478s
+[14:25:08.1866|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000474s
+[14:25:08.5900|DEBUG|CLevMarqGSO] Optimization of graph took: 0.000725s
+
+

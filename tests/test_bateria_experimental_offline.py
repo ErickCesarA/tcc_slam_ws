@@ -126,7 +126,7 @@ class Nav2Bringup(unittest.TestCase):
         params=kws["parameters"].elts[0]
         fields={k.value:v for k,v in zip(params.keys,params.values)}
         self.assertIn("autostart_nav2",{n.value for n in ast.walk(fields["autostart"]) if isinstance(n,ast.Constant)})
-        self.assertEqual(fields["bond_timeout"].value,15.)
+        self.assertEqual(fields["bond_timeout"].value,30.)
         self.assertEqual(ast.literal_eval(fields["node_names"]),expected)
         monitor_tree=ast.parse((root/"monitor_ensaio_oficial.py").read_text())
         monitored=next(n.value for n in ast.walk(monitor_tree) if isinstance(n,ast.Assign)

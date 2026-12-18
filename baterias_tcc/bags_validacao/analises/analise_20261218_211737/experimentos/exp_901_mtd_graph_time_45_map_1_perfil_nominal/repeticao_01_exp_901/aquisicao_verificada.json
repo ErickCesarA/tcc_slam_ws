@@ -1,0 +1,345 @@
+{
+  "auditoria": {
+    "avisos": [],
+    "bag_files": [
+      {
+        "bytes": 49152345,
+        "name": "0_ground_truth_2026_12_18-17_57_16.mcap",
+        "sha256": "ace6f8f28e048d43646d9418f35f5333ecfdaf4935fcdcf74c9bb97430c5a952"
+      }
+    ],
+    "category": "ok",
+    "checks": {
+      "bootstrap_comum": true,
+      "clock_cobertura": true,
+      "clock_sem_reset": true,
+      "cobertura_/ground_truth/odom": true,
+      "cobertura_/imu/data": true,
+      "cobertura_/odom": true,
+      "cobertura_/raw/imu/data": true,
+      "cobertura_/raw/odom": true,
+      "cobertura_/raw/scan": true,
+      "cobertura_/scan": true,
+      "cobertura_/tf_odom": true,
+      "evento_inicio": true,
+      "mapa_presente": true,
+      "pareamento_/odom__/tf_odom": true,
+      "pareamento_/raw/imu/data__/imu/data": true,
+      "pareamento_/raw/odom__/odom": true,
+      "pareamento_/raw/scan__/scan": true,
+      "status_sensorial": true,
+      "tf_odom_sem_duplicatas": true,
+      "tf_static": true
+    },
+    "details": {
+      "/ground_truth/odom": {
+        "covered": true,
+        "hz": 58.89593535094057,
+        "max_gap_s": 0.018,
+        "n": 4460,
+        "ok": true
+      },
+      "/imu/data": {
+        "covered": true,
+        "hz": 50.012041422493375,
+        "max_gap_s": 0.02,
+        "n": 3788,
+        "ok": true
+      },
+      "/odom": {
+        "covered": true,
+        "hz": 49.9986620641674,
+        "max_gap_s": 0.02,
+        "n": 3787,
+        "ok": true
+      },
+      "/odom__/tf_odom": {
+        "paired": 3737,
+        "ratio": 1.0
+      },
+      "/raw/imu/data": {
+        "covered": true,
+        "hz": 50.012041422493375,
+        "max_gap_s": 0.02,
+        "n": 3788,
+        "ok": true
+      },
+      "/raw/imu/data__/imu/data": {
+        "paired": 3738,
+        "ratio": 1.0
+      },
+      "/raw/odom": {
+        "covered": true,
+        "hz": 49.9986620641674,
+        "max_gap_s": 0.02,
+        "n": 3787,
+        "ok": true
+      },
+      "/raw/odom__/odom": {
+        "paired": 3737,
+        "ratio": 1.0
+      },
+      "/raw/scan": {
+        "covered": true,
+        "hz": 10.007760027829065,
+        "max_gap_s": 0.1,
+        "n": 758,
+        "ok": true
+      },
+      "/raw/scan__/scan": {
+        "paired": 748,
+        "ratio": 1.0
+      },
+      "/scan": {
+        "covered": true,
+        "hz": 10.007760027829065,
+        "max_gap_s": 0.1,
+        "n": 758,
+        "ok": true
+      },
+      "/tf_odom": {
+        "covered": true,
+        "hz": 49.9986620641674,
+        "max_gap_s": 0.02,
+        "n": 3787,
+        "ok": true
+      }
+    },
+    "failed": [],
+    "intervalo_auditado_s": [
+      6.258,
+      81.0
+    ],
+    "metadata_sha256": "1b90071902b56d2868d66d8094b5a11deef3c60a0dc8275530df5b5e853abc69",
+    "odom_tf_numerico": true,
+    "perfil_efetivo_ok": true,
+    "reason": "integridade minima verificada",
+    "status": "ok",
+    "status_sensorial_registros": 82,
+    "topic_counts": {
+      "/clock": 82166,
+      "/cmd_vel": 1038,
+      "/cmd_vel_nav": 846,
+      "/cmd_vel_smoothed": 903,
+      "/compute_path_to_pose/_action/status": 64,
+      "/exploration/events": 18,
+      "/exploration/events_ack": 1,
+      "/feedback/graphslam_stats": 157,
+      "/feedback/robot_position": 1561,
+      "/global_costmap/costmap": 39,
+      "/ground_truth/odom": 4856,
+      "/imu/data": 4122,
+      "/local_costmap/costmap": 93,
+      "/map": 99,
+      "/navigate_to_pose/_action/feedback": 4221,
+      "/navigate_to_pose/_action/status": 7,
+      "/odom": 4121,
+      "/parameter_events": 852,
+      "/plan": 32,
+      "/raw/imu/data": 4122,
+      "/raw/odom": 4121,
+      "/raw/scan": 825,
+      "/raw/tf": 4121,
+      "/rosout": 388,
+      "/scan": 825,
+      "/sensor_uncertainty/status": 82,
+      "/tf": 5680,
+      "/tf_static": 1
+    },
+    "topicos_bootstrap_ok": true
+  },
+  "fingerprint_sha256": "ac5771e8a3393461c20cd4b4603f603d4987e69970e451838453cc285bc8eb98",
+  "manifest_sha256": "b73372725251ab71267ad56c2c82197e46945f31d1a16ce78a177af37aeb1f7b",
+  "observacao": {
+    "classificacao": "concluido",
+    "consumidores_sensores": {
+      "/imu/data": [
+        "monitor_experimento",
+        "rosbag2_recorder"
+      ],
+      "/odom": [
+        "bt_navigator",
+        "controller_server",
+        "monitor_experimento",
+        "mrpt_graphslam_2d",
+        "rosbag2_recorder",
+        "velocity_smoother"
+      ],
+      "/scan": [
+        "collision_monitor",
+        "global_costmap",
+        "local_costmap",
+        "monitor_experimento",
+        "mrpt_graphslam_2d",
+        "rosbag2_recorder"
+      ]
+    },
+    "eventos_monitor_quantidade": 17,
+    "fase": "motion",
+    "fim_observado_simulado_s": 81.0,
+    "fim_previsto_simulado_s": 81.0,
+    "infra_fresh_final": true,
+    "inicio_evento_tipo": "EXPLORATION_STARTED",
+    "inicio_exploracao_s": 36.0,
+    "inicio_simulado_s": 36.0,
+    "mapa_inicial_info": {
+      "frame": "map",
+      "height": 400,
+      "resolution": 0.05000000074505806,
+      "width": 400
+    },
+    "motivo": "janela_concluida",
+    "primeiro_goal_s": 36.106,
+    "rota_concluida": null,
+    "seed_slam_efetiva": 1020232832,
+    "status_sensorial_final": {
+      "count": {
+        "duplicates": 0,
+        "imu": 3999,
+        "odom": 3998,
+        "scan": 800,
+        "tf_other": 0,
+        "tf_raw_odom": 3998
+      },
+      "first_stamp_s": {
+        "imu": 0.039,
+        "odom": 0.041,
+        "scan": 0.04
+      },
+      "imu_bias_rad_s": null,
+      "imu_origin_s": null,
+      "imu_phases": null,
+      "invalid_ranges": "unknown_nan",
+      "last_stamp_s": {
+        "imu": 79.98,
+        "odom": 79.981,
+        "scan": 79.9
+      },
+      "lidar": {
+        "attenuated": 0,
+        "dropout": 0,
+        "eligible": 0,
+        "noise_n": 0,
+        "noise_sq_sum": 0.0,
+        "noise_sum": 0.0,
+        "out_of_range": 0,
+        "scans": 0
+      },
+      "max_callback_ms": {
+        "imu": 1.0420239996165037,
+        "odom": 2.2575359980692156,
+        "scan": 1.3592479990620632
+      },
+      "mode": "nominal",
+      "profile": {
+        "imu": {
+          "acceleration_amplitude_m_s2": 0.3,
+          "acceleration_noise_std_m_s2": 0.1,
+          "angular_amplitude_rad_s": 0.03,
+          "angular_bias_std_rad_s": 0.005,
+          "angular_noise_std_rad_s": 0.01,
+          "vibration_frequency_hz": 15.0
+        },
+        "lidar": {
+          "dropout_probability": 0.05,
+          "effective_range_factor": 0.8,
+          "range_noise_std_m": 0.03
+        },
+        "odometry": {
+          "slip_duration_max_s": 2.0,
+          "slip_duration_min_s": 1.0,
+          "slip_max": 0.25,
+          "slip_mean_interval_s": 20.0,
+          "slip_min": 0.15,
+          "wheel_scale_bias": 0.05,
+          "wheel_scale_std": 0.02,
+          "wheel_separation_m": 0.32
+        },
+        "versao": "adverso_v1"
+      },
+      "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+      "relay_version": "common_v2",
+      "seed": 1020232832,
+      "slip_events": [],
+      "wheel_scale_R_L": [
+        1.0,
+        1.0
+      ]
+    },
+    "status_sensorial_inicial": {
+      "count": {
+        "duplicates": 0,
+        "imu": 1549,
+        "odom": 1548,
+        "scan": 310,
+        "tf_other": 0,
+        "tf_raw_odom": 1548
+      },
+      "first_stamp_s": {
+        "imu": 0.039,
+        "odom": 0.041,
+        "scan": 0.04
+      },
+      "imu_bias_rad_s": null,
+      "imu_origin_s": null,
+      "imu_phases": null,
+      "invalid_ranges": "unknown_nan",
+      "last_stamp_s": {
+        "imu": 30.98,
+        "odom": 30.981,
+        "scan": 30.9
+      },
+      "lidar": {
+        "attenuated": 0,
+        "dropout": 0,
+        "eligible": 0,
+        "noise_n": 0,
+        "noise_sq_sum": 0.0,
+        "noise_sum": 0.0,
+        "out_of_range": 0,
+        "scans": 0
+      },
+      "max_callback_ms": {
+        "imu": 0.8789380008238368,
+        "odom": 1.5782440023031086,
+        "scan": 0.8543930016458035
+      },
+      "mode": "nominal",
+      "profile": {
+        "imu": {
+          "acceleration_amplitude_m_s2": 0.3,
+          "acceleration_noise_std_m_s2": 0.1,
+          "angular_amplitude_rad_s": 0.03,
+          "angular_bias_std_rad_s": 0.005,
+          "angular_noise_std_rad_s": 0.01,
+          "vibration_frequency_hz": 15.0
+        },
+        "lidar": {
+          "dropout_probability": 0.05,
+          "effective_range_factor": 0.8,
+          "range_noise_std_m": 0.03
+        },
+        "odometry": {
+          "slip_duration_max_s": 2.0,
+          "slip_duration_min_s": 1.0,
+          "slip_max": 0.25,
+          "slip_mean_interval_s": 20.0,
+          "slip_min": 0.15,
+          "wheel_scale_bias": 0.05,
+          "wheel_scale_std": 0.02,
+          "wheel_separation_m": 0.32
+        },
+        "versao": "adverso_v1"
+      },
+      "profile_sha256": "ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d",
+      "relay_version": "common_v2",
+      "seed": 1020232832,
+      "slip_events": [],
+      "wheel_scale_R_L": [
+        1.0,
+        1.0
+      ]
+    },
+    "ultimo_clock_s": 81.0
+  }
+}

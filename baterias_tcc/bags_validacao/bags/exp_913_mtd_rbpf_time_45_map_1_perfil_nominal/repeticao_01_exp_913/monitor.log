@@ -1,0 +1,13 @@
+[INFO] [1797627117.135604421] [frontier_explorer]: Frontier Explorer V5 iniciado: ganho peso=0.75, alcance=3.00 m, raios=64.
+[INFO] [1797627117.200939309] [frontier_explorer]: Evento: EXPLORATION_PERFORMANCE | {'map_revision': 0, 'map_messages': 0, 'map_changes': 0, 'unchanged_maps': 0, 'frontier_scans': 0, 'frontier_cache_hits': 0, 'frontier_ms_mean': 0.0, 'frontier_ms_max': 0.0, 'candidate_calls': 0, 'candidate_ms_mean': 0.0, 'gain_calls': 0, 'gain_ms_mean': 0.0, 'safe_cell_checks': 0, 'cached': True, 'vectorized': True}
+[INFO] [1797627118.452186148] [frontier_explorer]: Aguardando mapa, TF e actions antes de EXPLORATION_STARTED.
+[INFO] [1797627120.452884812] [frontier_explorer]: Evento: EXPLORATION_STARTED | {'version': '5.0', 'reevaluation_enabled': True, 'reevaluation_period_s': 8.0, 'switch_improvement_fraction': 0.3, 'information_gain_weight': 0.75, 'information_gain_radius_m': 3.0, 'optimize_frontier_detection': True, 'cache_frontiers': True}
+[INFO] [1797627120.454478673] [frontier_explorer]: Nenhuma fronteira valida encontrada.
+[INFO] [1797627121.452471978] [frontier_explorer]: Evento: EXPLORATION_PERFORMANCE | {'map_revision': 1, 'map_messages': 23, 'map_changes': 1, 'unchanged_maps': 22, 'frontier_scans': 1, 'frontier_cache_hits': 0, 'frontier_ms_mean': 0.891, 'frontier_ms_max': 0.891, 'candidate_calls': 0, 'candidate_ms_mean': 0.0, 'gain_calls': 0, 'gain_ms_mean': 0.0, 'safe_cell_checks': 0, 'cached': True, 'vectorized': True}
+[INFO] [1797627130.452778986] [frontier_explorer]: Nenhuma fronteira valida encontrada.
+[INFO] [1797627136.452655831] [frontier_explorer]: Evento: EXPLORATION_PERFORMANCE | {'map_revision': 2, 'map_messages': 173, 'map_changes': 2, 'unchanged_maps': 171, 'frontier_scans': 2, 'frontier_cache_hits': 7, 'frontier_ms_mean': 0.875, 'frontier_ms_max': 0.891, 'candidate_calls': 0, 'candidate_ms_mean': 0.0, 'gain_calls': 0, 'gain_ms_mean': 0.0, 'safe_cell_checks': 0, 'cached': True, 'vectorized': True}
+[INFO] [1797627140.452421958] [frontier_explorer]: Nenhuma fronteira valida encontrada.
+[INFO] [1797627150.452346939] [frontier_explorer]: Nenhuma fronteira valida encontrada.
+[INFO] [1797627151.452358558] [frontier_explorer]: Evento: EXPLORATION_PERFORMANCE | {'map_revision': 2, 'map_messages': 323, 'map_changes': 2, 'unchanged_maps': 321, 'frontier_scans': 2, 'frontier_cache_hits': 14, 'frontier_ms_mean': 0.875, 'frontier_ms_max': 0.891, 'candidate_calls': 0, 'candidate_ms_mean': 0.0, 'gain_calls': 0, 'gain_ms_mean': 0.0, 'safe_cell_checks': 0, 'cached': True, 'vectorized': True}
+[INFO] [1797627160.452603524] [frontier_explorer]: Nenhuma fronteira valida encontrada.
+[ros2run]: Received signal:  Interrupt

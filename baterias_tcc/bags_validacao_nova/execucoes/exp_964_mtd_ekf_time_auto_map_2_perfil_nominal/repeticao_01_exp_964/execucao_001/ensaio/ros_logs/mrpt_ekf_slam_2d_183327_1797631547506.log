@@ -1,0 +1,53 @@
+[INFO] [1797631547.553033787] [mrpt_ekf_slam_2d]: READ PARAM FROM LAUNCH FILE
+[INFO] [1797631547.553731342] [mrpt_ekf_slam_2d]: ellipse_scale: 1.000000
+[INFO] [1797631547.553993161] [mrpt_ekf_slam_2d]: rawlog_play_delay: 0.100000
+[INFO] [1797631547.554144935] [mrpt_ekf_slam_2d]: rawlog_filename: 
+[INFO] [1797631547.554281588] [mrpt_ekf_slam_2d]: ini_filename: /home/erick/tcc_slam_ws/install/tcc_slam_bringup/share/tcc_slam_bringup/config/mrpt/ekf_slam.ini
+[INFO] [1797631547.554387165] [mrpt_ekf_slam_2d]: global_frame_id: map
+[INFO] [1797631547.554394552] [mrpt_ekf_slam_2d]: odom_frame_id: odom
+[INFO] [1797631547.554401109] [mrpt_ekf_slam_2d]: base_frame_id: base_link
+[INFO] [1797631547.554409726] [mrpt_ekf_slam_2d]: sensor_source: /landmark_observations
+[WARN] [1797631548.492833630] [mrpt_ekf_slam_2d]: Failed to get transform target_frame (base_link) to source_frame (lidar_link): "base_link" passed to lookupTransform argument target_frame does not exist. 
+[WARN] [1797631549.581506859] [mrpt_ekf_slam_2d]: Falha ao obter TF odom -> base_link no instante solicitado: Lookup would require extrapolation into the past.  Requested time 4.500000 but the earliest data is at time 4.584000, when looking up transform from frame [base_link] to frame [odom]
+[WARN] [1797631549.581535270] [mrpt_ekf_slam_2d]: [EKF] Observacao descartada: odometria indisponivel no timestamp do scan.
+[INFO] [1797631549.581737366] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631549.581756534] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631552.661708531] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631552.661740787] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631555.661721511] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631555.661753997] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631558.662761028] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631558.662802516] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631561.662705871] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631561.662749338] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631564.676957821] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631564.676993931] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631567.676931660] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631567.676960683] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631570.710953336] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631570.710990703] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631573.714553912] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631573.714592208] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631576.759787513] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631576.759834943] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631579.759734744] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631579.759775567] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631582.858726665] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631582.858760343] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631585.858731308] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631585.858776040] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631588.862318399] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631588.862354610] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631591.862688470] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631591.862719792] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631594.865007983] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631594.865039996] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631597.864949926] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631597.864995804] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631600.865957559] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631600.865994404] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631603.865940594] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631603.865980574] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631606.968012063] [mrpt_ekf_slam_2d]: [EKF DEBUG] Landmarks estimados: 0
+[INFO] [1797631606.968058278] [mrpt_ekf_slam_2d]: [EKF] Predicao odometrica sem landmarks.
+[INFO] [1797631609.488257601] [rclcpp]: signal_handler(signum=2)

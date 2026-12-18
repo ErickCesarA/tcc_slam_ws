@@ -1,0 +1,50 @@
+[INFO] [1797616297.526231949] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616297.527648992] [planner_server]: Creating
+[INFO] [1797616297.541478981] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616297.541942749] [global_costmap.global_costmap]: Creating Costmap
+[WARN] [1797616298.310282111] [planner_server.rclcpp]: failed to send response to /planner_server/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:164, at ./src/rcl/service.c:392
+[INFO] [1797616298.832550377] [planner_server]: Configuring
+[INFO] [1797616298.832646543] [global_costmap.global_costmap]: Configuring
+[INFO] [1797616298.839528235] [global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1797616298.842470639] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[INFO] [1797616298.844605159] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1797616298.844646151] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797616298.844758118] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1797616298.847212087] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797616298.847248815] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1797616298.847379191] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797616298.875251038] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[WARN] [1797616298.875307298] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+Map origin: (-10, -10) | Resolution: 0
+[INFO] [1797616298.875825234] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1797616298.875863482] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1797616298.876112791] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1797616299.985869963] [planner_server]: Activating
+[INFO] [1797616299.985918120] [global_costmap.global_costmap]: Activating
+[INFO] [1797616299.985927048] [global_costmap.global_costmap]: Checking transform
+[INFO] [1797616299.986004818] [global_costmap.global_costmap]: start
+[INFO] [1797616300.537433050] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1797616300.538786579] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1797616306.071458993] [planner_server]: Computing path to goal.
+[INFO] [1797616314.664862802] [planner_server]: Computing path to goal.
+[INFO] [1797616318.913921057] [planner_server]: Computing path to goal.
+[INFO] [1797616320.505871325] [planner_server]: Computing path to goal.
+[INFO] [1797616333.196496689] [planner_server]: Computing path to goal.
+[INFO] [1797616334.417117470] [planner_server]: Computing path to goal.
+[INFO] [1797616346.638982498] [planner_server]: Computing path to goal.
+[INFO] [1797616352.708744501] [planner_server]: Computing path to goal.
+[INFO] [1797616353.928307406] [planner_server]: Computing path to goal.
+[INFO] [1797616364.220218028] [planner_server]: Computing path to goal.
+[WARN] [1797616364.511203475] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 3.4364 Hz Waited 0.290000s for costmap update.
+[INFO] [1797616381.502713132] [planner_server]: Computing path to goal.
+[INFO] [1797616392.385087391] [planner_server]: Computing path to goal.
+[INFO] [1797616401.392939656] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797616401.392985725] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1797616401.393055050] [planner_server]: Deactivating
+[INFO] [1797616401.393087233] [global_costmap.global_costmap]: Deactivating

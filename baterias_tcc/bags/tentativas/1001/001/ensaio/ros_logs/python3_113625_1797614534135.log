@@ -1,0 +1,40 @@
+[INFO] [1797614534.143149695] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797614534.143244140] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797614534.145923772] [rosbag2_recorder]: Starting recording to '/home/erick/tcc_slam_ws/baterias_tcc/bags/tentativas/1001/001/ensaio/dados/ground_truth'
+[WARN] [1797614534.145952535] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1797614534.147323563] [rosbag2_recorder]: Subscribed to topic '/rosout'
+[INFO] [1797614534.147388268] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797614534.147397015] [rosbag2_recorder]: Recording...
+[INFO] [1797614534.147512625] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797614534.350836447] [rosbag2_recorder]: Subscribed to topic '/parameter_events'
+[INFO] [1797614534.366060392] [rosbag2_recorder]: Subscribed to topic '/exploration/events_ack'
+[INFO] [1797614534.412024353] [rosbag2_recorder]: Subscribed to topic '/exploration/events'
+[INFO] [1797614535.017641470] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[INFO] [1797614535.035945692] [rosbag2_recorder]: Subscribed to topic '/raw/tf'
+[INFO] [1797614535.037734436] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1797614535.041877792] [rosbag2_recorder]: Subscribed to topic '/raw/scan'
+[INFO] [1797614535.042971843] [rosbag2_recorder]: Subscribed to topic '/raw/odom'
+[INFO] [1797614535.044092649] [rosbag2_recorder]: Subscribed to topic '/raw/imu/data'
+[INFO] [1797614535.110850782] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1797614535.111811666] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1797614535.855549720] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1797614535.856268713] [rosbag2_recorder]: Subscribed to topic '/imu/data'
+[INFO] [1797614535.856909099] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1797614535.857648386] [rosbag2_recorder]: Subscribed to topic '/sensor_uncertainty/status'
+[INFO] [1797614541.024370143] [rosbag2_recorder]: Subscribed to topic '/feedback/robot_position'
+[INFO] [1797614541.025731722] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1797614541.028249091] [rosbag2_recorder]: Subscribed to topic '/feedback/graphslam_stats'
+[INFO] [1797614541.428708513] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1797614562.168345389] [rosbag2_recorder]: Subscribed to topic '/local_costmap/costmap'
+[INFO] [1797614562.223130925] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1797614562.284815306] [rosbag2_recorder]: Subscribed to topic '/global_costmap/costmap'
+[INFO] [1797614562.308161243] [rosbag2_recorder]: Subscribed to topic '/plan'
+[INFO] [1797614562.316889558] [rosbag2_recorder]: Subscribed to topic '/compute_path_to_pose/_action/status'
+[INFO] [1797614562.450415142] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_smoothed'
+[INFO] [1797614562.524231470] [rosbag2_recorder]: Subscribed to topic '/navigate_to_pose/_action/feedback'
+[INFO] [1797614562.525196216] [rosbag2_recorder]: Subscribed to topic '/navigate_to_pose/_action/status'
+[INFO] [1797614562.525232480] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797614562.525238269] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1797614626.152135400] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1797614626.160576086] [rosbag2_recorder]: Recording stopped
+[WARN] [1797614626.160598588] [rosbag2_recorder]: Number of messages lost on the transport layer: 1

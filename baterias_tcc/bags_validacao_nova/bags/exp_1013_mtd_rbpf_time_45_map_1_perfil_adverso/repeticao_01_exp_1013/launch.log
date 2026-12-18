@@ -1,0 +1,1447 @@
+[INFO] [launch]: All log files can be found below /home/erick/tcc_slam_ws/baterias_tcc/bags_validacao_nova/execucoes/exp_1013_mtd_rbpf_time_45_map_1_perfil_adverso/repeticao_01_exp_1013/execucao_001/ensaio/ros_logs/2026-12-18-18-47-50-029589-erick-pc-174213
+[INFO] [launch]: Default logging verbosity is set to INFO
+Perfil sensorial: adverso_v1; seed=1020232832
+
+
+============================================================
+ MAPA SELECIONADO: 1
+ ARQUIVO SDF: tcc_world.sdf
+ WORLD GAZEBO: tcc_world
+============================================================
+
+
+[INFO] [launch.user]: Iniciando simulacao com o mapa 1: tcc_world
+[INFO] [gz-1]: process started with pid [174241]
+[INFO] [robot_state_publisher-2]: process started with pid [174242]
+[INFO] [parameter_bridge-3]: process started with pid [174243]
+[INFO] [parameter_bridge-4]: process started with pid [174244]
+[INFO] [sensor_uncertainty-5]: process started with pid [174245]
+[INFO] [ground_truth_odom-6]: process started with pid [174246]
+[INFO] [ros2-7]: process started with pid [174247]
+[INFO] [navigation_gate_pre_slam-8]: process started with pid [174248]
+[ground_truth_odom-6] [INFO] [1797630470.521501968] [ground_truth_odom]: Assinado em: /world/tcc_world/pose/info
+[ground_truth_odom-6] [INFO] [1797630470.521567330] [ground_truth_odom]: Modelo monitorado: tcc_robot
+[INFO] [ros2-7]: process has finished cleanly [pid 174247]
+[INFO] [launch.user]: URDF gerado. Inserindo robo...
+[INFO] [create-9]: process started with pid [174369]
+[parameter_bridge-4] [INFO] [1797630470.857817516] [tf_bridge]: Creating GZ->ROS Bridge: [/model/tcc_robot/tf (gz.msgs.Pose_V) -> /model/tcc_robot/tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797630470.858535246] [sensor_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797630470.859859194] [sensor_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot_state_publisher-2] [WARN] [1797630470.860295626] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1797630470.860478950] [robot_state_publisher]: Robot initialized
+[parameter_bridge-3] [INFO] [1797630470.863059704] [sensor_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> /odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797630470.864984570] [sensor_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1797630470.865876521] [sensor_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[navigation_gate_pre_slam-8] [INFO] [1797630470.892270120] [navigation_gate_pre_slam]: Monitor iniciado: pre_slam
+[sensor_uncertainty-5] [INFO] [1797630470.897472323] [sensor_uncertainty]: Perfil adverso_v1; seed=1020232832; SHA256=ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d; wheel_scale_R_L=[1.0468821524862952, 1.0314116979042889]
+[navigation_gate_pre_slam-8] [INFO] [1797630471.883931453] [navigation_gate_pre_slam]: Aguardando: clock, ground_truth, scan, odom, tf_odom_lidar
+[create-9] [INFO] [1797630472.512152351] [spawn_robot]: Entity creation successful.
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="tcc_robot"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/tmp/tcc_robot_m1cj171l/robot.urdf:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[INFO] [create-9]: process has finished cleanly [pid 174369]
+[INFO] [launch.user]: Robo inserido. Verificando sensores e TF...
+[INFO] [python3-10]: process started with pid [174513]
+[navigation_gate_pre_slam-8] [INFO] [1797630472.884258600] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797630473.143646638] [readiness_monitor_pre_slam]: Monitor iniciado: pre_slam
+[navigation_gate_pre_slam-8] [INFO] [1797630473.883834731] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797630474.138956320] [readiness_monitor_pre_slam]: Aguardando: clock
+[sensor_uncertainty-5] [INFO] [1797630474.246007611] [sensor_uncertainty]: SLIP {"end_s": 3.53788281518619, "extra": 0.15723939155664976, "start_s": 1.5907963408645245, "wheel": 1}
+[navigation_gate_pre_slam-8] [INFO] [1797630474.883844117] [navigation_gate_pre_slam]: Aguardando: clock
+[python3-10] [INFO] [1797630475.138498507] [readiness_monitor_pre_slam]: Aguardando: clock
+[navigation_gate_pre_slam-8] [INFO] [1797630475.884042559] [navigation_gate_pre_slam]: Todas as condições foram atendidas.
+[INFO] [navigation_gate_pre_slam-8]: process has finished cleanly [pid 174248]
+[INFO] [launch.user]: Gazebo, sensores e TF prontos. Iniciando o SLAM selecionado...
+[INFO] [launch.user]: MRPT RBPF-SLAM selecionado
+[INFO] [mrpt_rbpf_slam-11]: process started with pid [174577]
+[INFO] [bootstrap_comum-12]: process started with pid [174578]
+[python3-10] [INFO] [1797630476.138352942] [readiness_monitor_pre_slam]: Aguardando: clock
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478251243] [mrpt_rbpf_slam]: READ PARAM FROM LAUNCH FILE
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478375184] [mrpt_rbpf_slam]: rawlog_play_delay: 0.100000
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478389596] [mrpt_rbpf_slam]: rawlog_filename: 
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478398193] [mrpt_rbpf_slam]: ini_filename: /home/erick/tcc_slam_ws/install/tcc_slam_bringup/share/tcc_slam_bringup/config/mrpt/rbpf_slam.ini
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478405415] [mrpt_rbpf_slam]: global_frame_id: map
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478412133] [mrpt_rbpf_slam]: odom_frame_id: odom
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478418172] [mrpt_rbpf_slam]: base_frame_id: base_link
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478423854] [mrpt_rbpf_slam]: sensor_source: /scan
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478430713] [mrpt_rbpf_slam]: update_sensor_pose: TRUE
+[mrpt_rbpf_slam-11] [INFO] [1797630476.478519218] [mrpt_rbpf_slam]: TCC RBPF random_seed=1020232832
+[mrpt_rbpf_slam-11] [18:47:56.1216|WARN |CMetricMapBuilderRBPF] Empty constructor invoked!
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ----------- [CMetricMapBuilderRBPF::TConstructionOptions] ------------ 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] insertionLinDistance                    = 0.500000 m
+[mrpt_rbpf_slam-11] insertionAngDistance                    = 25.000000 deg
+[mrpt_rbpf_slam-11] localizeLinDistance                     = 1.200000 m
+[mrpt_rbpf_slam-11] localizeAngDistance                     = 35.000000 deg
+[mrpt_rbpf_slam-11] verbosity_level                         = INFO
+[mrpt_rbpf_slam-11] PF_algorithm =  pfOptimalProposal    // The PF algorithm to use. See TParticleFilterAlgorithm
+[mrpt_rbpf_slam-11] resamplingMethod =  prMultinomial        // The resampling algorithm to use. See TParticleResamplingAlgorithm
+[mrpt_rbpf_slam-11] adaptiveSampleSize =  false                // A flag that indicates whether the CParticleFilterCapable object should perform adative sample size (default=false)
+[mrpt_rbpf_slam-11] BETA =  0.500000             // The resampling of particles will be performed when ESS (in range [0,1]) < BETA (default is 0.5)
+[mrpt_rbpf_slam-11] sampleSize =  20                   // The initial number of particles in the filter (it can change only if adaptiveSampleSize=true) (default=1)
+[mrpt_rbpf_slam-11] pfAuxFilterOptimal_MaximumSearchSamples =  600                  // See Doxygen docs
+[mrpt_rbpf_slam-11] powFactor =  0.001000             // An optional step to smooth dramatic changes in the observation model to affect the variance of the particle weights (default=1)
+[mrpt_rbpf_slam-11] max_loglikelihood_dyn_range =  20.000000            // Only for PF_algorithm=pfAuxiliaryPFOptimal
+[mrpt_rbpf_slam-11] pfAuxFilterStandard_FirstStageWeightsMonteCarlo =  false                // Only for PF_algorithm==pfAuxiliaryPFStandard
+[mrpt_rbpf_slam-11] pfAuxFilterOptimal_MLE =  false                // See doxygen docs.
+[mrpt_rbpf_slam-11]   Now showing 'mapsInitializers' and 'predictionOptions':
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ===============================================================
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11]       Set of internal maps for 'CMultiMetricMap' object
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] =================================================================
+[mrpt_rbpf_slam-11] Showing next the 1 internal maps:
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ------- Internal map 1 out of 1:
+[mrpt_rbpf_slam-11] -----------------TMetricMapInitializer --------------------
+[mrpt_rbpf_slam-11] ================ C++ Class: 'mrpt::maps::COccupancyGridMap2D'
+[mrpt_rbpf_slam-11] enableSaveAs3DObject =  true                
+[mrpt_rbpf_slam-11] enableObservationLikelihood =  true                
+[mrpt_rbpf_slam-11] enableObservationInsertion =  true                
+[mrpt_rbpf_slam-11] min_x                                    = -10.000000
+[mrpt_rbpf_slam-11] max_x                                    = 10.000000
+[mrpt_rbpf_slam-11] min_y                                    = -10.000000
+[mrpt_rbpf_slam-11] max_y                                    = 10.000000
+[mrpt_rbpf_slam-11] resolution                               = 0.050000
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ----------- [COccupancyGridMap2D::TInsertionOptions] ------------ 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] mapAltitude                              = 0.000000
+[mrpt_rbpf_slam-11] maxDistanceInsertion                     = 8.000000
+[mrpt_rbpf_slam-11] maxOccupancyUpdateCertainty              = 0.540000
+[mrpt_rbpf_slam-11] maxFreenessUpdateCertainty               = 0.000000
+[mrpt_rbpf_slam-11] maxFreenessInvalidRanges                 = 0.000000
+[mrpt_rbpf_slam-11] useMapAltitude                           = NO
+[mrpt_rbpf_slam-11] considerInvalidRangesAsFreeSpace         = NO
+[mrpt_rbpf_slam-11] decimation                               = 1
+[mrpt_rbpf_slam-11] horizontalTolerance                      = 0.000873
+[mrpt_rbpf_slam-11] CFD_features_gaussian_size               = 1.000000
+[mrpt_rbpf_slam-11] CFD_features_median_size                 = 3.000000
+[mrpt_rbpf_slam-11] wideningBeamsWithDistance                = YES
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ----------- [COccupancyGridMap2D::TLikelihoodOptions] ------------ 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] likelihoodMethod                        = lmLikelihoodField_Thrun
+[mrpt_rbpf_slam-11] enableLikelihoodCache                   = Y
+[mrpt_rbpf_slam-11] LF_stdHit                               = 0.050000
+[mrpt_rbpf_slam-11] LF_zHit                                 = 0.999000
+[mrpt_rbpf_slam-11] LF_zRandom                              = 0.001000
+[mrpt_rbpf_slam-11] LF_maxRange                             = 30.000000
+[mrpt_rbpf_slam-11] LF_decimation                           = 4
+[mrpt_rbpf_slam-11] LF_maxCorrsDistance                     = 0.500000
+[mrpt_rbpf_slam-11] LF_useSquareDist                        = N
+[mrpt_rbpf_slam-11] LF_alternateAverageMethod               = N
+[mrpt_rbpf_slam-11] MI_exponent                             = 2.500000
+[mrpt_rbpf_slam-11] MI_skip_rays                            = 10
+[mrpt_rbpf_slam-11] MI_ratio_max_distance                   = 1.500000
+[mrpt_rbpf_slam-11] rayTracing_useDistanceFilter            = Y
+[mrpt_rbpf_slam-11] rayTracing_decimation                   = 10
+[mrpt_rbpf_slam-11] rayTracing_stdHit                       = 1.000000
+[mrpt_rbpf_slam-11] consensus_takeEachRange                 = 1
+[mrpt_rbpf_slam-11] consensus_pow                           = 5.00
+[sensor_uncertainty-5] [INFO] [1797630476.588097993] [sensor_uncertainty]: SLIP {"end_s": 5.261390854758574, "extra": 0.2466351120733156, "start_s": 3.918527479121919, "wheel": 1}
+[parameter_bridge-3] [INFO] [1797630476.654358396] [sensor_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[python3-10] [INFO] [1797630477.138396515] [readiness_monitor_pre_slam]: Aguardando: clock
+[mrpt_rbpf_slam-11] [INFO] [1797630477.224056998] [mrpt_rbpf_slam]: Map building executed in 14.956ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.224839830] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.268857216] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.369062275] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.468745411] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.568466668] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.669008723] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.768543420] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.869004179] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630477.968820168] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630478.068676900] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[python3-10] [INFO] [1797630478.138406240] [readiness_monitor_pre_slam]: Todas as condições foram atendidas.
+[mrpt_rbpf_slam-11] [INFO] [1797630478.168669560] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630478.269160498] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[INFO] [python3-10]: process has finished cleanly [pid 174513]
+[INFO] [launch.user]: Sensores e TF disponiveis. Inicializacao concluida.
+[mrpt_rbpf_slam-11] [INFO] [1797630478.368446792] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630478.469813572] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630478.568699987] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630478.668612330] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.088642319] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.089377423] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.090024411] [mrpt_rbpf_slam]: Map building executed in 0.011ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.090483832] [mrpt_rbpf_slam]: Map building executed in 0.006ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.168616952] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.268319883] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.368718351] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.468268499] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.568505626] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.668509864] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.768602899] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.868543621] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630479.968730056] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.068659510] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.168379055] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.268461329] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.368487647] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.468432404] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.568465209] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.668702431] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.768469021] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.868859587] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630480.968509945] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.068656499] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] OWA_weights   = [0.010 0.010 0.010  ... 0.010 0.010 0.010 ] (size=100)
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ----------- [CMultiMetricMapPDF::TPredictionParams] ------------ 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] pfOptimalProposal_mapSelection          = 0
+[mrpt_rbpf_slam-11] ICPGlobalAlign_MinQuality               = 0.700000
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ----------- [TKLDParams] ------------ 
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] KLD_minSampleSize                       = 15
+[mrpt_rbpf_slam-11] KLD_maxSampleSize                       = 150
+[mrpt_rbpf_slam-11] KLD_binSize_XY                          = 0.030000 m
+[mrpt_rbpf_slam-11] KLD_binSize_PHI                         = 5.000000 deg
+[mrpt_rbpf_slam-11] KLD_delta                               = 0.001000
+[mrpt_rbpf_slam-11] KLD_epsilon                             = 0.500000
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] ICP_algorithm =  icpClassic           // The ICP algorithm to use (see enum TICPAlgorithm)
+[mrpt_rbpf_slam-11] ICP_covariance_method =  icpCovFiniteDifferences // Method to use for covariance estimation (see enum TICPCovarianceMethod)
+[mrpt_rbpf_slam-11] onlyUniqueRobust =  false                // Only the closest correspondence for each reference point will be kept
+[mrpt_rbpf_slam-11] maxIterations =  40                   // Iterations
+[mrpt_rbpf_slam-11] minAbsStep_trans =  1.000000e-06         // Termination criteria
+[mrpt_rbpf_slam-11] minAbsStep_rot =  1.000000e-06         // Termination criteria
+[mrpt_rbpf_slam-11] thresholdDist =  0.750000             // Initial threshold distance for two points to be a match
+[mrpt_rbpf_slam-11] thresholdAng =  0.002618             // Initial threshold distance for two points to be a match
+[mrpt_rbpf_slam-11] ALFA =  0.500000             // The scale factor for thresholds every time convergence is achieved
+[mrpt_rbpf_slam-11] smallestThresholdDist =  0.100000             // The size for threshold such that iterations will stop, since it is considered precise enough.
+[mrpt_rbpf_slam-11] covariance_varPoints =  0.000400            
+[mrpt_rbpf_slam-11] doRANSAC =  false                // Perform a RANSAC step
+[mrpt_rbpf_slam-11] ransac_minSetSize =  3                   
+[mrpt_rbpf_slam-11] ransac_maxSetSize =  20                  
+[mrpt_rbpf_slam-11] ransac_nSimulations =  100                 
+[mrpt_rbpf_slam-11] ransac_mahalanobisDistanceThreshold =  3.000000            
+[mrpt_rbpf_slam-11] normalizationStd =  0.020000            
+[mrpt_rbpf_slam-11] ransac_fuseByCorrsMatch =  true                
+[mrpt_rbpf_slam-11] ransac_fuseMaxDiffXY =  0.010000            
+[mrpt_rbpf_slam-11] ransac_fuseMaxDiffPhi =  0.001745            
+[mrpt_rbpf_slam-11] kernel_rho =  0.070000            
+[mrpt_rbpf_slam-11] use_kernel =  true                
+[mrpt_rbpf_slam-11] Axy_aprox_derivatives =  0.050000            
+[mrpt_rbpf_slam-11] LM_initial_lambda =  1.000000e-04        
+[mrpt_rbpf_slam-11] skip_cov_calculation =  false               
+[mrpt_rbpf_slam-11] skip_quality_calculation =  true                
+[mrpt_rbpf_slam-11] corresponding_points_decimation =  5                   
+[mrpt_rbpf_slam-11] 
+[mrpt_rbpf_slam-11] [INFO] [1797630481.168646605] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.268448541] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.368552050] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.468245402] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.568484709] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.668524604] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.768612657] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.868473997] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630481.968313236] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.068559981] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.168493877] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.268530926] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.368776452] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.468374992] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.568283898] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.668355947] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.768412944] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.868721059] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630482.968518704] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.068559879] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.168476958] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.268641623] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.368467430] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.468414778] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.568642534] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.668407958] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.808308112] [mrpt_rbpf_slam]: Map building executed in 39.897ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.868421858] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630483.968743448] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.068533171] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.168435021] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.268683460] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.368738692] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.468625200] [mrpt_rbpf_slam]: Map building executed in 0.026ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.568758979] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.668514150] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.768631514] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.868700386] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630484.968496877] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.068419695] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.168644514] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.268471007] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.368479581] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.468390050] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.568774394] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.668411227] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.768502271] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.868634619] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630485.968652802] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.068465432] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.168896485] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.268369430] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.368394314] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.468545482] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.568703015] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.668621422] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.768708322] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.868385611] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630486.968508771] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.068425155] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.168674239] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.268457977] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.368383050] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.468445458] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.568608312] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.668499872] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.768860467] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.868529566] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630487.968419873] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.068520435] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.168438759] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.268495760] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.368311695] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.468280056] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.568466270] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.668676070] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.768462626] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.868653136] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630488.968431241] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.068589486] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.168754500] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.268349778] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.368760449] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.468595391] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.568462254] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.668422333] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.768490857] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630489.868340909] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[bootstrap_comum-12] TCC_BOOTSTRAP {"policy": "common_fixed_sim_time_v1", "method": "rbpf", "duration_sim_s": 10.0, "settle_sim_s": 1.0, "speed_m_s": 0.08, "clearance_m": 0.3, "status": "ok", "start_sim_s": 5.987, "start_gt_xyz": [-1.0218188304961866e-08, -3.026832123669279e-10, 0.049999652233390354], "end_sim_s": 16.987000000000002, "end_gt_xyz": [0.8000561980427039, -1.6627028978619062e-09, 0.04999972445678658], "gt_displacement_m": 0.8000562082608922, "final_clock_s": 16.987000000000002}
+[mrpt_rbpf_slam-11] [INFO] [1797630489.968566416] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[INFO] [bootstrap_comum-12]: process has finished cleanly [pid 174578]
+[INFO] [launch.user]: Bootstrap comum concluido. Janela de movimento e repouso concluida.
+[INFO] [launch.user]: Iniciando monitor pre-Nav2...
+[INFO] [readiness_monitor_pre_nav-13]: process started with pid [174638]
+[mrpt_rbpf_slam-11] [INFO] [1797630490.068440405] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.168466760] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.274760182] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.371931388] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.472316191] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[readiness_monitor_pre_nav-13] [INFO] [1797630490.546569433] [readiness_monitor_pre_nav]: Monitor iniciado: pre_nav
+[mrpt_rbpf_slam-11] [INFO] [1797630490.571990044] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.672420722] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.772068631] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.872492993] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630490.972022288] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.072206161] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.172093907] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.271986070] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.371861989] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.472225009] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[readiness_monitor_pre_nav-13] [INFO] [1797630491.541070693] [readiness_monitor_pre_nav]: Aguardando: clock
+[mrpt_rbpf_slam-11] [INFO] [1797630491.571941958] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.672105309] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.772130038] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.907469430] [mrpt_rbpf_slam]: Map building executed in 35.456ms
+[mrpt_rbpf_slam-11] [INFO] [1797630491.972010312] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.072085011] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.171936269] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.272187247] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.371953953] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.471935611] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[readiness_monitor_pre_nav-13] [INFO] [1797630492.540915633] [readiness_monitor_pre_nav]: Aguardando: clock
+[mrpt_rbpf_slam-11] [INFO] [1797630492.571989503] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.672140177] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.772168537] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.872184314] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630492.972012250] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.073051844] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.173155258] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.273035957] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.373081961] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.473137421] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[readiness_monitor_pre_nav-13] [INFO] [1797630493.541555401] [readiness_monitor_pre_nav]: Aguardando: clock
+[mrpt_rbpf_slam-11] [INFO] [1797630493.573303108] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.673554504] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.773233990] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.872992573] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630493.973171866] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.073120626] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.173131369] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.272915181] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.372960544] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.472937591] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[readiness_monitor_pre_nav-13] [INFO] [1797630494.541036304] [readiness_monitor_pre_nav]: Aguardando: clock
+[mrpt_rbpf_slam-11] [INFO] [1797630494.572986016] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.673287596] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.772938661] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.872996121] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630494.973115990] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630495.072961158] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630495.173545468] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630495.273003807] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630495.373174480] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630495.473086134] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[readiness_monitor_pre_nav-13] [INFO] [1797630495.540933062] [readiness_monitor_pre_nav]: Todas as condições foram atendidas.
+[mrpt_rbpf_slam-11] [INFO] [1797630495.573243352] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630495.673280913] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[INFO] [readiness_monitor_pre_nav-13]: process has finished cleanly [pid 174638]
+[INFO] [launch.user]: Mapa, relogio e TF verificados. Iniciando Nav2...
+[mrpt_rbpf_slam-11] [INFO] [1797630495.773396359] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[INFO] [controller_server-14]: process started with pid [174666]
+[INFO] [smoother_server-15]: process started with pid [174667]
+[INFO] [planner_server-16]: process started with pid [174668]
+[INFO] [route_server-17]: process started with pid [174669]
+[INFO] [behavior_server-18]: process started with pid [174670]
+[INFO] [bt_navigator-19]: process started with pid [174671]
+[INFO] [waypoint_follower-20]: process started with pid [174672]
+[INFO] [velocity_smoother-21]: process started with pid [174673]
+[INFO] [collision_monitor-22]: process started with pid [174674]
+[INFO] [opennav_docking-23]: process started with pid [174675]
+[INFO] [opennav_following-24]: process started with pid [174676]
+[INFO] [lifecycle_manager-25]: process started with pid [174677]
+[waypoint_follower-20] [INFO] [1797630495.871276167] [waypoint_follower]: 
+[waypoint_follower-20] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-20] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-20] [INFO] [1797630495.872923592] [waypoint_follower]: Creating
+[smoother_server-15] [INFO] [1797630495.873393028] [smoother_server]: 
+[smoother_server-15] 	smoother_server lifecycle node launched. 
+[smoother_server-15] 	Waiting on external lifecycle transitions to activate
+[smoother_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-25] [INFO] [1797630495.875378676] [lifecycle_manager_navigation]: Creating
+[smoother_server-15] [INFO] [1797630495.876047960] [smoother_server]: Creating smoother server
+[lifecycle_manager-25] [INFO] [1797630495.876172890] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle publishers[0m[0m
+[lifecycle_manager-25] [INFO] [1797630495.877712773] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[velocity_smoother-21] [INFO] [1797630495.882522122] [velocity_smoother]: 
+[velocity_smoother-21] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-21] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1797630495.883123992] [planner_server]: 
+[planner_server-16] 	planner_server lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-19] [INFO] [1797630495.885048106] [bt_navigator]: 
+[bt_navigator-19] 	bt_navigator lifecycle node launched. 
+[bt_navigator-19] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1797630495.885939779] [planner_server]: Creating
+[bt_navigator-19] [INFO] [1797630495.888019634] [bt_navigator]: Creating
+[route_server-17] [INFO] [1797630495.888286423] [route_server]: 
+[route_server-17] 	route_server lifecycle node launched. 
+[route_server-17] 	Waiting on external lifecycle transitions to activate
+[route_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1797630495.888848309] [controller_server]: 
+[controller_server-14] 	controller_server lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-18] [INFO] [1797630495.891065797] [behavior_server]: 
+[behavior_server-18] 	behavior_server lifecycle node launched. 
+[behavior_server-18] 	Waiting on external lifecycle transitions to activate
+[behavior_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1797630495.895606304] [controller_server]: Creating controller server
+[mrpt_rbpf_slam-11] [INFO] [1797630495.897647032] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[opennav_following-24] [INFO] [1797630495.899683486] [following_server]: 
+[opennav_following-24] 	following_server lifecycle node launched. 
+[opennav_following-24] 	Waiting on external lifecycle transitions to activate
+[opennav_following-24] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_following-24] [INFO] [1797630495.900020322] [following_server]: Creating following_server
+[planner_server-16] [INFO] [1797630495.907354534] [global_costmap.global_costmap]: 
+[planner_server-16] 	global_costmap lifecycle node launched. 
+[planner_server-16] 	Waiting on external lifecycle transitions to activate
+[planner_server-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-16] [INFO] [1797630495.908562156] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-14] [INFO] [1797630495.909298528] [local_costmap.local_costmap]: 
+[controller_server-14] 	local_costmap lifecycle node launched. 
+[controller_server-14] 	Waiting on external lifecycle transitions to activate
+[controller_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-14] [INFO] [1797630495.909743294] [local_costmap.local_costmap]: Creating Costmap
+[opennav_docking-23] [INFO] [1797630495.911776983] [docking_server]: 
+[opennav_docking-23] 	docking_server lifecycle node launched. 
+[opennav_docking-23] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-23] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-23] [INFO] [1797630495.911853277] [docking_server]: Creating docking_server
+[collision_monitor-22] [INFO] [1797630495.913917182] [collision_monitor]: 
+[collision_monitor-22] 	collision_monitor lifecycle node launched. 
+[collision_monitor-22] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-22] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[mrpt_rbpf_slam-11] [INFO] [1797630495.998171092] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.097399894] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.197665749] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.297302360] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.399533110] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.498996344] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.598854843] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.698785904] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.798976109] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630496.898864428] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[lifecycle_manager-25] [INFO] [1797630496.995807047] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service servers[0m[0m
+[mrpt_rbpf_slam-11] [INFO] [1797630496.998975021] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.098825429] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.199059788] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.299116613] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.398823872] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.498746975] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.598983823] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.699152723] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.798835092] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.898882409] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630497.998813863] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.098947087] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.198896577] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.298867357] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.398913812] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.498854173] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.598869655] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.699065834] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.798883060] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.898876452] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630498.998850402] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630499.098809112] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630499.198807763] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630499.298846822] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630499.399210503] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630499.498901215] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[lifecycle_manager-25] [INFO] [1797630499.545907754] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-25] [INFO] [1797630499.545964313] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-14] [INFO] [1797630499.546248762] [controller_server]: Configuring controller interface
+[controller_server-14] [INFO] [1797630499.546304934] [local_costmap.local_costmap]: Configuring
+[controller_server-14] [INFO] [1797630499.553079119] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-14] [INFO] [1797630499.556471607] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-14] [INFO] [1797630499.559611433] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-14] [INFO] [1797630499.559657407] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-14] [INFO] [1797630499.559780744] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-14] [INFO] [1797630499.587947594] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-14] [INFO] [1797630499.588669598] [controller_server]: getting progress checker plugins..
+[controller_server-14] [INFO] [1797630499.588725837] [controller_server]: getting goal checker plugins..
+[controller_server-14] [INFO] [1797630499.588749144] [controller_server]: getting controller plugins..
+[controller_server-14] [INFO] [1797630499.588824095] [controller_server]: getting path handler plugins..
+[controller_server-14] [INFO] [1797630499.589491091] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-14] [INFO] [1797630499.589990662] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-14] [INFO] [1797630499.590572436] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-14] [INFO] [1797630499.590607826] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-14] [INFO] [1797630499.591635561] [controller_server]: Created path handler : PathHandler of type nav2_controller::FeasiblePathHandler
+[controller_server-14] [INFO] [1797630499.591687019] [controller_server]: Controller Server has PathHandler  path handlers available.
+[controller_server-14] [INFO] [1797630499.593063330] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-14] [INFO] [1797630499.596655426] [controller_server]: Loaded motion model plugin: mppi::DiffDriveMotionModel
+[controller_server-14] [INFO] [1797630499.596847526] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-14] [INFO] [1797630499.598688866] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-14] [INFO] [1797630499.598914184] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-14] [INFO] [1797630499.599285773] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-14] [INFO] [1797630499.599309463] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-14] [INFO] [1797630499.599363501] [controller_server]: GoalCritic instantiated with 1 power and 8.000000 weight.
+[controller_server-14] [INFO] [1797630499.600141179] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-14] [INFO] [1797630499.600557801] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.200000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-14] [INFO] [1797630499.600578602] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-14] [INFO] [1797630499.601015486] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 10.000000 weight
+[controller_server-14] [INFO] [1797630499.601035722] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-14] [INFO] [1797630499.601106253] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-14] [INFO] [1797630499.601155145] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-14] [INFO] [1797630499.601185283] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-14] [INFO] [1797630499.601247403] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-14] [INFO] [1797630499.601256750] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-14] [INFO] [1797630499.602391799] [controller_server]: Loaded trajectory validator plugin: mppi::DefaultOptimalTrajectoryValidator
+[controller_server-14] [INFO] [1797630499.603706588] [controller_server]: Optimizer reset
+[controller_server-14] [INFO] [1797630499.607468630] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797630499.607488577] [controller_server]: Controller Server has FollowPath  controllers available.
+[mrpt_rbpf_slam-11] [INFO] [1797630499.625790253] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[lifecycle_manager-25] [INFO] [1797630499.627674135] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-15] [INFO] [1797630499.628084944] [smoother_server]: Configuring smoother server
+[smoother_server-15] [INFO] [1797630499.646095182] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-15] [INFO] [1797630499.646218328] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-25] [INFO] [1797630499.658607614] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-16] [INFO] [1797630499.659734188] [planner_server]: Configuring
+[planner_server-16] [INFO] [1797630499.659933603] [global_costmap.global_costmap]: Configuring
+[planner_server-16] [INFO] [1797630499.671286345] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-16] [INFO] [1797630499.674663081] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-16] [INFO] [1797630499.677301379] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-16] [INFO] [1797630499.677337442] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-16] [INFO] [1797630499.677476557] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-16] [INFO] [1797630499.680647269] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-16] [INFO] [1797630499.680755983] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-16] [INFO] [1797630499.681012252] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-16] [INFO] [1797630499.710359234] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[planner_server-16] [WARN] [1797630499.710415735] [global_costmap.global_costmap]: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalignment aliasing between rolling and non-rolling costmaps.
+[planner_server-16] Map origin: (-10, -10) | Resolution: 0
+[planner_server-16] [INFO] [1797630499.710760348] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-16] [INFO] [1797630499.710794689] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1797630499.711060706] [planner_server]: Planner Server has GridBased  planners available.
+[mrpt_rbpf_slam-11] [INFO] [1797630499.719435073] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[lifecycle_manager-25] [INFO] [1797630499.725709777] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-17] [INFO] [1797630499.726011526] [route_server]: Configuring
+[route_server-17] [INFO] [1797630499.764008381] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-17] [INFO] [1797630499.764059980] [route_server]: Configuring geojson graph file loader
+[route_server-17] [INFO] [1797630499.764075068] [route_server]: No graph file provided to load yet.
+[route_server-17] [INFO] [1797630499.765924014] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-17] [INFO] [1797630499.767300159] [route_server]: Configuring distance scorer.
+[route_server-17] [INFO] [1797630499.768357091] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-17] [INFO] [1797630499.768381840] [route_server]: Configuring adjust edges scorer.
+[route_server-17] [INFO] [1797630499.773782088] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-17] [INFO] [1797630499.774370561] [route_server]: Configuring Adjust speed limit operation.
+[route_server-17] [INFO] [1797630499.776977974] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-17] [INFO] [1797630499.777018777] [route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-25] [INFO] [1797630499.784779049] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-18] [INFO] [1797630499.785808127] [behavior_server]: Configuring
+[behavior_server-18] [INFO] [1797630499.791358778] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-18] [INFO] [1797630499.792124740] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-18] [INFO] [1797630499.792705349] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-18] [INFO] [1797630499.793285577] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-18] [INFO] [1797630499.803050573] [behavior_server]: Configuring spin
+[behavior_server-18] [INFO] [1797630499.817917122] [behavior_server]: Configuring backup
+[behavior_server-18] [INFO] [1797630499.828592153] [behavior_server]: Configuring drive_on_heading
+[mrpt_rbpf_slam-11] [INFO] [1797630499.840479568] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[behavior_server-18] [INFO] [1797630499.842756131] [behavior_server]: Configuring wait
+[lifecycle_manager-25] [INFO] [1797630499.851078381] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-21] [INFO] [1797630499.853233091] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-25] [INFO] [1797630499.864450976] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-22] [INFO] [1797630499.864759344] [collision_monitor]: Configuring
+[collision_monitor-22] [INFO] [1797630499.870626579] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-22] [INFO] [1797630499.886894405] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-22] [INFO] [1797630499.886969855] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-22] [INFO] [1797630499.887071709] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[collision_monitor-22] [INFO] [1797630499.896940879] [collision_monitor]: Collision monitor is enabled at startup.
+[lifecycle_manager-25] [INFO] [1797630499.898704700] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-19] [INFO] [1797630499.899095378] [bt_navigator]: Configuring
+[bt_navigator-19] [INFO] [1797630499.907793473] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-19] [WARN] [1797630499.911363400] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-19] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-19] [INFO] [1797630499.928993534] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+[bt_navigator-19] 	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+[bt_navigator-19] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[mrpt_rbpf_slam-11] [INFO] [1797630499.940657976] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[bt_navigator-19] [INFO] [1797630499.988808710] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[bt_navigator-19] [WARN] [1797630499.990164155] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+[bt_navigator-19] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[bt_navigator-19] [INFO] [1797630500.004175796] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+[bt_navigator-19] 	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+[bt_navigator-19] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-25] [INFO] [1797630500.013743725] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-20] [INFO] [1797630500.014199912] [waypoint_follower]: Configuring
+[mrpt_rbpf_slam-11] [INFO] [1797630500.046696105] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[waypoint_follower-20] [INFO] [1797630500.056568078] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-20] [INFO] [1797630500.056671300] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-25] [INFO] [1797630500.057727161] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-14] [INFO] [1797630500.057952244] [controller_server]: Activating
+[controller_server-14] [INFO] [1797630500.058002323] [local_costmap.local_costmap]: Activating
+[controller_server-14] [INFO] [1797630500.058018684] [local_costmap.local_costmap]: Checking transform
+[controller_server-14] [INFO] [1797630500.058123207] [local_costmap.local_costmap]: start
+[mrpt_rbpf_slam-11] [INFO] [1797630500.144923986] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630500.245090895] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[controller_server-14] [INFO] [1797630500.259245156] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797630500.259586888] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630500.344787559] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630500.445253732] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[lifecycle_manager-25] [INFO] [1797630500.517826250] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-25] [INFO] [1797630500.517874490] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-15] [INFO] [1797630500.518118759] [smoother_server]: Activating
+[smoother_server-15] [INFO] [1797630500.518166580] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630500.544878459] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630500.644942980] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630500.744954626] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[lifecycle_manager-25] [INFO] [1797630500.772837960] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-25] [INFO] [1797630500.772894062] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-16] [INFO] [1797630500.773143196] [planner_server]: Activating
+[planner_server-16] [INFO] [1797630500.773202312] [global_costmap.global_costmap]: Activating
+[planner_server-16] [INFO] [1797630500.773216151] [global_costmap.global_costmap]: Checking transform
+[planner_server-16] [INFO] [1797630500.773299552] [global_costmap.global_costmap]: start
+[mrpt_rbpf_slam-11] [INFO] [1797630500.844814395] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630500.944868301] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.045241898] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.144927935] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.244832942] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[planner_server-16] [INFO] [1797630501.324676487] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-16] [INFO] [1797630501.326176102] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630501.347471901] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.447543454] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.547546207] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[lifecycle_manager-25] [INFO] [1797630501.583016560] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-25] [INFO] [1797630501.583071597] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-17] [INFO] [1797630501.583324128] [route_server]: Activating
+[route_server-17] [INFO] [1797630501.583462154] [route_server]: Creating bond (route_server) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630501.647339258] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.747568643] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[lifecycle_manager-25] [INFO] [1797630501.838352788] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-25] [INFO] [1797630501.838403797] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-18] [INFO] [1797630501.838659255] [behavior_server]: Activating
+[behavior_server-18] [INFO] [1797630501.838698411] [behavior_server]: Activating spin
+[behavior_server-18] [INFO] [1797630501.838713531] [behavior_server]: Activating backup
+[behavior_server-18] [INFO] [1797630501.838728811] [behavior_server]: Activating drive_on_heading
+[behavior_server-18] [INFO] [1797630501.838741291] [behavior_server]: Activating wait
+[behavior_server-18] [INFO] [1797630501.838750185] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630501.847536809] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630501.947689657] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630502.047547173] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[lifecycle_manager-25] [INFO] [1797630502.093199990] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-25] [INFO] [1797630502.093247234] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-21] [INFO] [1797630502.093466131] [velocity_smoother]: Activating
+[velocity_smoother-21] [INFO] [1797630502.093526483] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630502.147617376] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630502.247426427] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[sensor_uncertainty-5] [INFO] [1797630502.287439983] [sensor_uncertainty]: SLIP {"end_s": 31.24998720755668, "extra": 0.20726534108677647, "start_s": 29.527209812809875, "wheel": 1}
+[mrpt_rbpf_slam-11] [INFO] [1797630502.347638984] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[lifecycle_manager-25] [INFO] [1797630502.349681198] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-25] [INFO] [1797630502.349742145] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-22] [INFO] [1797630502.350043574] [collision_monitor]: Activating
+[collision_monitor-22] [INFO] [1797630502.350089676] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630502.447901502] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630502.547321359] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[lifecycle_manager-25] [INFO] [1797630502.604584437] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-25] [INFO] [1797630502.604638985] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-19] [INFO] [1797630502.604920653] [bt_navigator]: Activating
+[bt_navigator-19] [INFO] [1797630502.641134560] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[mrpt_rbpf_slam-11] [INFO] [1797630502.649090430] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[bt_navigator-19] [INFO] [1797630502.677350847] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[bt_navigator-19] [INFO] [1797630502.678113996] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630502.747587313] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630502.847479952] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[lifecycle_manager-25] [INFO] [1797630502.932809818] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-25] [INFO] [1797630502.932874380] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-20] [INFO] [1797630502.933199237] [waypoint_follower]: Activating
+[waypoint_follower-20] [INFO] [1797630502.933242053] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[mrpt_rbpf_slam-11] [INFO] [1797630502.947423564] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.047409583] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.147369961] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[lifecycle_manager-25] [INFO] [1797630503.190208643] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-25] [INFO] [1797630503.190261292] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-25] [INFO] [1797630503.190283361] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[mrpt_rbpf_slam-11] [INFO] [1797630503.247419973] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.347430891] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.447462675] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.547185692] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.647373574] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.747661089] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.847483710] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630503.947769522] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.047716555] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.147518161] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.247520218] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.347473056] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.447522128] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.565894228] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.662534175] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.786359414] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.885945474] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630504.986641283] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.086652356] [mrpt_rbpf_slam]: Map building executed in 0.028ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.186070284] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.286122836] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.386021831] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.485895747] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.586159315] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.685844318] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.786145244] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.885694757] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630505.985740092] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.085756789] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.185776082] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.285950064] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.385521811] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.485662714] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.585504201] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.685776528] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.785629427] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.885677103] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630506.985658685] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.085876665] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.185692458] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.285829062] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.386827409] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.486538231] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.586623571] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.686694934] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.786665160] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.886660090] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630507.986577232] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.086664274] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.186858858] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.286561396] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[sensor_uncertainty-5] [INFO] [1797630508.366071750] [sensor_uncertainty]: SLIP {"end_s": 37.141900960564, "extra": 0.23811649274890448, "start_s": 35.56743454983452, "wheel": 1}
+[mrpt_rbpf_slam-11] [INFO] [1797630508.386668228] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.486543286] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.586641561] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.686666346] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.786934121] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630508.886715927] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[planner_server-16] [WARN] [1797630508.942119623] [planner_server]: No planner was specified in action call. Server will use only plugin loaded GridBased . This warning will appear once.
+[planner_server-16] [INFO] [1797630508.942406777] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630508.986611910] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.086855836] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.187398727] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.286747145] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[planner_server-16] [WARN] [1797630509.322596836] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[planner_server-16] [WARN] [1797630509.324080918] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6178 Hz Waited 0.380000s for costmap update.
+[bt_navigator-19] [INFO] [1797630509.326215045] [bt_navigator]: Begin navigating from current location (0.81, -0.01) to (0.48, -0.32)
+[planner_server-16] [INFO] [1797630509.327504219] [planner_server]: Computing path to goal.
+[controller_server-14] [WARN] [1797630509.346590845] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-14] [WARN] [1797630509.346641266] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-14] [WARN] [1797630509.346651006] [controller_server]: No path handler was specified in parameter 'current_path_handler'. Server will use only plugin loaded PathHandler . This warning will appear once.
+[controller_server-14] [INFO] [1797630509.346829272] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_rbpf_slam-11] [INFO] [1797630509.386661014] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.486682873] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.586646689] [mrpt_rbpf_slam]: Map building executed in 0.026ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.686726800] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.787098210] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.887142135] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630509.986987249] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.086696733] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.186679301] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.286586400] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.387638770] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.487703074] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.587239214] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.727820760] [mrpt_rbpf_slam]: Map building executed in 40.113ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.787601392] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.887663967] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630510.986602222] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.087687808] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.187731043] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.286555794] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.387633191] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.534109596] [mrpt_rbpf_slam]: Map building executed in 35.152ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.597435451] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.697198927] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.797154209] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.897413001] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630511.997109487] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.097611213] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.223877167] [mrpt_rbpf_slam]: Map building executed in 26.025ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.297434515] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.397366587] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.497663527] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.597431160] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.697100450] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.797496179] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630512.897110005] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.032123874] [mrpt_rbpf_slam]: Map building executed in 35.066ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.097673929] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.197129897] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.306343090] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.397209119] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.497092479] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.597258704] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.697173665] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.797070528] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.897003514] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630513.996927011] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.097090666] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.197258913] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.297235862] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.437063092] [mrpt_rbpf_slam]: Map building executed in 40.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.497210296] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[controller_server-14] [INFO] [1797630514.506402015] [controller_server]: Reached the goal!
+[controller_server-14] [INFO] [1797630514.506685415] [controller_server]: Optimizer reset
+[bt_navigator-19] [INFO] [1797630514.507055179] [bt_navigator]: Goal succeeded
+[mrpt_rbpf_slam-11] [INFO] [1797630514.597314980] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.697059030] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.797274483] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630514.896970889] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[planner_server-16] [INFO] [1797630514.918453042] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630514.997377500] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.096987786] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.196955353] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.297032791] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[planner_server-16] [WARN] [1797630515.329021296] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.4390 Hz Waited 0.410000s for costmap update.
+[planner_server-16] [INFO] [1797630515.330261785] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630515.333411836] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630515.336024086] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630515.338365698] [planner_server]: Computing path to goal.
+[bt_navigator-19] [INFO] [1797630515.342682849] [bt_navigator]: Begin navigating from current location (0.50, -0.34) to (0.48, 0.18)
+[planner_server-16] [INFO] [1797630515.343537117] [planner_server]: Computing path to goal.
+[controller_server-14] [INFO] [1797630515.363073254] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_rbpf_slam-11] [INFO] [1797630515.397384358] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.497092666] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.596929953] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.697500622] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.797365229] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.897571674] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630515.997338353] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.162020008] [mrpt_rbpf_slam]: Map building executed in 65.043ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.197169572] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.297292445] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.397061033] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.497678318] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.597146170] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.697264652] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.850030854] [mrpt_rbpf_slam]: Map building executed in 52.575ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.897628195] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630516.997087541] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.097488408] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.197073773] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.297140217] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[bt_navigator-19] [WARN] [1797630517.373229845] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [20]
+[planner_server-16] [INFO] [1797630517.373463897] [planner_server]: Computing path to goal.
+[controller_server-14] [INFO] [1797630517.412735584] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630517.427254981] [mrpt_rbpf_slam]: Map building executed in 30.043ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.497408419] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.597092449] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.697249689] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.798182848] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630517.897278471] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.036668616] [mrpt_rbpf_slam]: Map building executed in 39.551ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.097098690] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.197182769] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.297054219] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.396924034] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.497341611] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.597060872] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[bt_navigator-19] [WARN] [1797630518.603220427] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-16] [INFO] [1797630518.603494594] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630518.697311682] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[planner_server-16] [WARN] [1797630518.834091911] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.3478 Hz Waited 0.230000s for costmap update.
+[mrpt_rbpf_slam-11] [INFO] [1797630518.839077987] [mrpt_rbpf_slam]: Map building executed in 41.902ms
+[controller_server-14] [INFO] [1797630518.862269236] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630518.897233733] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630518.997362390] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.096864120] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.197000494] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.296999147] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.397075866] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.497099509] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.597131443] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.697033108] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630519.797164629] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[bt_navigator-19] [WARN] [1797630519.853018759] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [15]
+[planner_server-16] [INFO] [1797630519.853300681] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630519.897429057] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[controller_server-14] [INFO] [1797630519.912331500] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630519.997064452] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.096945742] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.197408467] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.297076958] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.397164732] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.497189728] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.596980169] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.697246328] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630520.797328594] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[bt_navigator-19] [WARN] [1797630520.883831784] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [9]
+[planner_server-16] [INFO] [1797630520.884040848] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630520.897096210] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[controller_server-14] [INFO] [1797630520.912294261] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630520.997057045] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.097187765] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.197121399] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.297202858] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.397328858] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.497016111] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.596840917] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.697050806] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.797569870] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.930169141] [mrpt_rbpf_slam]: Map building executed in 33.087ms
+[mrpt_rbpf_slam-11] [INFO] [1797630521.997312682] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.097244758] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.196979506] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.297008075] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.396954863] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.497037668] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.596935017] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.697033198] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.797619445] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.897290354] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630522.997218287] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.097036060] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[bt_navigator-19] [WARN] [1797630523.123332115] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-16] [INFO] [1797630523.123820499] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630523.196908535] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.297278568] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[planner_server-16] [WARN] [1797630523.334429593] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.7393 Hz Waited 0.210000s for costmap update.
+[controller_server-14] [INFO] [1797630523.362316087] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630523.396988667] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.496990396] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.648990899] [mrpt_rbpf_slam]: Map building executed in 51.782ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.697341626] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[controller_server-14] [INFO] [1797630523.712326829] [controller_server]: Reached the goal!
+[controller_server-14] [INFO] [1797630523.712637539] [controller_server]: Optimizer reset
+[bt_navigator-19] [INFO] [1797630523.722735863] [bt_navigator]: Goal succeeded
+[mrpt_rbpf_slam-11] [INFO] [1797630523.797200388] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.897062867] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630523.997346154] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.096963230] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.197129849] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.297312561] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.397283301] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.497103232] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.597234251] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.697091152] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.797279366] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630524.896888776] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[planner_server-16] [INFO] [1797630524.904149542] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630524.997174761] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.097023846] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.197120673] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.297348447] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[planner_server-16] [WARN] [1797630525.335031858] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.3202 Hz Waited 0.430000s for costmap update.
+[planner_server-16] [INFO] [1797630525.339250380] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630525.344874612] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630525.349916512] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630525.356079098] [planner_server]: Computing path to goal.
+[bt_navigator-19] [INFO] [1797630525.362063503] [bt_navigator]: Begin navigating from current location (0.35, 0.17) to (2.98, 0.98)
+[planner_server-16] [INFO] [1797630525.362753139] [planner_server]: Computing path to goal.
+[controller_server-14] [INFO] [1797630525.382981401] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_rbpf_slam-11] [INFO] [1797630525.397390903] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.497032869] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.597722357] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.697057243] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.797545782] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.954589376] [mrpt_rbpf_slam]: Map building executed in 57.388ms
+[mrpt_rbpf_slam-11] [INFO] [1797630525.997190821] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.097003391] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.197352585] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.296960044] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.398310596] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.497327883] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.597693186] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.696969043] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.855782430] [mrpt_rbpf_slam]: Map building executed in 57.871ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.897249255] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630526.997320464] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.097064495] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.263985629] [mrpt_rbpf_slam]: Map building executed in 66.713ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.297603802] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.397343943] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.496936065] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.596982579] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.697017496] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.856597028] [mrpt_rbpf_slam]: Map building executed in 59.273ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.897285399] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[mrpt_rbpf_slam-11] [INFO] [1797630527.996974117] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.096933367] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.197263897] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.297320091] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.397276144] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.496944696] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.597281918] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[bt_navigator-19] [WARN] [1797630528.603027753] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-16] [INFO] [1797630528.603310791] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630528.731683325] [mrpt_rbpf_slam]: Map building executed in 34.751ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.797266286] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[planner_server-16] [WARN] [1797630528.834628850] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.3103 Hz Waited 0.230000s for costmap update.
+[controller_server-14] [INFO] [1797630528.882362418] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630528.897616508] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630528.997181828] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.096923814] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.197397319] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.296997280] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.397392600] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[sensor_uncertainty-5] [INFO] [1797630529.436555156] [sensor_uncertainty]: SLIP {"end_s": 58.51955239138598, "extra": 0.24323393958029632, "start_s": 56.63249695226334, "wheel": 0}
+[mrpt_rbpf_slam-11] [INFO] [1797630529.497338322] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.597110863] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.696947368] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.797316815] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.897086353] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630529.997087676] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.097065021] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.197427416] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.296953792] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.397001508] [mrpt_rbpf_slam]: Map building executed in 0.015ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.497276031] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.654820244] [mrpt_rbpf_slam]: Map building executed in 57.657ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.697026578] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.797397219] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.896917181] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630530.997027385] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.096922409] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.206409474] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.296963934] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.397039159] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.496996066] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.664583806] [mrpt_rbpf_slam]: Map building executed in 67.617ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.697151017] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.797296370] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.897012908] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630531.997382461] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.096960895] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.197201627] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[sensor_uncertainty-5] [INFO] [1797630532.276568222] [sensor_uncertainty]: SLIP {"end_s": 61.22699318758624, "extra": 0.2365916585054524, "start_s": 59.470030335442175, "wheel": 1}
+[mrpt_rbpf_slam-11] [INFO] [1797630532.297011059] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.397157321] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.497148818] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.597103382] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.697085196] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.797221932] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.897152060] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630532.998134347] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.096943346] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.196940349] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.297507687] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.397508516] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.537881258] [mrpt_rbpf_slam]: Map building executed in 41.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.597161060] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.697105033] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.797272099] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.896980963] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630533.997049804] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.096912999] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.197008594] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.296962776] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.397031634] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.496997238] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.597068058] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.697157335] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.797346324] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.897479408] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630534.997457673] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.096915078] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.234497383] [mrpt_rbpf_slam]: Map building executed in 37.557ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.296912697] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.397124305] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.497003535] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.597320312] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.696971755] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.797452746] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.897021180] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630535.997496810] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.097276615] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.197368663] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.297012430] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.396965785] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.497063074] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.597092705] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.696920973] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.797383583] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.940650755] [mrpt_rbpf_slam]: Map building executed in 43.598ms
+[mrpt_rbpf_slam-11] [INFO] [1797630536.997512306] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.097021339] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.197142890] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.296973719] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.397155252] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.497953256] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.596926600] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.697166245] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.797659757] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.897270641] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630537.997310671] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.097420843] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[bt_navigator-19] [WARN] [1797630538.112709735] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-16] [INFO] [1797630538.112938984] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630538.197251551] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.297018393] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[planner_server-16] [WARN] [1797630538.333676922] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.5249 Hz Waited 0.220000s for costmap update.
+[controller_server-14] [INFO] [1797630538.382277295] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630538.397279029] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.497451338] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.597180106] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.696981879] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.797252864] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630538.897753902] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[planner_server-16] [INFO] [1797630538.983157544] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630538.997126645] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.096943447] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.255833749] [mrpt_rbpf_slam]: Map building executed in 58.403ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.297230537] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[planner_server-16] [WARN] [1797630539.333946870] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.8490 Hz Waited 0.350000s for costmap update.
+[planner_server-16] [INFO] [1797630539.336509469] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630539.343515252] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630539.350889758] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630539.358321701] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630539.396934517] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.497008414] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.597047412] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.697122568] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.797466761] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.896967482] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630539.997158250] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.096901401] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.197057564] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.297290894] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.397160033] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.497517102] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.597398415] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.697423637] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.797126776] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630540.897188739] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.047416088] [mrpt_rbpf_slam]: Map building executed in 50.244ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.097071074] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.197231198] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.297004711] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.397195317] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.497136068] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.596900968] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.696947277] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.797290013] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.896994039] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630541.997110024] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.097155626] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.196995198] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.297132993] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.431682394] [mrpt_rbpf_slam]: Map building executed in 34.705ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.497624729] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[controller_server-14] [INFO] [1797630542.532379323] [controller_server]: Reached the goal!
+[controller_server-14] [INFO] [1797630542.532739935] [controller_server]: Optimizer reset
+[bt_navigator-19] [INFO] [1797630542.542920294] [bt_navigator]: Goal succeeded
+[mrpt_rbpf_slam-11] [INFO] [1797630542.597336163] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.697092405] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.797427333] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630542.897311612] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[planner_server-16] [INFO] [1797630542.968778995] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630542.997408503] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.096909390] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.196978974] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.297463598] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[planner_server-16] [WARN] [1797630543.329492613] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.7701 Hz Waited 0.360000s for costmap update.
+[planner_server-16] [INFO] [1797630543.331128880] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630543.336694476] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630543.347566667] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630543.353276892] [planner_server]: Computing path to goal.
+[bt_navigator-19] [INFO] [1797630543.361905709] [bt_navigator]: Begin navigating from current location (3.05, 0.98) to (2.08, 1.73)
+[planner_server-16] [INFO] [1797630543.362805203] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630543.396991122] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[controller_server-14] [INFO] [1797630543.411822523] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_rbpf_slam-11] [INFO] [1797630543.497003051] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.597160991] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.697339388] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.797011839] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.897267518] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630543.997155029] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.097605960] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.197096088] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.297018538] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.456771225] [mrpt_rbpf_slam]: Map building executed in 59.555ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.497475036] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.596894187] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.697254879] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.797509417] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630544.897398712] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.023130811] [mrpt_rbpf_slam]: Map building executed in 25.516ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.097717070] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.197245415] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.298075528] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.397207839] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.497117991] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[bt_navigator-19] [WARN] [1797630545.621592071] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to is_path_valid.
+[planner_server-16] [INFO] [1797630545.622027436] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630545.631402689] [mrpt_rbpf_slam]: Map building executed in 34.415ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.697341498] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.797246944] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[planner_server-16] [WARN] [1797630545.832729994] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 4.7393 Hz Waited 0.210000s for costmap update.
+[controller_server-14] [INFO] [1797630545.861354875] [controller_server]: Passing new path to controller.
+[mrpt_rbpf_slam-11] [INFO] [1797630545.897246631] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630545.996972248] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.097033155] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.223178232] [mrpt_rbpf_slam]: Map building executed in 26.197ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.297104220] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.397169659] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.497086163] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.597099462] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.697147827] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.797081700] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.897014086] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630546.996961810] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.097016455] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.197231493] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.296960107] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.397037990] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.536979345] [mrpt_rbpf_slam]: Map building executed in 39.777ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.597007581] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.697084259] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.797328222] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.897697537] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630547.996949225] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.097535223] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.197129107] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.297159884] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.397080799] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.497069086] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.597137175] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.697365458] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.797340330] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.896934534] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630548.997345136] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.097637211] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.197276698] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.296988606] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.397236252] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.528499896] [mrpt_rbpf_slam]: Map building executed in 31.266ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.597020870] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.697550540] [mrpt_rbpf_slam]: Map building executed in 0.025ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.797759369] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.896974145] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630549.997517444] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.097486001] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.197639650] [mrpt_rbpf_slam]: Map building executed in 0.027ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.297632523] [mrpt_rbpf_slam]: Map building executed in 0.026ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.397188189] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.497085795] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.597663434] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.697676492] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.797560862] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.897443949] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630550.997517813] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.097909251] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.197385155] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.297064303] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.397497400] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.543274568] [mrpt_rbpf_slam]: Map building executed in 46.193ms
+[controller_server-14] [INFO] [1797630551.561420858] [controller_server]: Reached the goal!
+[controller_server-14] [INFO] [1797630551.561804286] [controller_server]: Optimizer reset
+[bt_navigator-19] [INFO] [1797630551.562113026] [bt_navigator]: Goal succeeded
+[mrpt_rbpf_slam-11] [INFO] [1797630551.597340603] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.697396125] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.797445452] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.897229315] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630551.997013160] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.097246275] [mrpt_rbpf_slam]: Map building executed in 0.022ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.197166656] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.297131934] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.397150375] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.497494240] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.597571778] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.697019638] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.797048126] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630552.897390697] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[planner_server-16] [INFO] [1797630552.955832161] [planner_server]: Computing path to goal.
+[mrpt_rbpf_slam-11] [INFO] [1797630552.996977290] [mrpt_rbpf_slam]: Map building executed in 0.018ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.097126259] [mrpt_rbpf_slam]: Map building executed in 0.024ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.196948371] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.296999263] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[planner_server-16] [WARN] [1797630553.328601476] [planner_server]: Planner loop missed its desired rate of 5.0000 Hz. Current loop rate is 2.6810 Hz Waited 0.370000s for costmap update.
+[planner_server-16] [INFO] [1797630553.329994750] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630553.331906339] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630553.338807079] [planner_server]: Computing path to goal.
+[planner_server-16] [INFO] [1797630553.347665496] [planner_server]: Computing path to goal.
+[bt_navigator-19] [INFO] [1797630553.355001397] [bt_navigator]: Begin navigating from current location (2.06, 1.80) to (1.73, 2.33)
+[planner_server-16] [INFO] [1797630553.355779258] [planner_server]: Computing path to goal.
+[controller_server-14] [INFO] [1797630553.375342356] [controller_server]: Received a goal, begin computing control effort.
+[mrpt_rbpf_slam-11] [INFO] [1797630553.397311038] [mrpt_rbpf_slam]: Map building executed in 0.021ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.497379049] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.597685187] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.697129700] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.797274879] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.897240536] [mrpt_rbpf_slam]: Map building executed in 0.023ms
+[mrpt_rbpf_slam-11] [INFO] [1797630553.996928405] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[controller_server-14] [INFO] [1797630554.075402040] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-14] [INFO] [1797630554.075462040] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-19] [INFO] [1797630554.075714989] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-19] [INFO] [1797630554.075832739] [bt_navigator]: Goal canceled
+[controller_server-14] [INFO] [1797630554.075887135] [controller_server]: Optimizer reset
+[mrpt_rbpf_slam-11] [INFO] [1797630554.097065601] [mrpt_rbpf_slam]: Map building executed in 0.016ms
+[mrpt_rbpf_slam-11] [INFO] [1797630554.197160457] [mrpt_rbpf_slam]: Map building executed in 0.019ms
+[mrpt_rbpf_slam-11] [INFO] [1797630554.296935073] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630554.397128730] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[mrpt_rbpf_slam-11] [INFO] [1797630554.496913362] [mrpt_rbpf_slam]: Map building executed in 0.017ms
+[mrpt_rbpf_slam-11] [INFO] [1797630554.596771203] [mrpt_rbpf_slam]: Map building executed in 0.020ms
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[opennav_docking-23] [INFO] [1797630554.668139768] [rclcpp]: signal_handler(signum=2)
+[opennav_docking-23] [INFO] [1797630554.668217642] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_docking-23] [INFO] [1797630554.668296638] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 174244]
+[waypoint_follower-20] [INFO] [1797630554.668150579] [rclcpp]: signal_handler(signum=2)
+[waypoint_follower-20] [INFO] [1797630554.668216195] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-20] [INFO] [1797630554.668301858] [waypoint_follower]: Deactivating
+[waypoint_follower-20] [INFO] [1797630554.668317011] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[parameter_bridge-3] [INFO] [1797630554.668158114] [rclcpp]: signal_handler(signum=2)
+[opennav_following-24] [INFO] [1797630554.668158457] [rclcpp]: signal_handler(signum=2)
+[opennav_following-24] [INFO] [1797630554.668213782] [following_server]: Running Nav2 LifecycleNode rcl preshutdown (following_server)
+[opennav_following-24] [INFO] [1797630554.668296145] [following_server]: Destroying bond (following_server) to lifecycle manager.
+[robot_state_publisher-2] [INFO] [1797630554.668159902] [rclcpp]: signal_handler(signum=2)
+[collision_monitor-22] [INFO] [1797630554.668161214] [rclcpp]: signal_handler(signum=2)
+[collision_monitor-22] [INFO] [1797630554.668218010] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[bt_navigator-19] [INFO] [1797630554.668167820] [rclcpp]: signal_handler(signum=2)
+[bt_navigator-19] [INFO] [1797630554.668211168] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-19] [INFO] [1797630554.668401474] [bt_navigator]: Deactivating
+[mrpt_rbpf_slam-11] [INFO] [1797630554.668167868] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-25] [INFO] [1797630554.668170009] [rclcpp]: signal_handler(signum=2)
+[lifecycle_manager-25] [INFO] [1797630554.668214670] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-25] [INFO] [1797630554.668272082] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[smoother_server-15] [INFO] [1797630554.668179171] [rclcpp]: signal_handler(signum=2)
+[smoother_server-15] [INFO] [1797630554.668234393] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-15] [INFO] [1797630554.668301589] [smoother_server]: Deactivating
+[smoother_server-15] [INFO] [1797630554.668314095] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-16] [INFO] [1797630554.668271360] [rclcpp]: signal_handler(signum=2)
+[planner_server-16] [INFO] [1797630554.668305825] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-16] [INFO] [1797630554.668362120] [planner_server]: Deactivating
+[planner_server-16] [INFO] [1797630554.668389918] [global_costmap.global_costmap]: Deactivating
+[bt_navigator-19] [INFO] [1797630554.668436573] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[ground_truth_odom-6] [INFO] [1797630554.668497364] [rclcpp]: signal_handler(signum=2)
+[controller_server-14] [INFO] [1797630554.668771461] [rclcpp]: signal_handler(signum=2)
+[controller_server-14] [INFO] [1797630554.668814315] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-14] [INFO] [1797630554.668889307] [controller_server]: Deactivating
+[controller_server-14] [INFO] [1797630554.668917756] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-14] [INFO] [1797630554.668928336] [local_costmap.local_costmap]: Deactivating
+[route_server-17] [INFO] [1797630554.668968204] [rclcpp]: signal_handler(signum=2)
+[route_server-17] [INFO] [1797630554.669023409] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-17] [INFO] [1797630554.669088427] [route_server]: Deactivating
+[route_server-17] [INFO] [1797630554.669102191] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[parameter_bridge-4] [INFO] [1797630554.669115153] [rclcpp]: signal_handler(signum=2)
+[behavior_server-18] [INFO] [1797630554.669209899] [rclcpp]: signal_handler(signum=2)
+[behavior_server-18] [INFO] [1797630554.669276648] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-18] [INFO] [1797630554.669338336] [behavior_server]: Deactivating
+[behavior_server-18] [INFO] [1797630554.669363220] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[velocity_smoother-21] [INFO] [1797630554.669465114] [rclcpp]: signal_handler(signum=2)
+[velocity_smoother-21] [INFO] [1797630554.669518115] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-21] [INFO] [1797630554.669594308] [velocity_smoother]: Deactivating
+[velocity_smoother-21] [INFO] [1797630554.669619496] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[opennav_following-24] [INFO] [1797630554.670310293] [following_server]: Destroying
+[opennav_following-24] [WARN] [1797630554.670330497] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[collision_monitor-22] [INFO] [1797630554.671675270] [collision_monitor]: Deactivating
+[collision_monitor-22] [INFO] [1797630554.671715101] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[opennav_docking-23] [INFO] [1797630554.671706011] [docking_server]: Destroying
+[opennav_docking-23] [WARN] [1797630554.671724680] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [gz-1]: process has finished cleanly [pid 174241]
+[smoother_server-15] [INFO] [1797630554.769048927] [smoother_server]: Cleaning up
+[waypoint_follower-20] [INFO] [1797630554.769193152] [waypoint_follower]: Cleaning up
+[bt_navigator-19] [INFO] [1797630554.769248918] [bt_navigator]: Cleaning up
+[route_server-17] [INFO] [1797630554.769319606] [route_server]: Cleaning up
+[behavior_server-18] [INFO] [1797630554.769660003] [behavior_server]: Cleaning up
+[velocity_smoother-21] [INFO] [1797630554.769798295] [velocity_smoother]: Cleaning up
+[behavior_server-18] [INFO] [1797630554.771555636] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[collision_monitor-22] [INFO] [1797630554.772256478] [collision_monitor]: Cleaning up
+[velocity_smoother-21] [INFO] [1797630554.772710221] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[smoother_server-15] [INFO] [1797630554.773399740] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[route_server-17] [INFO] [1797630554.773614801] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[velocity_smoother-21] [INFO] [1797630554.773873503] [velocity_smoother]: Destroying
+[velocity_smoother-21] [WARN] [1797630554.773889420] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[collision_monitor-22] [INFO] [1797630554.773928995] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-22] [INFO] [1797630554.773970754] [collision_monitor]: [scan]: Destroying Scan
+[collision_monitor-22] [INFO] [1797630554.774946545] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[smoother_server-15] [INFO] [1797630554.776008997] [smoother_server]: Destroying
+[smoother_server-15] [WARN] [1797630554.776027993] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[collision_monitor-22] [INFO] [1797630554.778453159] [collision_monitor]: Destroying
+[collision_monitor-22] [WARN] [1797630554.778475825] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[waypoint_follower-20] [INFO] [1797630554.778784491] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[route_server-17] [INFO] [1797630554.779179513] [route_server]: Destroying
+[route_server-17] [WARN] [1797630554.779196501] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[waypoint_follower-20] [INFO] [1797630554.779552184] [waypoint_follower]: Destroying
+[waypoint_follower-20] [WARN] [1797630554.779565619] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[behavior_server-18] [INFO] [1797630554.786855103] [behavior_server]: Destroying
+[behavior_server-18] [WARN] [1797630554.786881553] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[bt_navigator-19] [INFO] [1797630554.790946391] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[bt_navigator-19] [WARN] [1797630554.791013414] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 174242]
+[INFO] [ground_truth_odom-6]: process has finished cleanly [pid 174246]
+[INFO] [opennav_docking-23]: process has finished cleanly [pid 174675]
+[bt_navigator-19] [INFO] [1797630554.799575939] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[bt_navigator-19] [WARN] [1797630554.799615358] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [opennav_following-24]: process has finished cleanly [pid 174676]
+[bt_navigator-19] [INFO] [1797630554.801874184] [bt_navigator]: Completed Cleaning up
+[bt_navigator-19] [INFO] [1797630554.801904811] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-19] [INFO] [1797630554.804410730] [bt_navigator]: Destroying
+[bt_navigator-19] [WARN] [1797630554.804420141] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [sensor_uncertainty-5]: process has finished cleanly [pid 174245]
+[INFO] [velocity_smoother-21]: process has finished cleanly [pid 174673]
+[INFO] [smoother_server-15]: process has finished cleanly [pid 174667]
+[INFO] [waypoint_follower-20]: process has finished cleanly [pid 174672]
+[INFO] [route_server-17]: process has finished cleanly [pid 174669]
+[INFO] [collision_monitor-22]: process has finished cleanly [pid 174674]
+[INFO] [behavior_server-18]: process has finished cleanly [pid 174670]
+[mrpt_rbpf_slam-11] Saving built map /tmp/mrpt_rbpfslam_2026-12-18_18h49m14s.simplemap
+[INFO] [mrpt_rbpf_slam-11]: process has finished cleanly [pid 174577]
+[INFO] [bt_navigator-19]: process has finished cleanly [pid 174671]
+[lifecycle_manager-25] [INFO] [1797630554.967104218] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-25]: process has finished cleanly [pid 174677]
+[ERROR] [parameter_bridge-3]: process has died [pid 174243, exit code -11, cmd '/opt/ros/lyrical/lib/ros_gz_bridge/parameter_bridge /clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan /odom@nav_msgs/msg/Odometry[gz.msgs.Odometry /cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist /imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU --ros-args -r __node:=sensor_bridge -r /scan:=/raw/scan -r /imu/data:=/raw/imu/data -r /odom:=/raw/odom'].
+[ERROR] [planner_server-16]: process[planner_server-16] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[ERROR] [controller_server-14]: process[controller_server-14] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [planner_server-16]: sending signal 'SIGTERM' to process[planner_server-16]
+[INFO] [controller_server-14]: sending signal 'SIGTERM' to process[controller_server-14]
+[ERROR] [planner_server-16]: process[planner_server-16] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[ERROR] [controller_server-14]: process[controller_server-14] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+[INFO] [planner_server-16]: sending signal 'SIGKILL' to process[planner_server-16]
+[INFO] [controller_server-14]: sending signal 'SIGKILL' to process[controller_server-14]
+[ERROR] [planner_server-16]: process has died [pid 174668, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_1hq75y72 -r /tf:=tf -r /tf_static:=tf_static'].
+[ERROR] [controller_server-14]: process has died [pid 174666, exit code -9, cmd '/opt/ros/lyrical/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -r __ns:=/ -p use_sim_time:=True --params-file /tmp/launch_params_1hq75y72 -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].

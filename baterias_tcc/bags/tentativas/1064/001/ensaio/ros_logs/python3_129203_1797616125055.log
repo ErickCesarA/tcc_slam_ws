@@ -1,0 +1,5 @@
+[INFO] [1797616125.379709853] [sensor_uncertainty]: Perfil adverso_v1; seed=277989610; SHA256=ebcaead32ff7ac96e455606ae3a41e78a61b872047090028e2554bdb0f3a943d; wheel_scale_R_L=[1.0110072435779949, 1.0604300973699599]
+[INFO] [1797616132.918832755] [sensor_uncertainty]: SLIP {"end_s": 7.388852079169432, "extra": 0.2285375887376638, "start_s": 5.8001538126465055, "wheel": 0}
+[INFO] [1797616188.710965403] [sensor_uncertainty]: SLIP {"end_s": 62.60847378162469, "extra": 0.17692948322205776, "start_s": 61.47262650537241, "wheel": 0}
+[INFO] [1797616207.472113143] [sensor_uncertainty]: SLIP {"end_s": 81.35523864038412, "extra": 0.22006412141765797, "start_s": 80.23946066263963, "wheel": 0}
+[INFO] [1797616228.132171046] [sensor_uncertainty]: SLIP {"end_s": 102.79043443894206, "extra": 0.22496356381416643, "start_s": 100.89891389135133, "wheel": 0}

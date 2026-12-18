@@ -1,0 +1,61 @@
+# Mobile Robot Programming Toolkit (MRPT)
+# http::/www.mrpt.org
+# GraphSlamEngine Application
+# Automatically generated file - UTC Time: 2026/12/18,17:23:36.057193
+################################################################################
+
+Summary: 
+################################################################################
+	Processing time: 0.000649609
+	Dataset Grab time: 74.738
+	Real-time capable: TRUE
+Summary of Edges: 
+################################################################################
+	Total registered edges: 2566
+	Unique edges (after removal of multiple edges connecting the same nodes): 0
+	ICP2D edges: 2457
+	ICP3D edges: 0
+	Odometry edges: 109
+	Loop closure edges: 294
+	Num of Nodes: 110
+
+
+
+------------[ Graphslam_engine Problem Parameters ]------------
+Config filename                 = /home/erick/tcc_slam_ws/install/mrpt_graphslam_2d/share/mrpt_graphslam_2d/config/ros_laser_odometry.ini
+Ground Truth File format        = NavSimul
+Ground Truth filename           = 
+Visualize odometry              = FALSE
+Visualize estimated trajectory  = FALSE
+Visualize map                   = FALSE
+Visualize Ground Truth          = FALSE
+Visualize SLAM metric plot      = FALSE
+Enable curr. position viewport  = FALSE
+Enable range img viewport       = FALSE
+Enable intensity img viewport   = FALSE
+-----------------------------------------------------------
+
+
+
+------------------ CGraphSlamEngine: MRPT CTimeLogger report ------------------
+           FUNCTION                         #CALLS  MIN.T  MEAN.T MAX.T TOTAL 
+--------------------------------------------------------------------------------
+Visuals                                    4453  40.0ns 603.1ns   5.4us   2.7ms
+dijkstra_nodes_estimation                   109   5.6us 474.3us   1.2ms  51.7ms
+edge_registrar                             4453  53.0ns 577.7us  52.4ms   2.6 s
+node_registrar                             4453 109.0ns   3.4us  20.6us  15.1ms
+optimizer                                  4453  36.0ns  50.8us  23.6ms 226.0ms
+proc_time                                  4453 848.0ns 649.6us  64.7ms   2.9 s
+------------------ CGraphSlamEngine: MRPT CTimeLogger report ------------------
+
+
+[14:22:21.0176|INFO |CGraphSlamEngine] Verifying support for given MRPT graph class...
+[14:22:21.0176|INFO |CGraphSlamEngine] [OK] Class: mrpt::poses::CPosePDFGaussianInf
+[14:22:21.0176|WARN |CGraphSlamEngine] Visualization is off. Running on headless mode
+[14:22:21.0183|WARN |CGraphSlamEngine] Switching all visualization parameters off...
+[14:22:21.0183|WARN |CGraphSlamEngine] Ground truth file was not provided. Switching the related visualization parameters off...
+[14:22:21.0185|INFO |CGraphSlamEngine_ROS] Setting up subscribers, publishers, services...
+[14:23:36.0571|INFO |CGraphSlamEngine_ROS] Generating detailed class report...
+[14:23:36.0571|INFO |CGraphSlamEngine_ROS] Setting up file: /home/erick/tcc_slam_ws/baterias_tcc/bags/tentativas/1001/001/ensaio/graph_output/CGraphSlamEngine_ROS.log
+
+

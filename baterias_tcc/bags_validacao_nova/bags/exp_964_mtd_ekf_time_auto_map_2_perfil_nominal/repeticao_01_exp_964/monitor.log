@@ -1,0 +1,27 @@
+[INFO] [1797631661.029799029] [fixed_route_runner]: Rota fixa carregada: mapa=2, 8 pontos, loop=False, arquivo=/home/erick/tcc_slam_ws/install/tcc_slam_exploration/share/tcc_slam_exploration/routes/mapa_2.json
+[INFO] [1797631661.091164399] [fixed_route_runner]: Aguardando mapa /map conhecido...
+[INFO] [1797631661.098637962] [fixed_route_runner]: Mapa de ocupacao recebido e contem celulas conhecidas.
+[INFO] [1797631662.092065663] [fixed_route_runner]: Evento: ROUTE_LOADED | {'waypoints': 8, 'loop': False, 'route_file': 'mapa_2.json'}
+[INFO] [1797631662.093721725] [fixed_route_runner]: Evento: ROUTE_STARTED | {'waypoints': 8, 'route_sha256': '874419c07299f503c98f2718248b6baff7dd307ac900f16b69528ce0ddb6a807'}
+[INFO] [1797631662.095707005] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 1, 'waypoint_index': 1, 'x': 0.0, 'y': -1.0, 'lap': 1}
+[INFO] [1797631662.097028749] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 1, 'waypoint_index': 1}
+[INFO] [1797631668.210978289] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 1, 'waypoint_index': 1, 'distancia_estimada_m': 0.18944662538450877, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 0.020917708327419682, 'pose_estimada_y': -0.8117117280659589, 'idade_tf_s': 0.014000000000002899, 'x': 0.0, 'y': -1.0}
+[INFO] [1797631669.595676907] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 2, 'waypoint_index': 2, 'x': 1.15, 'y': -1.0, 'lap': 1}
+[INFO] [1797631669.596713689] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 2, 'waypoint_index': 2}
+[INFO] [1797631676.227611452] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 2, 'waypoint_index': 2, 'distancia_estimada_m': 0.11381127923857937, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 1.0471351623783574, 'pose_estimada_y': -0.951298537362878, 'idade_tf_s': 0.00999999999999801, 'x': 1.15, 'y': -1.0}
+[INFO] [1797631677.595512805] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 3, 'waypoint_index': 3, 'x': 1.15, 'y': -3.65, 'lap': 1}
+[INFO] [1797631677.596696474] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 3, 'waypoint_index': 3}
+[INFO] [1797631689.989379714] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 3, 'waypoint_index': 3, 'distancia_estimada_m': 0.19229858452333456, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 1.1204638456643932, 'pose_estimada_y': -3.459983260745951, 'idade_tf_s': 0.009000000000000341, 'x': 1.15, 'y': -3.65}
+[INFO] [1797631691.098904648] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 4, 'waypoint_index': 4, 'x': 3.95, 'y': -3.65, 'lap': 1}
+[INFO] [1797631691.099732189] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 4, 'waypoint_index': 4}
+[INFO] [1797631706.481924894] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 4, 'waypoint_index': 4, 'distancia_estimada_m': 0.2646530678555173, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 3.839725058280385, 'pose_estimada_y': -3.409415953242796, 'idade_tf_s': 0.018999999999991246, 'x': 3.95, 'y': -3.65}
+[INFO] [1797631707.601683155] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 5, 'waypoint_index': 5, 'x': 3.95, 'y': -0.3, 'lap': 1}
+[INFO] [1797631707.602692854] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 5, 'waypoint_index': 5}
+[INFO] [1797631723.192975442] [fixed_route_runner]: Evento: GOAL_REACHED | {'goal_id': 5, 'waypoint_index': 5, 'distancia_estimada_m': 0.23407841833000737, 'tolerancia_consistencia_m': 0.4, 'pose_estimada_x': 3.764278244776655, 'pose_estimada_y': -0.4424785442255702, 'idade_tf_s': 0.009999999999990905, 'x': 3.95, 'y': -0.3}
+[INFO] [1797631724.601966726] [fixed_route_runner]: Evento: GOAL_SENT | {'goal_id': 6, 'waypoint_index': 6, 'x': 3.95, 'y': 3.65, 'lap': 1}
+[INFO] [1797631724.603250591] [fixed_route_runner]: Evento: GOAL_ACCEPTED | {'goal_id': 6, 'waypoint_index': 6}
+[INFO] [1797631784.617925979] [fixed_route_runner]: Evento: GOAL_TIMEOUT | {'goal_id': 6, 'waypoint_index': 6, 'reason': 'goal_timeout'}
+[INFO] [1797631784.640444618] [fixed_route_runner]: Evento: ROUTE_FAILED | {'goal_id': 6, 'waypoint_index': 6, 'reason': 'goal_timeout; status terminal=5'}
+[ERROR] [1797631784.640700346] [fixed_route_runner]: goal_timeout; status terminal=5
+[ros2run]: Received signal:  Interrupt
+[ros2run]: Process exited with failure 1

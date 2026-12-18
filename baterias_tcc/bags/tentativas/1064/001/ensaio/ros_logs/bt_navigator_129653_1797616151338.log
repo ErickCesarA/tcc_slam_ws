@@ -1,0 +1,52 @@
+[INFO] [1797616151.430782698] [bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616151.432481278] [bt_navigator]: Creating
+[INFO] [1797616153.016423169] [bt_navigator]: Configuring
+[INFO] [1797616153.024782057] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[WARN] [1797616153.028415684] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+Make sure these match your BT and there are not other sources of error codes youreported to your application
+[INFO] [1797616153.045465717] [bt_navigator_navigate_to_pose_rclcpp_node]: 
+	bt_navigator_navigate_to_pose_rclcpp_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616153.102792639] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[WARN] [1797616153.104232406] [bt_navigator]: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path dock_robot drive_on_heading follow_object follow_path nav_thru_poses nav_to_pose spin undock_robot wait
+Make sure these match your BT and there are not other sources of error codes youreported to your application
+[INFO] [1797616153.120038462] [bt_navigator_navigate_through_poses_rclcpp_node]: 
+	bt_navigator_navigate_through_poses_rclcpp_node lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797616155.740631286] [bt_navigator]: Activating
+[INFO] [1797616155.778336708] [bt_navigator]: Created BT from ID: NavigateToPoseWReplanningAndRecovery
+[INFO] [1797616155.819189429] [bt_navigator]: Created BT from ID: NavigateThroughPosesWReplanningAndRecovery
+[INFO] [1797616155.820091158] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1797616160.225386744] [bt_navigator]: Begin navigating from current location (0.78, -0.02) to (0.00, -1.00)
+[INFO] [1797616168.917520418] [bt_navigator]: Goal succeeded
+[INFO] [1797616168.918646508] [bt_navigator]: Begin navigating from current location (0.04, -0.97) to (1.15, -1.00)
+[INFO] [1797616174.909416430] [bt_navigator]: Goal succeeded
+[INFO] [1797616174.911022843] [bt_navigator]: Begin navigating from current location (0.98, -0.91) to (1.15, -3.65)
+[INFO] [1797616187.832354522] [bt_navigator]: Goal succeeded
+[INFO] [1797616187.833554358] [bt_navigator]: Begin navigating from current location (1.12, -3.46) to (3.95, -3.65)
+[INFO] [1797616201.514531795] [bt_navigator]: Goal succeeded
+[INFO] [1797616201.515605172] [bt_navigator]: Begin navigating from current location (3.89, -3.52) to (3.95, -0.30)
+[WARN] [1797616207.585828431] [bt_navigator_navigate_to_pose_rclcpp_node]: Path validation failed. Invalid pose indices: [43]
+[INFO] [1797616219.405629775] [bt_navigator]: Goal succeeded
+[INFO] [1797616219.406668292] [bt_navigator]: Begin navigating from current location (3.99, -0.34) to (3.95, 3.65)
+[INFO] [1797616235.518611967] [bt_navigator]: Goal succeeded
+[INFO] [1797616235.519699568] [bt_navigator]: Begin navigating from current location (3.90, 3.47) to (1.80, 3.65)
+[INFO] [1797616245.811544802] [bt_navigator]: Goal succeeded
+[INFO] [1797616245.812742153] [bt_navigator]: Begin navigating from current location (1.99, 3.62) to (0.00, 3.65)
+[INFO] [1797616256.673188278] [bt_navigator]: Goal succeeded
+[INFO] [1797616257.998608818] [rclcpp]: signal_handler(signum=2)
+[INFO] [1797616257.998658408] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1797616257.998733664] [bt_navigator]: Deactivating
+[INFO] [1797616257.998754622] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1797616258.100341428] [bt_navigator]: Cleaning up
+[INFO] [1797616258.122913931] [bt_navigator_navigate_to_pose_rclcpp_node]: Destroying
+[WARN] [1797616258.122962352] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1797616258.130997952] [bt_navigator_navigate_through_poses_rclcpp_node]: Destroying
+[WARN] [1797616258.131033819] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1797616258.132902156] [bt_navigator]: Completed Cleaning up
+[INFO] [1797616258.132931763] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.

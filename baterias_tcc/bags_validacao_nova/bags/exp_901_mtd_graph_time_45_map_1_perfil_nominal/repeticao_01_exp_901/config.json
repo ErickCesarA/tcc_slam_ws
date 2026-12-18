@@ -1,0 +1,20 @@
+{
+  "directory": "/home/erick/tcc_slam_ws/baterias_tcc/bags_validacao_nova/execucoes/exp_901_mtd_graph_time_45_map_1_perfil_nominal/repeticao_01_exp_901/execucao_001/ensaio",
+  "trial": {
+    "duracao": 45.0,
+    "goal_timeout_sim_s": 60.0,
+    "grupo": "exp_901_mtd_graph_time_45_map_1_perfil_nominal",
+    "id": 901,
+    "id_canonico": 1,
+    "id_nominal": 901,
+    "incertezas": "nao",
+    "mapa": 1,
+    "metodo": "graph",
+    "movimentacao": "fronteiras",
+    "ordem": 6,
+    "pasta": "exp_901_mtd_graph_time_45_map_1_perfil_nominal/repeticao_01_exp_901",
+    "repeticao": 1,
+    "route_timeout_sim_s": 300.0,
+    "seed": 1020232832
+  }
+}
