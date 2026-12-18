@@ -70,7 +70,7 @@ class Resume(unittest.TestCase):
     def test_bag_integrity_resume(self):
         t=make_plan("piloto")[0];fp="test"
         with tempfile.TemporaryDirectory() as tmp:
-            camp=Path(tmp);d=camp/"tentativas"/str(t["id"])/"001"/"ensaio";bag=d/"dados/ground_truth";bag.mkdir(parents=True)
+            camp=Path(tmp);d=execution_directory(camp,t,1)/"ensaio";bag=d/"dados/ground_truth";bag.mkdir(parents=True)
             (bag/"metadata.yaml").write_text("m");(bag/"data.mcap").write_bytes(b"123")
             (d/"eventos_monitor.json").write_text("[]")
             m={"status_validacao_aquisicao":"validado","versao_protocolo":VERSION,"plano_experimento":t,
@@ -88,7 +88,7 @@ class Resume(unittest.TestCase):
     def test_incomplete_never_overwrites(self):
         t=make_plan("piloto")[0]
         with tempfile.TemporaryDirectory() as tmp:
-            camp=Path(tmp);(camp/"tentativas"/str(t["id"])/"001"/"ensaio").mkdir(parents=True)
+            camp=Path(tmp);(execution_directory(camp,t,1)/"ensaio").mkdir(parents=True)
             self.assertEqual(recover(camp,t,"fp"),"inconclusivo")
     def test_cleanup_token(self):
         import os,uuid
@@ -125,7 +125,7 @@ class Nav2Bringup(unittest.TestCase):
         self.assertEqual(kws["name"].value,"lifecycle_manager_navigation")
         params=kws["parameters"].elts[0]
         fields={k.value:v for k,v in zip(params.keys,params.values)}
-        self.assertTrue(fields["autostart"].value)
+        self.assertIn("autostart_nav2",{n.value for n in ast.walk(fields["autostart"]) if isinstance(n,ast.Constant)})
         self.assertEqual(fields["bond_timeout"].value,15.)
         self.assertEqual(ast.literal_eval(fields["node_names"]),expected)
         monitor_tree=ast.parse((root/"monitor_ensaio_oficial.py").read_text())

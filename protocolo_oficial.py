@@ -7,7 +7,9 @@ from pathlib import Path
 from matriz_tcc import EXPECTED, seed
 from experimento_paths import nome_experimento
 
-VERSION = "bateria_oficial_v1"
+LEGACY_VERSION = "bateria_oficial_v1"
+VERSION = "bateria_oficial_v2"
+SUPPORTED_VERSIONS = (LEGACY_VERSION, VERSION)
 SEED_BASE = 1000
 ORDER_SEED = 20261218
 FRONTIER_S = 180.0
@@ -59,7 +61,8 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"),
                                      ensure_ascii=False, allow_nan=False).encode()).hexdigest()
 
-def make_plan(mode):
+def make_plan(mode, version=VERSION):
+    if version not in SUPPORTED_VERSIONS:raise ValueError("versao invalida")
     if mode not in ("piloto", "oficial"):
         raise ValueError("modo invalido")
     blocks = {}
@@ -84,7 +87,14 @@ def make_plan(mode):
         rng.shuffle(members); plan.extend(members)
     for seq,row in enumerate(plan,1):
         row["ordem"]=seq
-        row["pasta"]=nome_experimento(row["id"],row["metodo"],row["duracao"],row["mapa"])
+        if version==LEGACY_VERSION:
+            row["pasta"]=nome_experimento(row["id"],row["metodo"],row["duracao"],row["mapa"])
+        else:
+            perfil="adverso" if row["incertezas"]=="sim" else "nominal"
+            grupo=nome_experimento(row["id"]-row["repeticao"]+1,row["metodo"],row["duracao"],row["mapa"])+"_perfil_"+perfil
+            row["grupo"]=grupo
+            row["pasta"]=f"{grupo}/repeticao_{row['repeticao']:02d}_exp_{row['id']}"
+
     return plan
 
 def retryable(category):
@@ -96,7 +106,7 @@ def accepted_category(category):
 def accepted_valid(man, trial, fingerprint):
     """Fail closed; never accept a legacy or mismatched acquisition."""
     return bool(man and man.get("status_validacao_aquisicao") == "validado" and
-                man.get("versao_protocolo") == VERSION and
+                man.get("versao_protocolo") == (VERSION if "grupo" in trial else LEGACY_VERSION) and
                 man.get("plano_experimento") == trial and
                 man.get("fingerprint_sha256") == fingerprint and
                 accepted_category(man.get("classificacao")) and
@@ -115,3 +125,23 @@ def startup_classification(gate, bootstrap):
             if missing & {"clock","ground_truth","publicadores_sensores","scan","odom","tf_odom_lidar","recorder"}:
                 return "infraestrutura"
     return "inconclusivo"
+
+def execution_root(camp,trial):
+    """Separar repeticao cientifica da reexecucao administrativa."""
+    if "grupo" in trial:
+        return Path(camp)/"execucoes"/trial["pasta"]
+    # Compatibilidade de leitura de baterias antigas; nao renomear os manifests.
+    return Path(camp)/"tentativas"/str(trial["id"])
+
+def execution_dirs(camp,trial):
+    root=execution_root(camp,trial)
+    pattern="execucao_[0-9][0-9][0-9]" if "grupo" in trial else "[0-9][0-9][0-9]"
+    return sorted(p for p in root.glob(pattern) if p.is_dir())
+
+def execution_directory(camp,trial,number):
+    label=f"execucao_{number:03d}" if "grupo" in trial else f"{number:03d}"
+    return execution_root(camp,trial)/label
+
+def valid_plan(mode,version,plan):
+    # Nomes, IDs, relacao de pareamento e sementes devem ser os planejados.
+    return plan==make_plan(mode,version)

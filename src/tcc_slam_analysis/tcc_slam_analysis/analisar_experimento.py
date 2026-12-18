@@ -230,6 +230,7 @@ def ler_rosbag(caminho, storage_id):
         "/map",
         "/exploration/events",
         "/clock",
+        "/ekf/pose_at_update", "/rbpf/pose_at_update", "/feedback/robot_position",
     }
 
     classes = {
@@ -243,6 +244,7 @@ def ler_rosbag(caminho, storage_id):
         "/odom": [],
     }
 
+    poses_nativas = {t: [] for t in ("/ekf/pose_at_update", "/rbpf/pose_at_update", "/feedback/robot_position")}
     transformacoes = []
     mapas = []
     mapa_final = None
@@ -281,6 +283,14 @@ def ler_rosbag(caminho, storage_id):
                     msg.pose.pose.orientation
                 ),
             })
+
+        elif topico in poses_nativas:
+            tempo = timestamp_ros(msg.header.stamp)
+            frames.setdefault(topico, set()).add(msg.header.frame_id)
+            if tempo > 0 and msg.header.frame_id.lstrip("/") == "map":
+                poses_nativas[topico].append({"tempo_s": tempo,
+                    "x": msg.pose.position.x, "y": msg.pose.position.y,
+                    "theta": quaternion_yaw(msg.pose.orientation)})
 
         elif topico in ("/tf", "/tf_static"):
 
@@ -420,6 +430,7 @@ def ler_rosbag(caminho, storage_id):
     return {
         "referencia": referencia,
         "odom": odom,
+        "poses_nativas": {k: preparar_dataframe(v, ["tempo_s", "x", "y", "theta"]) for k,v in poses_nativas.items()},
         "tf": tf,
         "mapas": mapas,
         "mapa_final": mapa_final,
@@ -484,6 +495,9 @@ def carregar_eventos_experimentais(dados, manifest_path, modo, duracao, metodo):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if "versao_aquisicao" not in manifest:
         return dados["eventos"], None, info
+    if manifest["versao_aquisicao"] == "oficial_v1":
+        from tcc_slam_analysis.analise_protocolo_oficial import eventos_oficiais
+        return eventos_oficiais(dados, manifest_path, manifest, modo, duracao, metodo)
     if manifest["versao_aquisicao"] != VERSAO_AQUISICAO:
         raise RuntimeError("Versao de aquisicao do manifest nao reconhecida.")
     if manifest.get("estado_execucao") not in ("gravacao_concluida", "analisado"):
@@ -559,6 +573,9 @@ def identificar_intervalo_experimental(eventos, clocks, modo, duracao,
     (rota fixa); a cobertura de pose usa a tolerancia de interpolacao de
     0,50 s ja existente. A ausencia de cobertura nao pode virar sucesso.
     """
+    if manifest and manifest.get("versao_aquisicao") == "oficial_v1":
+        from tcc_slam_analysis.analise_protocolo_oficial import intervalo_oficial
+        return intervalo_oficial(manifest, clocks, referencia, odom)
     if eventos.empty:
         raise RuntimeError("Não foram encontrados eventos da exploração.")
     primeiros = eventos[eventos["event"] == "GOAL_SENT"]
@@ -1454,7 +1471,7 @@ def gerar_relatorio_visual(pasta, resultados, tabela_odom, tabela_slam,
 
     # 4. RPE translacional entre janelas temporais
     janelas = [1, 5, 10]
-    odom_rpe = [resultados.get(f"odom_RPE_{j}s_translacao_m_RMSE", float("nan")) for j in janelas]
+    odom_rpe = [resultados.get(f"odom_pareada_RPE_{j}s_translacao_m_RMSE", resultados.get(f"odom_RPE_{j}s_translacao_m_RMSE", float("nan"))) for j in janelas]
     slam_rpe = [resultados.get(f"slam_RPE_{j}s_translacao_m_RMSE", float("nan")) for j in janelas]
     fig, ax = plt.subplots(figsize=(8, 4))
     xx = np.arange(len(janelas))
@@ -1568,7 +1585,7 @@ def gerar_relatorio_visual(pasta, resultados, tabela_odom, tabela_slam,
         for arquivo, titulo, nota in figuras
     )
     notas = (
-        "A estimativa SLAM é reconstruída de map→odom→base_link. "
+        ("A estimativa SLAM usa a pose nativa publicada por cada método; TF é diagnóstico separado. " if resultados.get("slam_fonte_pose") else "A estimativa SLAM é reconstruída de map→odom→base_link. ") +
         "As trajetórias são comparadas após alinhamento inicial SE(2). "
         "O mapa final provém da mensagem /map e pode diferir da aparência do RViz2 "
         "se o RViz2 estiver exibindo outro Fixed Frame, camadas ou marcadores. "
@@ -1741,10 +1758,18 @@ def main():
     # ANÁLISE DA ODOMETRIA
     # --------------------------------------------------------
 
+    oficial = bool(manifest_intervalo and manifest_intervalo.get("versao_aquisicao") == "oficial_v1")
+    if oficial:
+        from tcc_slam_analysis.analise_protocolo_oficial import grade_oficial
+        grade = grade_oficial(inicio, fim)
+        referencia_grade = interpolar_pose(referencia, grade).dropna()
+    else:
+        referencia_grade = referencia
+
     print("\nAnalisando odometria...")
 
     tabela_odom = alinhar_trajetorias(
-        referencia,
+        referencia_grade,
         odom,
         inicio,
         fim,
@@ -1796,21 +1821,53 @@ def main():
 
     print(f"\nReconstruindo trajetória SLAM ({args.metodo})...")
 
-    slam = reconstruir_slam(
-        dados["tf"]
-    )
+    if oficial:
+        from tcc_slam_analysis.analise_protocolo_oficial import TOPICOS_POSE, qualidade_grade
+        topico = TOPICOS_POSE[args.metodo]
+        slam = dados["poses_nativas"][topico]
+        resultados["slam_fonte_pose"] = topico
+        resultados.update(qualidade_grade(tabela_odom, grade, inicio, fim, "odom"))
+        # TF e pose nativa sao indicadores diferentes. TF e diagnostico da
+        # localizacao usada por Nav2; todos os wrappers adiantam map->odom 0,1 s.
+        tf = dados["tf"].copy()
+        mask = (tf["pai"] == "map") & (tf["filho"] == "odom")
+        tf.loc[mask, "tempo_s"] -= 0.1
+        slam_tf = reconstruir_slam(tf)
+        tabela_tf = alinhar_trajetorias(referencia_grade, slam_tf, inicio, fim,
+                                       alinhamento=args.alinhamento)
+        resultados.update(qualidade_grade(tabela_tf, grade, inicio, fim, "slam_tf"))
+        resultados.update(calcular_metricas_trajetoria(tabela_tf, "slam_tf"))
+        if not tabela_tf.empty:
+            tabela_tf.to_csv(pasta_resultados / "trajetoria_slam_tf.csv", index=False)
+        reference_paired = referencia_grade[referencia_grade["tempo_s"].isin(tabela_odom["tempo_s"])]
+    else:
+        slam = reconstruir_slam(dados["tf"])
+        reference_paired = referencia_grade
 
     tabela_slam = pd.DataFrame()
 
     if not slam.empty:
 
         tabela_slam = alinhar_trajetorias(
-            referencia,
+            reference_paired,
             slam,
             inicio,
             fim,
             alinhamento=args.alinhamento,
         )
+
+    if oficial:
+        resultados.update(qualidade_grade(tabela_slam, grade, inicio, fim, "slam"))
+        if not tabela_slam.empty:
+            ref_pair = reference_paired[reference_paired["tempo_s"].isin(tabela_slam["tempo_s"])]
+            odom_pair = alinhar_trajetorias(ref_pair, odom, inicio, fim, alinhamento=args.alinhamento)
+            resultados.update(calcular_metricas_trajetoria(odom_pair, "odom_pareada"))
+            odom_pair.to_csv(pasta_resultados / "trajetoria_odom_pareada.csv", index=False)
+            t0 = float(tabela_slam["tempo_s"].iloc[0])
+            ref0 = tuple(ref_pair.iloc[0][["x","y","theta"]])
+            est0 = tuple(interpolar_pose(slam,[t0]).iloc[0][["x","y","theta"]])
+            tr = compor_poses(ref0, inversa_pose(est0))
+            dados["alinhamento_geometria_oficial"] = ((tr[0],tr[1],0.,tr[2]),t0)
 
     if not tabela_slam.empty:
 
@@ -1978,6 +2035,10 @@ def main():
               "buscando a última grade do intervalo válido...")
         imagem_mapa = recuperar_mapa_final_no_intervalo(
             bag, args.storage_id, inicio, fim)
+    if oficial:
+        resultados["mapa_final_stamp_s"] = imagem_mapa["tempo_s"] if imagem_mapa is not None else np.nan
+        resultados["mapa_idade_final_s"] = fim-imagem_mapa["tempo_s"] if imagem_mapa is not None else np.nan
+        pd.DataFrame([resultados]).to_csv(saida_metricas, index=False)
     if imagem_mapa is None:
         print("AVISO: nenhuma grade /map disponível até o fim do experimento.")
         # Não mantenha uma figura inválida gerada por análise anterior.

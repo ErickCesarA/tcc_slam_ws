@@ -28,6 +28,7 @@ from launch.substitutions import (
 )
 
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 from ament_index_python.packages import (
@@ -217,7 +218,7 @@ def generate_launch_description():
         output="screen",
         parameters=[{
             "use_sim_time": use_sim_time,
-            "autostart": True,
+            "autostart": ParameterValue(LaunchConfiguration("autostart_nav2"), value_type=bool),
             "bond_timeout": 15.0,
             "node_names": [
                 "controller_server",
@@ -419,6 +420,7 @@ def generate_launch_description():
         DeclareLaunchArgument("uncertainty_seed", default_value="-1"),
         DeclareLaunchArgument("graph_output_directory", default_value=""),
         DeclareLaunchArgument("headless", default_value="false", choices=["true", "false"]),
+        DeclareLaunchArgument("autostart_nav2", default_value="true", choices=["true", "false"]),
 
         bootstrap_handler,
 

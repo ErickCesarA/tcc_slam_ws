@@ -23,8 +23,10 @@ python3 executar_bateria_oficial.py --modo oficial --planejar
 Após revisão e commit limpo, rode o piloto:
 
 ```bash
-python3 executar_bateria_oficial.py --modo piloto --bateria bags
+python3 executar_bateria_oficial.py --modo piloto --bateria bags_validacao
 ```
+
+Após o piloto, execute `python3 analisar_bateria_oficial.py --bateria bags_validacao` e `python3 comparar_bateria_oficial.py --bateria bags_validacao`; confira [docs/ANALISE_BATERIA_OFICIAL.md](docs/ANALISE_BATERIA_OFICIAL.md).
 
 Os resultados ficam em `baterias_tcc/` (ignorado pelo Git). Os scripts
 legados continuam disponíveis para inspeção; não devem ser utilizados na

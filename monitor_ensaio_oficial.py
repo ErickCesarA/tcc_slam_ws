@@ -7,6 +7,7 @@ import argparse
 import json
 import math
 import os
+import re
 from pathlib import Path
 import signal
 import subprocess
@@ -16,11 +17,12 @@ import rclpy
 from rclpy.qos import qos_profile_sensor_data
 from nav_msgs.msg import Odometry, OccupancyGrid
 from sensor_msgs.msg import LaserScan, Imu
-from lifecycle_msgs.srv import GetState
+from lifecycle_msgs.srv import GetState, ChangeState
 from lifecycle_msgs.msg import State
 from action_msgs.srv import CancelGoal
 from rclpy.action import ActionClient
 from nav2_msgs.action import ComputePathToPose
+from nav2_msgs.srv import ManageLifecycleNodes
 from executar_experimento import (MonitorExperimento, verificar_perfil_sensorial,
                                   verificar_seed_slam)
 from protocolo_oficial import CORE, DIAGNOSTICS, NODES, atomic, read, startup_classification
@@ -31,8 +33,8 @@ NAV_ACTIVE = ("controller_server", "smoother_server", "planner_server",
               "route_server", "behavior_server", "velocity_smoother",
               "collision_monitor", "bt_navigator", "waypoint_follower")
 STARTUP_MAX = 550.0
-NAV_MANAGER_MAX = 25.0  # apos a prontidao pre-Nav2
-NAV_ACTIVATION_MAX = 90.0  # limite de seguranca real, nao experimental
+NAV_MANAGER_MAX = 45.0  # apos a prontidao pre-Nav2
+NAV_ACTIVATION_MAX = 150.0  # limite de seguranca real, nao experimental
 NAV_MANAGER = "lifecycle_manager_navigation"
 CONTROLLER_START_MAX = 35.0
 
@@ -70,6 +72,12 @@ class Monitor(MonitorExperimento):
                                  QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.plan_client=ActionClient(self,ComputePathToPose,"/compute_path_to_pose")
         self.state_clients={name:self.create_client(GetState,f"/{name}/get_state") for name in NAV_ACTIVE}
+        self.change_clients={name:self.create_client(ChangeState,f"/{name}/change_state") for name in NAV_ACTIVE}
+        self.startup_client=self.create_client(ManageLifecycleNodes,f"/{NAV_MANAGER}/manage_nodes")
+        self.nav_startup_future=None
+        self.nav_discovered_since=None
+        self.costmap_readiness={}
+
 
     def touch(self, topic, msg):
         if msg.header.stamp.sec or msg.header.stamp.nanosec:
@@ -159,6 +167,70 @@ class Monitor(MonitorExperimento):
             raise TrialFailure("infraestrutura","Retrocesso no /clock")
         if self.erro_eventos:
             raise TrialFailure("inconclusivo",self.erro_eventos)
+
+    def request_nav_startup(self):
+        """Apenas uma transicao, depois da descoberta estavel dos servicos."""
+        if self.nav_startup_future is not None:
+            if not self.nav_startup_future.done():return False
+            try:ok=bool(self.nav_startup_future.result().success)
+            except Exception as ex:
+                raise TrialFailure("infraestrutura",f"Resposta do startup Nav2: {ex}") from ex
+            if not ok:raise TrialFailure("infraestrutura","Lifecycle manager rejeitou STARTUP")
+            return True
+        ready=(self.startup_client.service_is_ready() and
+               all(c.service_is_ready() for c in (*self.state_clients.values(),*self.change_clients.values())))
+        if not ready:
+            self.nav_discovered_since=None
+            return False
+        now=time.monotonic()
+        if self.nav_discovered_since is None:
+            self.nav_discovered_since=now
+            return False
+        if now-self.nav_discovered_since<2.:return False
+        request=ManageLifecycleNodes.Request()
+        request.command=ManageLifecycleNodes.Request.STARTUP
+        self.nav_startup_future=self.startup_client.call_async(request)
+        atomic(self.directory/"nav_startup_request.json",{"command":"STARTUP","sim_s":self.tempo_simulado})
+        return False
+
+    def await_costmaps(self):
+        """Checagem temporaria antes da movimentacao; nao exige mapa livre."""
+        topics=("/global_costmap/costmap","/local_costmap/costmap")
+        def on_costmap(msg,topic):
+            stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
+            if msg.info.width<=0 or msg.info.height<=0 or len(msg.data)!=msg.info.width*msg.info.height:return
+            old=self.costmap_readiness.get(topic,{})
+            count=old.get("samples",0)+(stamp>old.get("stamp_s",-1))
+            self.costmap_readiness[topic]={"stamp_s":stamp,"samples":count,"wall":time.monotonic()}
+        subs=[self.create_subscription(OccupancyGrid,t,lambda msg,t=t:on_costmap(msg,t),qos_profile_sensor_data) for t in topics]
+        deadline=time.monotonic()+30.
+        try:
+            while time.monotonic()<deadline:
+                self.step("pre_motion_costmaps")
+                now=time.monotonic();sim=self.tempo_simulado
+                if sim is not None and all(
+                    (d:=self.costmap_readiness.get(t,{})).get("samples",0)>=2 and
+                    0<=sim-d["stamp_s"]<=3. and now-d["wall"]<=5. for t in topics):
+                    atomic(self.directory/"costmaps_pre_motion.json",{"status":"ok","topics":self.costmap_readiness})
+                    return
+                if not self.fresh() or self.nav_launch_failure():
+                    raise TrialFailure("infraestrutura","Clock/sensores/Nav2 indisponiveis antes dos costmaps")
+            atomic(self.directory/"costmaps_pre_motion.json",{"status":"failed","topics":self.costmap_readiness})
+            raise TrialFailure("infraestrutura","Prontidao dos costmaps comuns nao confirmada")
+        finally:
+            for sub in subs:self.destroy_subscription(sub)
+
+    def method_process_failure(self):
+        """Ausencia no grafo DDS, sozinha, nao prova crash do metodo."""
+        try:lines=(self.directory/"launch.log").read_text(errors="replace").splitlines()
+        except OSError:return None
+        patterns={"ekf":("mrpt_ekf_slam_2d","ekf_map_builder","landmark_detector"),
+                  "graph":("mrpt_graphslam_2d","mrpt_graphslam_2d_node"),
+                  "rbpf":("mrpt_rbpf_slam",)}[self.trial["metodo"]]
+        for line in lines:
+            if "process has died" in line and any(re.search(r"\["+re.escape(n)+r"-\d+\]",line) for n in patterns):
+                return line.strip()
+        return None
 
     def nav_ready(self, phase='pre_nav'):
         self.nav_actions_ready=bool(self.nav_disponivel() and self.plan_client.server_is_ready())
@@ -300,9 +372,9 @@ def execute(config):
             failure=node.nav_launch_failure()
             if failure:
                 raise TrialFailure("infraestrutura","Falha fatal de inicializacao Nav2: "+failure)
-            if node.nav_ready():break
+            if node.request_nav_startup() and node.nav_ready():break
             if elapsed>=NAV_ACTIVATION_MAX:
-                raise TrialFailure("inconclusivo",f"Nav2 nao ativo dentro do limite real; estados={node.nav_states}, actions={node.nav_actions_ready}, cmd_vel={node.nav_velocity_chain}")
+                raise TrialFailure("infraestrutura",f"Prontidao comum Nav2 nao confirmada antes da movimentacao; estados={node.nav_states}, actions={node.nav_actions_ready}, cmd_vel={node.nav_velocity_chain}")
         else:
             gate=node.gate()
             raise TrialFailure(*(gate or ("inconclusivo","Limite real de inicializacao; origem nao confirmada")))
@@ -339,6 +411,7 @@ def execute(config):
                 raise TrialFailure("infraestrutura","Assinaturas essenciais do recorder nao confirmadas")
         if not node.fresh():
             raise TrialFailure("infraestrutura","Sensores/clock ausentes na liberacao")
+        node.await_costmaps()
         phase="motion"; motion_start=node.tempo_simulado
         exe="fixed_route" if trial["movimentacao"]=="rota_fixa" else "frontier_explorer"
         cmd=["ros2","run","tcc_slam_exploration",exe,"--ros-args","-p","use_sim_time:=true",
@@ -358,14 +431,23 @@ def execute(config):
             if not set(NODES[trial["metodo"]])<=set(names):
                 method_missing_since=method_missing_since or time.monotonic()
                 if time.monotonic()-method_missing_since>=3.:
-                    raise TrialFailure("falha_funcional","No do metodo SLAM desapareceu com infraestrutura sensorial ativa")
+                    failure=node.method_process_failure()
+                    if failure:
+                        raise TrialFailure("falha_funcional","Componente do metodo encerrou durante a movimentacao: "+failure)
+                    if time.monotonic()-method_missing_since>=8.:
+                        raise TrialFailure("inconclusivo","Componente ausente no grafo DDS, sem prova de encerramento do processo")
             else: method_missing_since=None
             if node.event_terminal and trial["movimentacao"]=="rota_fixa":
                 t=float(node.event_terminal["timestamp"]);kind=node.event_terminal["event"]
                 if node.event_start is None:
                     raise TrialFailure("inconclusivo",f"{kind} sem ROUTE_STARTED; origem nao demonstrada")
+                reason=node.event_terminal.get("reason",kind)
+                if kind=="ROUTE_FAILED" and "costmap timed out waiting for update" in str(reason).lower():
+                    # Falha no custo de navegacao: nao ha evidencia suficiente
+                    # para atribui-la ao estimador ou ao ambiente comum.
+                    raise TrialFailure("inconclusivo","Causa de timeout do costmap nao isolada: "+str(reason))
                 outcome.update(classificacao="concluido" if kind=="ROUTE_COMPLETED" else "falha_operacional",
-                    motivo=node.event_terminal.get("reason",kind),fim_previsto_simulado_s=t)
+                    motivo=reason,fim_previsto_simulado_s=t)
                 break
             if node.event_start is None and time.monotonic()>=deadline_start:
                 raise TrialFailure("inconclusivo","Controlador nao enviou evento inicial; causa indeterminada")
@@ -412,6 +494,15 @@ def execute(config):
                                rota_concluida=(node.event_terminal or {}).get("event")=="ROUTE_COMPLETED" if trial["movimentacao"]=="rota_fixa" else None)
                 if start is None or end is None or end<=start:
                     outcome.update(classificacao="inconclusivo",motivo="Intervalo observado invalido")
+            # Tambem preservar a janela observada de resultados inconclusivos,
+            # sem converte-los em aquisicoes aceitas.
+            if outcome.get("inicio_simulado_s") is None and node.event_start is not None:
+                observed=node.tempo_simulado
+                terminal=(node.event_terminal or {}).get("timestamp")
+                outcome.update(inicio_simulado_s=node.event_start,inicio_evento_tipo=node.event_start_kind,
+                               fim_previsto_simulado_s=terminal if terminal is not None else observed,
+                               fim_observado_simulado_s=observed,
+                               inicio_exploracao_s=node.event_start,primeiro_goal_s=node.first_goal)
             outcome["status_sensorial_final"]=node.status_incertezas
             outcome["eventos_monitor_quantidade"]=len(node.eventos_monitor)
             outcome["infra_fresh_final"]=node.fresh()

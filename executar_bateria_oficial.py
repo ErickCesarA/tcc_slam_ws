@@ -16,7 +16,8 @@ import sys
 import time
 import uuid
 from protocolo_oficial import (VERSION, COMMON, DIAGNOSTICS, make_plan, atomic, read,
-                               digest, sha, accepted_valid, accepted_category, retryable)
+                               digest, sha, accepted_valid, accepted_category, retryable,
+                               execution_dirs, execution_directory)
 
 WS=Path(__file__).resolve().parent
 ROOT=WS/"baterias_tcc"
@@ -89,7 +90,7 @@ def scrub(token):
             try:os.kill(pid,sig)
             except ProcessLookupError:pass
         time.sleep(1)
-    if token_pids(token):raise PausaBateria("Processos da tentativa ainda ativos. Bateria pausada.")
+    if token_pids(token):raise PausaBateria("Processos da execucao ainda ativos. Bateria pausada.")
 
 def launch(args,env,log):
     with log.open("wb") as f:
@@ -152,7 +153,7 @@ def manifest_for(trial,fp,provenance,idx,token):
             "perfil_sensores":"adverso" if trial["incertezas"]=="sim" else "nominal",
             "incertezas":trial["incertezas"]=="sim","seed_incertezas":trial["seed"] if trial["incertezas"]=="sim" else None,
             "seed_experimental":trial["seed"],"experimento_nominal":trial["id_nominal"] if trial["incertezas"]=="sim" else None,
-            "plano_experimento":trial,"fingerprint_sha256":fp,"tentativa":idx,"run_token":token,
+            "plano_experimento":trial,"fingerprint_sha256":fp,"execucao":idx,"repeticao":trial["repeticao"],"run_token":token,
             "estado_execucao":"iniciado","versao_protocolo":VERSION,"versao_aquisicao":"oficial_v1",
             **provenance["proveniencia"]}
 
@@ -183,7 +184,7 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
             sim=launch(["ros2","launch","tcc_slam_bringup","navigation.launch.py",
                         f"map:={trial['mapa']}",f"slam_method:={trial['metodo']}",
                         f"incertezas:={trial['incertezas']}",f"uncertainty_seed:={trial['seed']}",
-                        f"headless:={str(not args.gui).lower()}",f"graph_output_directory:={d/'graph_output'}"],env,d/"launch.log")
+                        f"headless:={str(not args.gui).lower()}","autostart_nav2:=false",f"graph_output_directory:={d/'graph_output'}"],env,d/"launch.log")
             exit_since=None; last_progress=0.
             with (d/"recursos.csv").open("w",newline="") as resources:
                 writer=csv.writer(resources);writer.writerow(["wall_s","sim_s","pid","pid_start_ticks","processo","cpu_s_acumulados","rss_MiB","comando"])
@@ -247,25 +248,26 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
                 for item in audit["bag_files"]:item["sha256"]=sha(bag/item["name"])
                 man.update(status_validacao_aquisicao="validado",estado_execucao="gravacao_concluida",registro_pre_bootstrap=True,
                            eventos_monitor_sha256=sha(d/"eventos_monitor.json"))
-            else:man.update(classificacao=audit["category"],motivo_encerramento=audit["reason"])
+            else:
+                man.update(classificacao=audit["category"],motivo_encerramento=audit["reason"])
+                if audit["category"]=="erro_auditoria":
+                    pause="Erro no auditor: gravacao preservada; corrija e reaudite antes de executar novas simulacoes."
+
         except KeyboardInterrupt:
             man.update(classificacao="interrompido",motivo_encerramento="Interrompido durante auditoria");pause="Interrompido pelo usuario"
         except Exception as ex:
-            man.update(classificacao="inconclusivo",motivo_encerramento=f"Auditoria nao finalizada: {ex}")
-    if man.get("status_validacao_aquisicao")!="validado":man.update(status_validacao_aquisicao="nao_validado",estado_execucao="tentativa_nao_validada")
+            man.update(classificacao="erro_auditoria",motivo_encerramento=f"Auditoria nao finalizada: {ex}");pause="Auditoria nao finalizada; gravacao preservada"
+    if man.get("status_validacao_aquisicao")!="validado":man.update(status_validacao_aquisicao="nao_validado",estado_execucao="execucao_nao_validada")
     atomic(d/"manifest.json",man)
     atomic(attempt/"recibo.json",{"classificacao":man["classificacao"],"motivo":man["motivo_encerramento"],"validado":man["status_validacao_aquisicao"]=="validado"})
     return man,pause
-
-def attempt_dirs(camp,trial):
-    return sorted((camp/"tentativas"/str(trial["id"])).glob("[0-9][0-9][0-9]"))
 
 def recover(camp,trial,fp):
     dest=camp/"bags"/trial["pasta"]
     if dest.exists():
         if not verified_bag(dest,trial,fp):raise PausaBateria(f"Bag aceita divergente/corrompida: {dest}")
         return read(dest/"manifest.json")["classificacao"]
-    dirs=attempt_dirs(camp,trial)
+    dirs=execution_dirs(camp,trial)
     if not dirs:return None
     for attempt in dirs:
         d=attempt/"ensaio"
@@ -274,17 +276,17 @@ def recover(camp,trial,fp):
             return read(dest/"manifest.json")["classificacao"]
     last=dirs[-1]
     token=read(last/"token.json",{}).get("token")
-    if token and token_pids(token):raise PausaBateria(f"Tentativa anterior ainda ativa: {last}. Encerre antes de retomar.")
+    if token and token_pids(token):raise PausaBateria(f"Execucao anterior ainda ativa: {last}. Encerre antes de retomar.")
     return read(last/"recibo.json",{}).get("classificacao","inconclusivo")
 
 def summary(camp,plan):
     rows=[]
     for t in plan:
-        dest=camp/"bags"/t["pasta"];attempts=attempt_dirs(camp,t)
+        dest=camp/"bags"/t["pasta"];executions=execution_dirs(camp,t)
         if dest.exists():status=read(dest/"manifest.json")["classificacao"]
-        elif attempts:status=read(attempts[-1]/"recibo.json",{}).get("classificacao","inconclusivo")
+        elif executions:status=read(executions[-1]/"recibo.json",{}).get("classificacao","inconclusivo")
         else:status="pendente"
-        rows.append({**t,"status":status,"tentativas":len(attempts),"validado":dest.exists()})
+        rows.append({**t,"status":status,"execucoes":len(executions),"validado":dest.exists()})
     from collections import Counter
     counts=dict(Counter(r["status"] for r in rows))
     atomic(camp/"resumo.json",{"total_planejado":len(plan),"total_validado":sum(r["validado"] for r in rows),"contagens":counts,"experimentos":rows})
@@ -305,9 +307,50 @@ def pilot_check(args,fp):
     pilot=ROOT/args.piloto_aprovado;meta=read(pilot/"bateria.json",{})
     if meta.get("modo")!="piloto" or meta.get("fingerprint_sha256")!=fp:
         raise PausaBateria("Piloto deve ter o mesmo codigo, ambiente e configuracao.")
-    for trial in make_plan("piloto"):
+    plan=make_plan("piloto")
+    if read(pilot/"plano.json")!=plan or meta.get("plano_sha256")!=digest(plan):
+        raise PausaBateria("Plano piloto divergente.")
+    last=read(pilot/"ultima_analise.json",{}) or {}
+    rid=last.get("id_analise")
+    if not rid or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}",rid):
+        raise PausaBateria("Analise do piloto ausente.")
+    analysis=pilot/"analises"/rid
+    am=read(analysis/"analise_manifest.json",{}) or {}
+    if (am.get("fingerprint_aquisicao")!=fp or am.get("plano_sha256")!=digest(plan)
+        or am.get("git_head_analise")!=cmd(["git","rev-parse","HEAD"])):
+        raise PausaBateria("Analise do piloto divergente da aquisicao ou versao atual.")
+    expected_code={"analisar_bateria_oficial.py","comparar_bateria_oficial.py","validar_incertezas.py",
+       *("src/tcc_slam_analysis/tcc_slam_analysis/"+x for x in ("analisar_experimento.py","analise_protocolo_oficial.py","integrar_geometria_tcc.py","avaliacao_geometrica_tcc.py"))}
+    hashes=am.get("sha256_codigo_analise",{})
+    if set(hashes)!=expected_code or any(sha(WS/k)!=v for k,v in hashes.items()):
+        raise PausaBateria("Codigo de analise mudou apos o piloto.")
+    csvpath=analysis/"resumo_analise.csv"
+    if not csvpath.is_file() or sha(csvpath)!=last.get("resumo_sha256"):
+        raise PausaBateria("Resumo da analise ausente ou divergente.")
+    comparison=analysis/"comparacoes"
+    cm=read(comparison/"comparacao_manifest.json",{}) or {}
+    report=comparison/"relatorio_comparativo.html"
+    if (cm.get("resumo_sha256")!=last.get("resumo_sha256")
+        or cm.get("comparador_sha256")!=sha(WS/"comparar_bateria_oficial.py")
+        or not report.is_file() or cm.get("relatorio_sha256")!=sha(report)):
+        raise PausaBateria("Execute e revise a comparacao do piloto antes da coleta oficial.")
+    with csvpath.open(newline="") as f:
+        rows=list(csv.DictReader(f))
+    if len(rows)!=len(plan) or {r["id"] for r in rows}!={str(t["id"]) for t in plan}:
+        raise PausaBateria("Analise do piloto incompleta.")
+    byid={r["id"]:r for r in rows}
+    for trial in plan:
         d=pilot/"bags"/trial["pasta"]
         if not verified_bag(d,trial,fp):raise PausaBateria(f"Piloto sem bag valida: {trial['id']}")
+        row=byid[str(trial["id"])]
+        if row.get("manifest_sha256")!=sha(d/"manifest.json") or row.get("aquisicao_validada")!="True":
+            raise PausaBateria(f"Analise nao verificou a bag {trial['id']}")
+        if row.get("validacao_sensorial_status")!="ok" or row.get("analise_status") not in ("ok","falha_registrada"):
+            raise PausaBateria(f"Revise os controles da analise do piloto: {trial['id']}")
+        if row.get("classificacao")!=read(d/"manifest.json")["classificacao"]:
+            raise PausaBateria(f"Classificacao divergente: {trial['id']}")
+        if row.get("classificacao")=="concluido" and row.get("apto_metricas_completas")!="True":
+            raise PausaBateria(f"Metricas de ensaio concluido incompletas: {trial['id']}")
         obs=read(d/"manifest.json")["observacao"]
         if obs.get("inicio_evento_tipo") not in ("EXPLORATION_STARTED","ROUTE_STARTED"):
             raise PausaBateria(f"Piloto nao demonstrou movimentacao: {trial['id']}")
@@ -323,7 +366,7 @@ def run(args,plan):
         camp=ROOT/args.bateria
         meta={"modo":args.modo,"version":VERSION,"fingerprint_sha256":fp,"proveniencia":provenance,
               "plano_sha256":digest(plan),"tag":args.tag,"piloto_aprovado":args.piloto_aprovado,
-              "max_tentativas":args.max_tentativas}
+              "max_execucoes":args.max_execucoes}
         if camp.exists():
             if read(camp/"bateria.json")!=meta or read(camp/"plano.json")!=plan:
                 raise PausaBateria("Bateria existente com configuracao diferente; nao sera alterada.")
@@ -336,14 +379,15 @@ def run(args,plan):
         graph_empty(env)
         for trial in plan:
             status=recover(camp,trial,fp)
+            if status=="erro_auditoria":raise PausaBateria(f"Auditoria pendente na execucao {trial['id']}; preserve e reaudite antes de prosseguir.")
             if accepted_category(status) or (status and not retryable(status)):continue
-            while len(attempt_dirs(camp,trial))<args.max_tentativas+args.tentativas_extras:
+            while len(execution_dirs(camp,trial))<args.max_execucoes+args.execucoes_extras:
                 if available_space()<args.min_livre_gb:raise PausaBateria("Espaco livre insuficiente; preserve as bags antes de retomar.")
                 if digest(fingerprint(args))!=fp:raise PausaBateria("Codigo/ambiente mudou durante a bateria.")
                 graph_empty(env)
-                idx=len(attempt_dirs(camp,trial))+1
-                attempt=camp/"tentativas"/str(trial["id"])/f"{idx:03d}"
-                print(f"[{trial['ordem']}/{len(plan)}] {trial['pasta']} {trial['incertezas']} tentativa {idx}",flush=True)
+                idx=len(execution_dirs(camp,trial))+1
+                attempt=execution_directory(camp,trial,idx)
+                print(f"[{trial['ordem']}/{len(plan)}] {trial['pasta']} {trial['incertezas']} execucao {idx}",flush=True)
                 man,pause=acquire(args,trial,fp,provenance,attempt,idx,env)
                 # Do not promote if the provenance changes between start and finish.
                 if man.get("status_validacao_aquisicao")=="validado":
@@ -371,14 +415,14 @@ def main():
     p.add_argument("--gui",action="store_true",help="Executa todos os ensaios com GUI, em vez de headless")
     p.add_argument("--tag")
     p.add_argument("--piloto-aprovado",type=name)
-    p.add_argument("--max-tentativas",type=int,default=2)
-    p.add_argument("--tentativas-extras",type=int,default=0,help="Aumenta o teto apenas para pendentes ou tentativas de infraestrutura/interrompidas; nao repete falhas do metodo")
+    p.add_argument("--max-execucoes",type=int,default=2)
+    p.add_argument("--execucoes-extras",type=int,default=0,help="Aumenta o teto apenas para pendentes ou execucoes de infraestrutura/interrompidas; nao repete falhas do metodo")
     p.add_argument("--timeout-real",type=int,default=3600)
     p.add_argument("--min-livre-gb",type=float,default=8)
     a=p.parse_args();plan=make_plan(a.modo)
     if a.planejar:print(json.dumps(plan,ensure_ascii=False,indent=2));return 0
     if not a.bateria:p.error("--bateria obrigatorio")
-    if not 0<=a.domain<=101 or a.max_tentativas<1 or a.tentativas_extras<0 or a.timeout_real<600 or a.min_livre_gb<1:p.error("Limites invalidos")
+    if not 0<=a.domain<=101 or a.max_execucoes<1 or a.execucoes_extras<0 or a.max_execucoes+a.execucoes_extras>999 or a.timeout_real<600 or a.min_livre_gb<1:p.error("Limites invalidos")
     try:return run(a,plan)
     except (PausaBateria,KeyboardInterrupt,OSError,RuntimeError,subprocess.SubprocessError) as e:
         print(f"Bateria pausada: {e}",file=sys.stderr);return 2

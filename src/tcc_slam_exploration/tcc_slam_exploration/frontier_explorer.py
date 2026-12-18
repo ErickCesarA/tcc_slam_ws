@@ -573,6 +573,14 @@ class FrontierExplorer(Node):
         if not self.event_started:
             if not self._event_ready():
                 return
+            # A janela nao deve consumir tempo aguardando mapa, TF ou actions.
+            # Nao exigir fronteira valida: a ausencia de fronteiras e um resultado.
+            if (self.map_data is None or self.grid is None or not np.any(self.grid >= 0)
+                    or not self.nav_client.server_is_ready()
+                    or (self.use_path_validation and not self.plan_client.server_is_ready())
+                    or self.robot_position() is None):
+                self.notice('pre_start', 'Aguardando mapa, TF e actions antes de EXPLORATION_STARTED.')
+                return
             self.event_started = True
             self._publish_start()
         if self.state == 'NAVIGATING':

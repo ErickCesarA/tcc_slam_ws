@@ -9,7 +9,7 @@ bt_navigator:
     odom_topic: /odom
     bt_loop_duration: 10
     default_server_timeout: 200
-    wait_for_service_timeout: 10000
+    wait_for_service_timeout: 20000
     navigators:
     - navigate_to_pose
     - navigate_through_poses
@@ -22,7 +22,7 @@ controller_server:
     use_sim_time: true
     enable_stamped_cmd_vel: false
     controller_frequency: 20.0
-    costmap_update_timeout: 1.0
+    costmap_update_timeout: 2.0
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.001
     min_theta_velocity_threshold: 0.001
@@ -118,6 +118,7 @@ planner_server:
   ros__parameters:
     use_sim_time: true
     expected_planner_frequency: 5.0
+    costmap_update_timeout: 2.0
     planner_plugins:
     - GridBased
     GridBased:

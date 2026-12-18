@@ -50,11 +50,17 @@ def extrair_mapa_id(experimento: Path, manifest: dict) -> int:
     return int(dado)
 
 
+def localizar_bateria(exp: Path):
+    for parent in exp.parents:
+        if (parent/'bateria.json').is_file() and parent.parent.name=='baterias_tcc':
+            if not exp.is_relative_to(parent/'bags'):
+                raise ValueError('Rosbag oficial fora das bags aceitas.')
+            return parent
+    raise ValueError('Bateria oficial nao identificada.')
+
 def localizar_sdf(bag: Path):
     exp = bag.parent.parent
     # bag = .../bags/<experimento>/dados/ground_truth
-    if exp.parent.name != 'bags':
-        raise ValueError(f'Rosbag fora de bags/<experimento>/dados/ground_truth: {bag}')
     manifest_path = exp / 'manifest.json'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8')) if manifest_path.exists() else {}
     mapa = extrair_mapa_id(exp, manifest)
@@ -62,6 +68,18 @@ def localizar_sdf(bag: Path):
     if snap.is_file():
         return snap, mapa, manifest, 'snapshot_gravacao', exp
     nome = 'tcc_world.sdf' if mapa == 1 else f'tcc_world_{mapa}.sdf'
+    if manifest.get('versao_aquisicao') == 'oficial_v1':
+        # Layout: WS/baterias_tcc/<bateria>/bags/<ensaio>/dados/ground_truth.
+        bateria_dir = localizar_bateria(exp)
+        bateria = json.loads((bateria_dir/'bateria.json').read_text())
+        expected = bateria['proveniencia']['worlds'][nome]
+        ws = bateria_dir.parent.parent
+        source = ws/'src/tcc_slam_description/worlds'/nome
+        if not source.is_file() or hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+            raise ValueError('SDF atual nao corresponde ao mundo congelado da bateria.')
+        return source, mapa, manifest, 'sdf_hash_bateria_verificado', exp
+    if exp.parent.name != 'bags':
+        raise ValueError(f'Rosbag legada fora de bags/<experimento>/dados/ground_truth: {bag}')
     ws = exp.parent.parent
     installed = ws / 'install/tcc_slam_description/share/tcc_slam_description/worlds' / nome
     source = ws / 'src/tcc_slam_description/worlds' / nome
@@ -184,14 +202,24 @@ def integrar(bag, resultados, dados, inicio, fim):
         # Seleciona /map dentro da janela efetiva (não o último pacote pós-término).
         candidatos = [p for p in dados.get('mapas_recentes', [])
                       if inicio-2. <= float(p['tempo_s']) <= fim+2.]
-        grade = max(candidatos, key=lambda p: float(p['tempo_s'])) if candidatos else dados['mapa_final']
+        oficial = manifest.get('versao_aquisicao') == 'oficial_v1'
+        grade = dados['mapa_final'] if oficial else (max(candidatos, key=lambda p: float(p['tempo_s'])) if candidatos else dados['mapa_final'])
         if grade is None:
             raise ValueError('Nenhuma grade /map presente no rosbag.')
         if str(grade['frame_id']).strip('/') != 'map':
             raise ValueError('Frame de /map diferente de map; não será feita comparação com TF incorreto.')
-        if not (inicio - 2. <= float(grade['tempo_s']) <= fim + 2.):
+        if oficial and not (0. < float(grade['tempo_s']) <= fim):
+            raise ValueError('Mapa posterior ao fim ou sem timestamp.')
+        if not oficial and not (inicio - 2. <= float(grade['tempo_s']) <= fim + 2.):
             raise ValueError('Última grade /map fora do intervalo experimental (margem ±2s).')
-        transform, t = alinhar_usando_dados(dados, inicio)
+        if oficial:
+            if 'alinhamento_geometria_oficial' not in dados:
+                raise ValueError('Pose nativa e GT sem alinhamento em comum.')
+            transform, t = dados['alinhamento_geometria_oficial']
+            if t > inicio + .5:
+                raise ValueError('Alinhamento inicial tardio.')
+        else:
+            transform, t = alinhar_usando_dados(dados, inicio)
         g={'data':grade['data'], 'resolution':float(grade['resolucao']),
            'origin':(float(grade['origem_x']),float(grade['origem_y']),0.,float(grade.get('origem_theta',0.))),
            'frame':'map', 'time':float(grade['tempo_s'])}
@@ -199,10 +227,16 @@ def integrar(bag, resultados, dados, inicio, fim):
         proveniencia = manifest.get('hashes_configuracao_sha256', {})
         original_hash = manifest.get('mundo_sdf_sha256') or (
             proveniencia.get('mundo_sdf') if isinstance(proveniencia,dict) else None)
+        if oficial:
+            # O hash legado mundo_sdf registra sempre o mapa 1; o hash por mapa
+            # foi verificado no plano da bateria (inclusive mapas 2-4).
+            meta_bateria = json.loads((localizar_bateria(bag.parent.parent)/'bateria.json').read_text())
+            nome = 'tcc_world.sdf' if mapa_id == 1 else f'tcc_world_{mapa_id}.sdf'
+            original_hash = meta_bateria['proveniencia']['worlds'][nome]
         if original_hash and original_hash != hash_sdf:
             raise ValueError('SDF de referência não corresponde ao SHA-256 registrado no experimento.')
         data=avaliar(g, transform, sdf, resultados/'geometria',
-                     threshold=50, slice_z=.15, alinhamento_origem='primeiro_par_GT_TF',
+                     threshold=50, slice_z=.15, alinhamento_origem=('primeiro_par_GT_pose_nativa' if oficial else 'primeiro_par_GT_TF'),
                      t_calib=t, res_avaliacao=.05,
                      meta={'experimento_mapa':mapa_id,
                            'geometria_fonte_sdf':origem,

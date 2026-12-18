@@ -30,7 +30,7 @@ def freq(d):
 def audit(man,data,status,tf):
     p=man['perfil_sensorial_parametros']; sha=man['perfil_sensorial_sha256']; seed=man['seed_incertezas']
     checks={}; warnings=[]; report={"perfil_sha256":sha,"seed":seed,"verificacoes":checks,"avisos":warnings}
-    checks['status_perfil_seed']=bool(status and all(s.get('profile_sha256')==sha and s.get('seed')==seed and s.get('profile')==p for s in status))
+    checks['status_perfil_seed']=bool(status and all((man.get('versao_protocolo') not in ('bateria_oficial_v1','bateria_oficial_v2') or s.get('mode')=='adverso') and s.get('profile_sha256')==sha and s.get('seed')==seed and s.get('profile')==p for s in status))
     checks['status_final_disponivel']=bool(status)
     last=status[-1] if status else man.get('status_sensorial_final') or {}
     checks['status_sem_reset']=bool(status and all(all(s.get('count',{}).get(k,0)>=status[i-1].get('count',{}).get(k,0) for k in ('scan','imu','odom')) for i,s in enumerate(status) if i))
@@ -56,7 +56,7 @@ def audit(man,data,status,tf):
         valid=np.isfinite(raw)&(raw>=rmin)&(raw<a['range_max'])
         far=valid&(raw>=eff); n_far+=int(far.sum()); n_far_nan+=int(np.isnan(out[far]).sum())
         if not np.all(np.isnan(out[far])) or np.any(np.isfinite(out[valid]) & ((out[valid]<rmin-1e-6)|(out[valid]>eff+1e-6))): lidar_ok=False
-        if man.get('versao_protocolo')=='relay_sensorial_comum_v1' and not np.all(np.isnan(out[~valid])):
+        if man.get('versao_protocolo') in ('relay_sensorial_comum_v1','bateria_oficial_v1','bateria_oficial_v2') and not np.all(np.isnan(out[~valid])):
             lidar_ok=False
         safe=valid&(raw>=rmin+4*sigma)&(raw<eff-4*sigma)
         n_eligible+=int(safe.sum()); n_lost+=int(np.isnan(out[safe]).sum())
@@ -96,7 +96,7 @@ def audit(man,data,status,tf):
                            'erro_tf_posicao_m':info(errs),'erro_tf_yaw_rad':info(ang),'tf_duplicados':sum(len(v)-1 for v in tf.values()),
                            'escala_rodas_R_L':last.get('wheel_scale_R_L'),'eventos_slip':last.get('slip_events',[])})
     checks['odom_tf_coerentes']=bool(ts and len(ts)/len(total)>=.95 and max(errs)<=1e-6 and max(ang)<=1e-6)
-    if man.get('versao_protocolo')=='relay_sensorial_comum_v1':
+    if man.get('versao_protocolo') in ('relay_sensorial_comum_v1','bateria_oficial_v1','bateria_oficial_v2'):
         checks['odom_tf_sem_duplicatas']=all(len(v)==1 for v in tf.values())
     checks['odom_frames']=all(x['frames']==('odom','base_link') for k in ('/raw/odom','/odom') for x in data.get(k,{}).values())
     # Reconstrucao independente do incremento esperado com o estado sorteado.
@@ -175,12 +175,19 @@ def audit_nominal(man, data, status, tf):
 
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('numero',type=int); ap.add_argument('--workspace',type=Path,default=Path(__file__).resolve().parent); args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('numero',type=int,nargs='?'); ap.add_argument('--workspace',type=Path,default=Path(__file__).resolve().parent); ap.add_argument('--ensaio',type=Path); ap.add_argument('--saida',type=Path); args=ap.parse_args()
     import rosbag2_py
     from rclpy.serialization import deserialize_message
     from rosidl_runtime_py.utilities import get_message
-    ws=args.workspace.expanduser(); bagdir,res=localizar_experimento(ws,args.numero)
+    if args.ensaio is not None:
+        if args.numero is not None or args.saida is None: ap.error('--ensaio exige --saida e dispensa numero')
+        bagdir,res=args.ensaio,args.saida
+        if res.resolve().is_relative_to(bagdir.resolve()): ap.error('Saida nao pode alterar a aquisicao')
+    else:
+        if args.numero is None or args.saida is not None: ap.error('Informe numero ou --ensaio e --saida')
+        ws=args.workspace.expanduser(); bagdir,res=localizar_experimento(ws,args.numero)
     man=json.loads((bagdir/'manifest.json').read_text())
+    numero=man.get('experimento',args.numero)
     if man.get('perfil_sensores') not in ('nominal','adverso'): raise ValueError('Perfil desconhecido')
     data=defaultdict(dict); status=[]; tf=defaultdict(list)
     official_lo=int(round(float(man['inicio_simulado_s'])*1e9)); official_hi=int(round(float(man['fim_previsto_simulado_s'])*1e9))
@@ -210,7 +217,7 @@ def main():
             q=msg.orientation; data[topic][t]={'a':vec(msg.linear_acceleration),'w':vec(msg.angular_velocity),'orientation':(q.x,q.y,q.z,q.w),'frame':msg.header.frame_id}
         else:
             data[topic][t]={'pose':pose(msg.pose.pose),'frames':(msg.header.frame_id,msg.child_frame_id),'twist':np.array([msg.twist.twist.linear.x,msg.twist.twist.linear.y,msg.twist.twist.angular.z])}
-    report=(audit(man,data,status,tf) if man['perfil_sensores']=='adverso' else audit_nominal(man,data,status,tf)); report['experimento']=args.numero; report['intervalo_oficial_s']=[official_lo/1e9,official_hi/1e9]; report['janela_validacao_sensorial_s']=[lo/1e9,hi/1e9]; report['topicos_presentes']=sorted(types)
+    report=(audit(man,data,status,tf) if man['perfil_sensores']=='adverso' else audit_nominal(man,data,status,tf)); report['experimento']=numero; report['intervalo_oficial_s']=[official_lo/1e9,official_hi/1e9]; report['janela_validacao_sensorial_s']=[lo/1e9,hi/1e9]; report['topicos_presentes']=sorted(types)
     res.mkdir(parents=True,exist_ok=True); out=res/'validacao_sensorial.json'; out.write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
     print(f"Validacao sensorial: {report['status']} | {out}")
     for k,v in report['verificacoes'].items(): print(f'{k}: {v}')

@@ -2,6 +2,7 @@
 """Post-acquisition integrity only. No SLAM scoring or algorithm-dependent filtering."""
 from __future__ import annotations
 import argparse
+import json
 from collections import Counter,defaultdict
 import math
 from pathlib import Path
@@ -148,7 +149,7 @@ def main():
     try: result=run(d)
     except Exception as ex:
         import traceback;traceback.print_exc()
-        result={"status":"inconclusivo","category":"infraestrutura","reason":f"Auditoria MCAP: {ex}"}
+        result={"status":"erro_auditoria","category":"erro_auditoria","reason":f"Auditoria MCAP: {type(ex).__name__}: {ex}"}
     atomic(d/"auditoria_aquisicao.json",result)
     print(result["status"],result["reason"])
     return 0
