@@ -98,7 +98,7 @@ def verificar_equivalencia(exps):
             motivos.append('Perfis de sensores diferentes.')
     else:
         avisos.append('Perfil dos sensores ausente em algum manifest.')
-    # Hash de arquivos efetivamente fornecido pelo executor da etapa 1.
+    # Hash de arquivos efetivamente fornecido pelo executor de experimentos preliminares.
     hashes = [m.get('hashes_configuracao_sha256') for m in manifests]
     if all(isinstance(h, dict) and h for h in hashes):
         nomes = sorted(set.intersection(*(set(h) for h in hashes)))

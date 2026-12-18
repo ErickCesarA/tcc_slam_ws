@@ -345,7 +345,7 @@ def aguardar_gravador(node, gravador, timeout=30.0, estabilidade=1.0, extras=())
 
 def registrar_proveniencia(workspace, sdf):
     """Verifica configuracoes instaladas e registra binarios efetivos.
-    A etapa 3 exigira commit limpo/tag e assinatura de todos os ensaios.
+    A bateria oficial exige commit limpo/tag e assinatura de todos os ensaios.
     """
     from ament_index_python.packages import get_package_share_directory, get_package_prefix
     pairs = {
@@ -604,7 +604,7 @@ def executar(numero, duracao, metodo, mapa, movimentacao, incertezas="nao", seed
                 "seed_experimental": seed,
                 "seed_slam_efetiva": seed_slam,
                 "bootstrap": bootstrap,
-                "versao_protocolo": "etapa2_relay_comum_v1",
+                "versao_protocolo": "relay_sensorial_comum_v1",
                 "registro_pre_bootstrap": False,
                 "perfil_sensorial_sha256": status_inicio.get("profile_sha256") if adverso else None,
                 "perfil_sensorial_parametros": status_inicio.get("profile") if adverso else None,

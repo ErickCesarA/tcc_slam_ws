@@ -73,7 +73,7 @@ class Resume(unittest.TestCase):
             camp=Path(tmp);d=camp/"tentativas"/str(t["id"])/"001"/"ensaio";bag=d/"dados/ground_truth";bag.mkdir(parents=True)
             (bag/"metadata.yaml").write_text("m");(bag/"data.mcap").write_bytes(b"123")
             (d/"eventos_monitor.json").write_text("[]")
-            m={"status_etapa3":"validado","versao_protocolo":VERSION,"plano_experimento":t,
+            m={"status_validacao_aquisicao":"validado","versao_protocolo":VERSION,"plano_experimento":t,
               "fingerprint_sha256":fp,"classificacao":"falha_funcional","eventos_monitor_sha256":sha(d/"eventos_monitor.json"),
               "auditoria_aquisicao":{"status":"ok","metadata_sha256":sha(bag/"metadata.yaml"),
                 "bag_files":[{"name":"data.mcap","bytes":3,"sha256":sha(bag/"data.mcap")}]}}

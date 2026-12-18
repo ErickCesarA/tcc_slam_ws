@@ -95,7 +95,7 @@ def accepted_category(category):
 
 def accepted_valid(man, trial, fingerprint):
     """Fail closed; never accept a legacy or mismatched acquisition."""
-    return bool(man and man.get("status_etapa3") == "validado" and
+    return bool(man and man.get("status_validacao_aquisicao") == "validado" and
                 man.get("versao_protocolo") == VERSION and
                 man.get("plano_experimento") == trial and
                 man.get("fingerprint_sha256") == fingerprint and

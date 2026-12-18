@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Campaign supervisor. All acquisition processes are isolated and sequential."""
+"""Supervisor da bateria experimental. Processos de aquisicao isolados e sequenciais."""
 from __future__ import annotations
 import argparse
 import csv
@@ -19,8 +19,8 @@ from protocolo_oficial import (VERSION, COMMON, DIAGNOSTICS, make_plan, atomic, 
                                digest, sha, accepted_valid, accepted_category, retryable)
 
 WS=Path(__file__).resolve().parent
-ROOT=WS/"campanhas_tcc"
-class PauseCampaign(RuntimeError): pass
+ROOT=WS/"baterias_tcc"
+class PausaBateria(RuntimeError): pass
 
 def cmd(args, env=None, timeout=30):
     return subprocess.run(args,cwd=WS,env=env,check=True,capture_output=True,text=True,timeout=timeout).stdout.strip()
@@ -29,9 +29,9 @@ def fingerprint(args):
     from executar_experimento import registrar_proveniencia
     from ament_index_python.packages import get_package_share_directory
     if Path(cmd(["git","rev-parse","--show-toplevel"])).resolve()!=WS:
-        raise PauseCampaign("Execute no repositorio original.")
+        raise PausaBateria("Execute no repositorio original.")
     if cmd(["git","status","--porcelain"]):
-        raise PauseCampaign("Git possui alteracoes. Revise e faca commit antes da aquisicao.")
+        raise PausaBateria("Git possui alteracoes. Revise e faca commit antes da aquisicao.")
     worlds=WS/"src/tcc_slam_description/worlds"
     prov=registrar_proveniencia(WS,worlds/"tcc_world.sdf")
     installed=Path(get_package_share_directory("tcc_slam_description"))/"worlds"
@@ -39,7 +39,7 @@ def fingerprint(args):
     for file in sorted(worlds.glob("tcc_world*.sdf")):
         maps[file.name]=sha(file)
         if maps[file.name]!=sha(installed/file.name):
-            raise PauseCampaign(f"Mundo instalado divergente: {file.name}")
+            raise PausaBateria(f"Mundo instalado divergente: {file.name}")
     packages={}
     for name in ("nav2_bringup","ros_gz_sim","ros_gz_bridge","rosbag2_transport","rosbag2_storage_mcap","rclpy"):
         p=Path(get_package_share_directory(name))/"package.xml"
@@ -73,7 +73,7 @@ def stop(proc, timeout=12):
         try:proc.wait(timeout=wait)
         except subprocess.TimeoutExpired:continue
         return
-    raise PauseCampaign("Nao foi possivel finalizar processo filho.")
+    raise PausaBateria("Nao foi possivel finalizar processo filho.")
 
 def scrub(token):
     for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGKILL):
@@ -83,7 +83,7 @@ def scrub(token):
             try:os.kill(pid,sig)
             except ProcessLookupError:pass
         time.sleep(1)
-    if token_pids(token):raise PauseCampaign("Processos da tentativa ainda ativos. Campanha pausada.")
+    if token_pids(token):raise PausaBateria("Processos da tentativa ainda ativos. Bateria pausada.")
 
 def launch(args,env,log):
     with log.open("wb") as f:
@@ -92,7 +92,7 @@ def launch(args,env,log):
 def graph_empty(env):
     listing=cmd(["ros2","node","list","--no-daemon"],env,timeout=20)
     if any(l.strip().startswith("/") and not l.strip().startswith("/_ros2") for l in listing.splitlines()):
-        raise PauseCampaign("Dominio ROS ocupado; encerre o launch/bags externos ou escolha dominio exclusivo:\n"+listing)
+        raise PausaBateria("Dominio ROS ocupado; encerre o launch/bags externos ou escolha dominio exclusivo:\n"+listing)
 
 def sample(writer,token,started,directory):
     now=time.monotonic()
@@ -191,12 +191,12 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
         obs={"classificacao":"interrompido","motivo":"Interrupcao solicitada pelo usuario"};pause="Interrompido pelo usuario"
     except Exception as ex:
         obs={"classificacao":"inconclusivo","motivo":f"Supervisor: {type(ex).__name__}: {ex}"}
-        if isinstance(ex,PauseCampaign):pause=str(ex)
+        if isinstance(ex,PausaBateria):pause=str(ex)
     finally:
         try:
             # Stop motion first, then simulator, then flush the recorder.
             stop(monitor);stop(sim);stop(recorder,30);scrub(token)
-        except (PauseCampaign,KeyboardInterrupt) as ex:
+        except (PausaBateria,KeyboardInterrupt) as ex:
             pause=f"Limpeza de processos incompleta: {ex}";obs={"classificacao":"interrompido","motivo":pause}
     man.update(observacao=obs,classificacao=obs["classificacao"],motivo_encerramento=obs["motivo"],
                wall_total_s=time.monotonic()-started,bootstrap=read(d/"bootstrap.json"),
@@ -219,16 +219,16 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
             if audit["status"]=="ok":
                 bag=d/"dados/ground_truth"
                 for item in audit["bag_files"]:item["sha256"]=sha(bag/item["name"])
-                man.update(status_etapa3="validado",estado_execucao="gravacao_concluida",registro_pre_bootstrap=True,
+                man.update(status_validacao_aquisicao="validado",estado_execucao="gravacao_concluida",registro_pre_bootstrap=True,
                            eventos_monitor_sha256=sha(d/"eventos_monitor.json"))
             else:man.update(classificacao=audit["category"],motivo_encerramento=audit["reason"])
         except KeyboardInterrupt:
             man.update(classificacao="interrompido",motivo_encerramento="Interrompido durante auditoria");pause="Interrompido pelo usuario"
         except Exception as ex:
             man.update(classificacao="inconclusivo",motivo_encerramento=f"Auditoria nao finalizada: {ex}")
-    if man.get("status_etapa3")!="validado":man.update(status_etapa3="nao_validado",estado_execucao="tentativa_nao_validada")
+    if man.get("status_validacao_aquisicao")!="validado":man.update(status_validacao_aquisicao="nao_validado",estado_execucao="tentativa_nao_validada")
     atomic(d/"manifest.json",man)
-    atomic(attempt/"recibo.json",{"classificacao":man["classificacao"],"motivo":man["motivo_encerramento"],"validado":man["status_etapa3"]=="validado"})
+    atomic(attempt/"recibo.json",{"classificacao":man["classificacao"],"motivo":man["motivo_encerramento"],"validado":man["status_validacao_aquisicao"]=="validado"})
     return man,pause
 
 def attempt_dirs(camp,trial):
@@ -237,7 +237,7 @@ def attempt_dirs(camp,trial):
 def recover(camp,trial,fp):
     dest=camp/"bags"/trial["pasta"]
     if dest.exists():
-        if not verified_bag(dest,trial,fp):raise PauseCampaign(f"Bag aceita divergente/corrompida: {dest}")
+        if not verified_bag(dest,trial,fp):raise PausaBateria(f"Bag aceita divergente/corrompida: {dest}")
         return read(dest/"manifest.json")["classificacao"]
     dirs=attempt_dirs(camp,trial)
     if not dirs:return None
@@ -248,7 +248,7 @@ def recover(camp,trial,fp):
             return read(dest/"manifest.json")["classificacao"]
     last=dirs[-1]
     token=read(last/"token.json",{}).get("token")
-    if token and token_pids(token):raise PauseCampaign(f"Tentativa anterior ainda ativa: {last}. Encerre antes de retomar.")
+    if token and token_pids(token):raise PausaBateria(f"Tentativa anterior ainda ativa: {last}. Encerre antes de retomar.")
     return read(last/"recibo.json",{}).get("classificacao","inconclusivo")
 
 def summary(camp,plan):
@@ -268,41 +268,41 @@ def summary(camp,plan):
     return counts
 
 def name(value):
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}",value):raise argparse.ArgumentTypeError("Nome de campanha invalido")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}",value):raise argparse.ArgumentTypeError("Nome de bateria invalido")
     return value
 
 def pilot_check(args,fp):
-    if not args.tag or not args.piloto_aprovado:raise PauseCampaign("Oficial exige --tag e --piloto-aprovado.")
+    if not args.tag or not args.piloto_aprovado:raise PausaBateria("Oficial exige --tag e --piloto-aprovado.")
     if cmd(["git","rev-parse","--verify",args.tag+"^{commit}"])!=cmd(["git","rev-parse","HEAD"]):
-        raise PauseCampaign("Tag nao corresponde ao commit atual.")
-    if cmd(["git","tag","--list",args.tag])!=args.tag:raise PauseCampaign("Informe uma tag Git real.")
-    pilot=ROOT/args.piloto_aprovado;meta=read(pilot/"campaign.json",{})
+        raise PausaBateria("Tag nao corresponde ao commit atual.")
+    if cmd(["git","tag","--list",args.tag])!=args.tag:raise PausaBateria("Informe uma tag Git real.")
+    pilot=ROOT/args.piloto_aprovado;meta=read(pilot/"bateria.json",{})
     if meta.get("modo")!="piloto" or meta.get("fingerprint_sha256")!=fp:
-        raise PauseCampaign("Piloto deve ter o mesmo codigo, ambiente e configuracao.")
+        raise PausaBateria("Piloto deve ter o mesmo codigo, ambiente e configuracao.")
     for trial in make_plan("piloto"):
         d=pilot/"bags"/trial["pasta"]
-        if not verified_bag(d,trial,fp):raise PauseCampaign(f"Piloto sem bag valida: {trial['id']}")
+        if not verified_bag(d,trial,fp):raise PausaBateria(f"Piloto sem bag valida: {trial['id']}")
         obs=read(d/"manifest.json")["observacao"]
         if obs.get("inicio_evento_tipo") not in ("EXPLORATION_STARTED","ROUTE_STARTED"):
-            raise PauseCampaign(f"Piloto nao demonstrou movimentacao: {trial['id']}")
+            raise PausaBateria(f"Piloto nao demonstrou movimentacao: {trial['id']}")
 
 def run(args,plan):
     ROOT.mkdir(exist_ok=True)
     lock=(WS/".tcc_bateria.lock").open("a+")
     try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    except BlockingIOError:raise PauseCampaign("Outra campanha ja esta em execucao.")
+    except BlockingIOError:raise PausaBateria("Outra bateria ja esta em execucao.")
     with lock:
         provenance=fingerprint(args);fp=digest(provenance)
         if args.modo=="oficial":pilot_check(args,fp)
-        camp=ROOT/args.campanha
+        camp=ROOT/args.bateria
         meta={"modo":args.modo,"version":VERSION,"fingerprint_sha256":fp,"proveniencia":provenance,
               "plano_sha256":digest(plan),"tag":args.tag,"piloto_aprovado":args.piloto_aprovado,
               "max_tentativas":args.max_tentativas}
         if camp.exists():
-            if read(camp/"campaign.json")!=meta or read(camp/"plano.json")!=plan:
-                raise PauseCampaign("Campanha existente com configuracao diferente; nao sera alterada.")
+            if read(camp/"bateria.json")!=meta or read(camp/"plano.json")!=plan:
+                raise PausaBateria("Bateria existente com configuracao diferente; nao sera alterada.")
         else:
-            camp.mkdir();atomic(camp/"plano.json",plan);atomic(camp/"campaign.json",meta)
+            camp.mkdir();atomic(camp/"plano.json",plan);atomic(camp/"bateria.json",meta)
         env={**os.environ,"ROS_DOMAIN_ID":str(args.domain),"ROS_AUTOMATIC_DISCOVERY_RANGE":"LOCALHOST","PYTHONUNBUFFERED":"1"}
         env.pop("ROS_LOCALHOST_ONLY",None)
         env.pop("ROS_STATIC_PEERS",None)
@@ -312,24 +312,24 @@ def run(args,plan):
             status=recover(camp,trial,fp)
             if accepted_category(status) or (status and not retryable(status)):continue
             while len(attempt_dirs(camp,trial))<args.max_tentativas+args.tentativas_extras:
-                if available_space()<args.min_livre_gb:raise PauseCampaign("Espaco livre insuficiente; preserve as bags antes de retomar.")
-                if digest(fingerprint(args))!=fp:raise PauseCampaign("Codigo/ambiente mudou durante a campanha.")
+                if available_space()<args.min_livre_gb:raise PausaBateria("Espaco livre insuficiente; preserve as bags antes de retomar.")
+                if digest(fingerprint(args))!=fp:raise PausaBateria("Codigo/ambiente mudou durante a bateria.")
                 graph_empty(env)
                 idx=len(attempt_dirs(camp,trial))+1
                 attempt=camp/"tentativas"/str(trial["id"])/f"{idx:03d}"
                 print(f"[{trial['ordem']}/{len(plan)}] {trial['pasta']} {trial['incertezas']} tentativa {idx}",flush=True)
                 man,pause=acquire(args,trial,fp,provenance,attempt,idx,env)
                 # Do not promote if the provenance changes between start and finish.
-                if man.get("status_etapa3")=="validado":
+                if man.get("status_validacao_aquisicao")=="validado":
                     if digest(fingerprint(args))!=fp:
-                        man.update(status_etapa3="nao_validado",classificacao="inconclusivo",motivo_encerramento="Ambiente mudou durante o ensaio")
+                        man.update(status_validacao_aquisicao="nao_validado",classificacao="inconclusivo",motivo_encerramento="Ambiente mudou durante o ensaio")
                         atomic(attempt/"ensaio/manifest.json",man)
                         atomic(attempt/"recibo.json",{"classificacao":"inconclusivo","motivo":man["motivo_encerramento"],"validado":False})
-                        raise PauseCampaign("Ambiente mudou durante o ensaio; investigue antes de retomar.")
+                        raise PausaBateria("Ambiente mudou durante o ensaio; investigue antes de retomar.")
                     recover(camp,trial,fp)
                 print("  "+man["classificacao"]+": "+str(man["motivo_encerramento"]),flush=True)
                 print(summary(camp,plan),flush=True)
-                if pause:raise PauseCampaign(pause)
+                if pause:raise PausaBateria(pause)
                 if not retryable(man["classificacao"]):break
             # All exhausted attempts remain preserved; continue independent trials.
         counts=summary(camp,plan);print("Resumo:",counts)
@@ -339,7 +339,7 @@ def run(args,plan):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--modo",choices=["piloto","oficial"],default="piloto")
-    p.add_argument("--campanha",type=name)
+    p.add_argument("--bateria",type=name)
     p.add_argument("--planejar",action="store_true",help="Imprime plano JSON sem iniciar ROS")
     p.add_argument("--domain",type=int,default=41)
     p.add_argument("--gui",action="store_true",help="Executa todos os ensaios com GUI, em vez de headless")
@@ -351,9 +351,9 @@ def main():
     p.add_argument("--min-livre-gb",type=float,default=8)
     a=p.parse_args();plan=make_plan(a.modo)
     if a.planejar:print(json.dumps(plan,ensure_ascii=False,indent=2));return 0
-    if not a.campanha:p.error("--campanha obrigatorio")
+    if not a.bateria:p.error("--bateria obrigatorio")
     if not 0<=a.domain<=101 or a.max_tentativas<1 or a.tentativas_extras<0 or a.timeout_real<600 or a.min_livre_gb<1:p.error("Limites invalidos")
     try:return run(a,plan)
-    except (PauseCampaign,KeyboardInterrupt,OSError,RuntimeError,subprocess.SubprocessError) as e:
-        print(f"Campanha pausada: {e}",file=sys.stderr);return 2
+    except (PausaBateria,KeyboardInterrupt,OSError,RuntimeError,subprocess.SubprocessError) as e:
+        print(f"Bateria pausada: {e}",file=sys.stderr);return 2
 if __name__=="__main__":raise SystemExit(main())

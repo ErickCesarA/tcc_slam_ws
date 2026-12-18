@@ -56,7 +56,7 @@ def audit(man,data,status,tf):
         valid=np.isfinite(raw)&(raw>=rmin)&(raw<a['range_max'])
         far=valid&(raw>=eff); n_far+=int(far.sum()); n_far_nan+=int(np.isnan(out[far]).sum())
         if not np.all(np.isnan(out[far])) or np.any(np.isfinite(out[valid]) & ((out[valid]<rmin-1e-6)|(out[valid]>eff+1e-6))): lidar_ok=False
-        if man.get('versao_protocolo')=='etapa2_relay_comum_v1' and not np.all(np.isnan(out[~valid])):
+        if man.get('versao_protocolo')=='relay_sensorial_comum_v1' and not np.all(np.isnan(out[~valid])):
             lidar_ok=False
         safe=valid&(raw>=rmin+4*sigma)&(raw<eff-4*sigma)
         n_eligible+=int(safe.sum()); n_lost+=int(np.isnan(out[safe]).sum())
@@ -96,7 +96,7 @@ def audit(man,data,status,tf):
                            'erro_tf_posicao_m':info(errs),'erro_tf_yaw_rad':info(ang),'tf_duplicados':sum(len(v)-1 for v in tf.values()),
                            'escala_rodas_R_L':last.get('wheel_scale_R_L'),'eventos_slip':last.get('slip_events',[])})
     checks['odom_tf_coerentes']=bool(ts and len(ts)/len(total)>=.95 and max(errs)<=1e-6 and max(ang)<=1e-6)
-    if man.get('versao_protocolo')=='etapa2_relay_comum_v1':
+    if man.get('versao_protocolo')=='relay_sensorial_comum_v1':
         checks['odom_tf_sem_duplicatas']=all(len(v)==1 for v in tf.values())
     checks['odom_frames']=all(x['frames']==('odom','base_link') for k in ('/raw/odom','/odom') for x in data.get(k,{}).values())
     # Reconstrucao independente do incremento esperado com o estado sorteado.

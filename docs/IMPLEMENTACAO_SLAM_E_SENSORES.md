@@ -1,4 +1,4 @@
-# Etapa 2 — Correções de implementação e aquisição
+# Implementação SLAM, sensores e aquisição
 
 **Estado:** candidata para piloto, não validada em ROS 2. Base:
 `f8c01d90932552d3142d9016f373521b49b7735b`, fornecida por ZIP.
@@ -14,7 +14,7 @@ nenhum resultado histórico para escolher um vencedor.
 | Segurança experimental | Bootstrap parava de acordo com o próprio mapa | Intertravamento pre-Nav2 usa exclusivamente o LiDAR bruto para impedir aproximação a obstáculo abaixo de 0,30 m, além de prontidão/atualidade do relógio, scan e GT. O bruto não alimenta os estimadores. Se bloqueado, registrar falha de pré-condição e investigar. |
 | LiDAR, IMU e odom | Nominal via bridge direto e adverso via nó adicional | Mesma ponte e relé sensorial para ambas as condições. Raw preservado em ambos. Nominal sem perturbação numérica, aplicando só a mesma política de validação dos feixes. |
 | Feixes inválidos | MRPT podia inferir livre; EKF descartava NaN e tratava Inf como livre | Normaliza NaN, infinitos, saturação e fora do alcance em NaN (desconhecido), conservando os dados brutos. MRPT usa `considerInvalidRangesAsFreeSpace=0`; EKF descarta não retornos. Conservador: não presume livre sem retorno de obstáculo, pode reduzir cobertura e clearing. Validar Nav2 no piloto. |
-| Resolução | Graph 0,03 m; RBPF 0,10 m; EKF 0,05 m | Configurados em 0,05 m nativos; verificar `/map.info.resolution` em execução. Alcance máximo de inserção ajustado para 8 m nos três construtores; o sensor adverso continua limitado a 6,4 m. O mapa de referência por contornos e tolerância é trabalho da análise (etapa 4). |
+| Resolução | Graph 0,03 m; RBPF 0,10 m; EKF 0,05 m | Configurados em 0,05 m nativos; verificar `/map.info.resolution` em execução. Alcance máximo de inserção ajustado para 8 m nos três construtores; o sensor adverso continua limitado a 6,4 m. O mapa de referência por contornos e tolerância é trabalho da análise. |
 | Sementes | Adverso manual caía em 1001; RBPF MRPT sorteava por conta própria | Seed adversa explícita obrigatória; mesma regra canônica de 24 sementes pareadas mantida. RBPF e GraphSLAM recebem a seed inteira pelo launch e inicializam o gerador global MRPT antes da execução. Executor confere o parâmetro ROS efetivo. EKF não recebe seed artificial. |
 | Ruído LiDAR | Número de sorteios dependia dos feixes elegíveis | Consome sorteios para todos os índices da varredura, antes da seleção dos elegíveis. Então, no mesmo índice de scan de uma sequência sem perdas, os sorteios dos raios compartilhados permanecem alinhados mesmo quando retornos diferem. |
 | TF odom | Cadeia nominal e adversa diferente | Sempre gerado a partir da mesma mensagem de odom pelo relé e com o mesmo stamp. TF original do Gazebo é preservado em /raw/tf e não fornece o elo odom->base_link consumido. |
@@ -38,7 +38,7 @@ consumida. A escala odométrica média 1,05 é um viés sistemático, não ruíd
 **Limitações do pareamento**: configurações e seeds compartilhadas não tornam
 idênticas as trajetórias de um sistema fechado com Nav2. O início de uma sequência
 sensorial pode depender da descoberta DDS e da carga da máquina. O piloto deve
-conferir perdas e tempos; a etapa 3 deverá controlar a sequência e os limites
+conferir perdas e tempos; a bateria automatizada deve controlar a sequência e os limites
 de inicialização. Não foi confirmado o controle das fontes internas de aleatoriedade
 do Gazebo, MPPI/Nav2 e de todas as threads/bibliotecas MRPT. Semente no processo não
 equivale a determinismo bit a bit.
@@ -56,12 +56,12 @@ equivale a determinismo bit a bit.
   /ekf/pose_at_update e /ekf/map_builder_status.
 - Manifesto: hashes, seeds, logs, status, bootstrap (se fornecido), origem do intervalo.
 
-A antiga análise começa a gravação depois da prontidão do Nav2, portanto o
+O executor manual legado começa a gravação depois da prontidão do Nav2, portanto o
 bootstrap é resumido num JSON/log, mas ainda **não é integralmente gravado na bag**.
-A etapa 3 moverá o início do gravador para antes do bootstrap e manterá dados
+O executor automatizado move o início do gravador para antes do bootstrap e manterá dados
 suficientes para avaliar a inicialização sem viés. CPU/RAM por processo, auditoria
 dos eventos de navegação e a janela fixa desde EXPLORATION_STARTED também
-ficam para as etapas 3/4. Não usar o legado como bateria oficial.
+são tratados pelo protocolo da bateria experimental e pela análise. Não usar o legado como bateria oficial.
 
 A auditoria sensorial agora pode processar ambos os perfis:
 ```bash
@@ -88,23 +88,21 @@ e TF duplicados. Auditoria preliminar não prova causalidade ou desempenho.
 - Orientações de Thyago Leite de Vasconcelos Lima: diferença entre versões,
   bootstrap, sementes, feixes inválidos, registros/manifestos e métricas.
 
-## 4. Teste local obrigatório (antes da etapa 3)
+## 4. Teste local obrigatório (antes da bateria experimental)
 
-### Compilação: não sobrescrever o workspace anterior
+### Compilação no workspace Git existente
 
-Extraia o ZIP para uma pasta **nova e vazia**, por exemplo:
+No repositório Git existente:
 ```bash
-mkdir -p ~/tcc_slam_etapa2_ws
-unzip ~/Downloads/tcc_slam_etapa2_candidata.zip -d ~/tcc_slam_etapa2_ws
-cd ~/tcc_slam_etapa2_ws
+cd ~/tcc_slam_ws
 source /opt/ros/lyrical/setup.bash
-colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release 2>&1 | tee build_etapa2.log
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release 2>&1 | tee build_implementacao_slam.log
 ```
 Confira o resumo do colcon; se houver qualquer erro NÃO continue e envie o log.
 Depois, em cada terminal limpo:
 ```bash
 source /opt/ros/lyrical/setup.bash
-cd ~/tcc_slam_etapa2_ws
+cd ~/tcc_slam_ws
 source install/setup.bash
 ```
 Execute `python3 -m unittest discover -s tests -v`.
@@ -152,8 +150,8 @@ simulações em paralelo. Repetir:
 Trocar **todas** as ocorrências de 901 (ID, caminho, partição) pelo ID escolhido,
 método e condição nos dois terminais. Se necessário, testar M2–M4 também.
 Após esses seis pilotos, testar headless e o controlador de rota fixa, sem usar
-o plano oficial. O piloto manual serve só à depuração do código; a etapa 3
-automatizará o piloto formal com o mesmo executor da bateria oficial.
+o plano oficial. O piloto manual serve só à depuração do código; o executor de bateria
+automatiza o piloto formal com o mesmo executor da bateria oficial.
 
 ### Critérios técnicos a inspecionar
 

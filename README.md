@@ -1,12 +1,12 @@
-# TCC SLAM — Etapa 3 (candidata à validação)
+# TCC SLAM — Bateria experimental automatizada
 
 Workspace ROS 2 Lyrical para avaliar GraphSLAM, RBPF-SLAM e EKF-SLAM.
-Atualização incremental da etapa 2: preservar o repositório Git existente.
+Atualização da implementação SLAM e dos sensores: preservar o repositório Git existente.
 Somente código, configurações, testes e documentação devem ir ao Git.
 
-**Não execute ainda a campanha oficial de 144 ensaios.** Consulte
-[docs/ETAPA_3.md](docs/ETAPA_3.md) para o protocolo automatizado, isolamento,
-auditoria, piloto e retomada; [docs/ETAPA_2.md](docs/ETAPA_2.md) descreve as
+**Não execute ainda a bateria oficial de 144 ensaios.** Consulte
+[docs/PROTOCOLO_BATERIA_EXPERIMENTAL.md](docs/PROTOCOLO_BATERIA_EXPERIMENTAL.md) para o protocolo automatizado, isolamento,
+auditoria, piloto e retomada; [docs/IMPLEMENTACAO_SLAM_E_SENSORES.md](docs/IMPLEMENTACAO_SLAM_E_SENSORES.md) descreve as
 mudanças de base e as limitações metodológicas.
 
 ## Compilar no workspace existente
@@ -23,10 +23,10 @@ python3 executar_bateria_oficial.py --modo oficial --planejar
 Após revisão e commit limpo, rode o piloto:
 
 ```bash
-python3 executar_bateria_oficial.py --modo piloto --campanha piloto_etapa3
+python3 executar_bateria_oficial.py --modo piloto --bateria bags
 ```
 
-Os resultados ficam em `campanhas_tcc/` (ignorado pelo Git). Os scripts
+Os resultados ficam em `baterias_tcc/` (ignorado pelo Git). Os scripts
 legados continuam disponíveis para inspeção; não devem ser utilizados na
-nova campanha oficial. A integração ROS e os analisadores novos ainda
+nova bateria oficial. A integração ROS e os analisadores novos ainda
 precisam de validação.

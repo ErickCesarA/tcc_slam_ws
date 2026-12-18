@@ -1988,7 +1988,7 @@ def main():
         pasta_resultados, resultados, tabela_odom, tabela_slam,
         evolucao, eventos_filtrados, imagem_mapa, inicio,
     )
-    # TCC_ETAPA3_GEOMETRIA: usa a mesma grade final que o relatório visual.
+    # TCC_AVALIACAO_GEOMETRICA: usa a mesma grade final que o relatório visual.
     # A função recuperar_mapa_final_no_intervalo evita leituras posteriores
     # ao encerramento da exploração ou ao evento ROUTE_COMPLETED.
     dados["mapa_final"] = imagem_mapa

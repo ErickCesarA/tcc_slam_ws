@@ -60,7 +60,7 @@ METRICAS_ROTA = [
 ]
 
 
-# TCC_ETAPA3_GEOMETRIA — indicadores em ambas as modalidades.
+# TCC_AVALIACAO_GEOMETRICA — indicadores em ambas as modalidades.
 METRICAS_GEOMETRIA = [
     ("geometria_iou_conhecido", "IoU de obstáculos (região conhecida)", "", "informativo"),
     ("geometria_iou_global", "IoU global de obstáculos", "", "informativo"),
@@ -379,7 +379,7 @@ small,footer{{color:#607182}}footer{{text-align:center;padding:30px}}</style></h
     bloco_consistencia = gerar_bloco_consistencia(exp, destino)
     if bloco_consistencia:
         html = html.replace("<main>", "<main>" + bloco_consistencia, 1)
-    # TCC_ETAPA3_GEOMETRIA: imagens e proveniência do SDF para o relatório.
+    # TCC_AVALIACAO_GEOMETRICA: imagens e proveniência do SDF para o relatório.
     blocos_geometria = []
     hashes_por_mapa = {}
     faltando = []
