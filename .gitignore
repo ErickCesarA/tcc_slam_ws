@@ -1,58 +1,48 @@
-# Dados experimentais
-bags/
-rosbags/
-results/
-resultados/
-experimentos/
-exp_[0-9]*/
-all_exp/
+# Colcon / ROS 2 (rebuild from source)
+/build/
+/install/
+/log/
 
-# Resultados de analises e comparacoes
-analises/
-comparacoes/
-comparacoes_*/
-auditorias_analise/
-backup_resultados/
-resultados_parciais/
-
-# Resultados de validacoes
-resultados_validacao/
-validacao_sensorial.json
-
-# Capturas e diagramas gerados
-diagramas_tcc/
-captura_exp/
-captura_*/
-
-# Registros historicos dos experimentos
-correspondencia_manifestos.csv
-manifest.json
-metadata.yaml
-
-# Dados gravados
+# Experimental data and operational artifacts (keep local backups)
+/bags/
+/results/
+/logs/
+/backups/
+/diagramas_tcc/
+/resultados_validacao/
+*.mcap
 *.db3
 *.db3-shm
 *.db3-wal
-*.mcap
-*.bag
-*.rawlog
-
-# Documentos e arquivos compactados
-*.pdf
-*.zip
-*.tar
-*.tar.gz
-*.7z
-*.rar
-
-# Compilacao e arquivos temporarios
-build/
-install/
-log/
-logs/
-backups/
-__pycache__/
-*.pyc
 *.log
-*.bak
+
+# Python / tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Editors / OS / temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 *.tmp
+*.temp
+*.bak
+*.backup
+*.backup_*
+*~
+
+# Credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
