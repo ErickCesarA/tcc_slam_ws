@@ -18,7 +18,7 @@ da validação integrada e da revisão dos analisadores antes da bateria oficial
   para cada método, perfil sensorial, modo de visualização, registro e critério
   de duração. O gravador é iniciado antes da simulação. A etapa de prontidão
   confirma assinaturas antes do SLAM/bootstrap; o controlador só inicia depois
-  de bootstrap e lifecycle Nav2. Os tópicos de navegação e os de diagnóstico
+  de bootstrap e lifecycle Nav2. O launch principal do Nav2 ativa um único gerenciador centralizado, mantendo o MRPT como fonte de mapa e TF. Depois da prontidão pré-Nav2, a ausência desse gerenciador é detectada em 25 s reais; a ativação tem limite de 90 s reais, reportando o estado dos servidores. Os tópicos de navegação e os de diagnóstico
   específicos de cada método são registrados conforme disponíveis.
 - Fronteiras: janela de 180 s de relógio simulado a partir do evento
   EXPLORATION_STARTED (45 s no piloto). Não depende de achar o primeiro objetivo.

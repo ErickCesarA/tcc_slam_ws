@@ -196,18 +196,26 @@ def generate_launch_description():
             PathJoinSubstitution([
                 FindPackageShare("nav2_bringup"),
                 "launch",
-                "navigation_launch.py",
+                "bringup_launch.py",
             ])
         ),
         launch_arguments={
             "use_sim_time": use_sim_time,
             "params_file": nav2_params,
             "autostart": "True",
+            # A localizacao e o mapa continuam sendo fornecidos pelo MRPT.
+            # O bringup centralizado ativa os servidores via lifecycle_manager_nav2.
+            "slam": "False",
+            "use_localization": "False",
+            "serve_static_map": "False",
+            "use_keepout_zones": "False",
+            "use_speed_zones": "False",
+            "use_composition": "False",
         }.items(),
     )
 
-    # O navigation_launch do Nav2 ja cria seu lifecycle manager.
-    # Nao criar um segundo no com o mesmo nome e servicos.
+    # Nas versoes com gerenciador centralizado, navigation_launch.py isolado
+    # nao ativa os servidores. O bringup cria um unico lifecycle manager.
     # ============================================================
     # 7. CALLBACK: FINALIZACAO DO BOOTSTRAP
     # ============================================================

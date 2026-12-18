@@ -29,6 +29,9 @@ FRESH_S = 10.0  # wall time infrastructure watchdog, not a scientific timeout
 NAV_ACTIVE = ("controller_server", "planner_server", "bt_navigator",
               "behavior_server", "velocity_smoother", "collision_monitor")
 STARTUP_MAX = 550.0
+NAV_MANAGER_MAX = 25.0  # apos a prontidao pre-Nav2
+NAV_ACTIVATION_MAX = 90.0  # limite de seguranca real, nao experimental
+NAV_MANAGER = "lifecycle_manager_nav2"
 CONTROLLER_START_MAX = 35.0
 
 
@@ -45,6 +48,8 @@ class Monitor(MonitorExperimento):
         self.event_terminal=None; self.first_goal=None
         self.last_event_ts=None; self.status_write=0.
         self.map_info=None; self.map_known=False
+        self.nav_states={name:"sem_servico" for name in NAV_ACTIVE}
+        self.nav_actions_ready=False
         self.last_gate={}
         self.journal=(directory/"eventos_monitor.jsonl").open("a",encoding="utf-8",buffering=1)
         super().__init__(trial["movimentacao"])
@@ -134,7 +139,9 @@ class Monitor(MonitorExperimento):
             atomic(self.directory/"monitor.json",{"phase":phase,"sim_s":self.tempo_simulado,
                 "wall_monotonic":now,"infra_fresh":self.fresh(),"recorder":recorder,
                 "nodes":methods,"start_sim_s":self.event_start,
-                "event_count":len(self.eventos_monitor)})
+                "event_count":len(self.eventos_monitor),
+                "nav_states":self.nav_states,"nav_actions_ready":self.nav_actions_ready,
+                "lifecycle_managers":[n for n in methods if n.startswith("lifecycle_manager")]})
             self.status_write=now
 
     def step(self, phase):
@@ -146,16 +153,28 @@ class Monitor(MonitorExperimento):
             raise TrialFailure("inconclusivo",self.erro_eventos)
 
     def nav_ready(self):
-        if not (self.nav_disponivel() and self.plan_client.server_is_ready()):
-            return False
-        if not all(c.service_is_ready() for c in self.state_clients.values()):
-            return False
-        futures={name:c.call_async(GetState.Request()) for name,c in self.state_clients.items()}
+        self.nav_actions_ready=bool(self.nav_disponivel() and self.plan_client.server_is_ready())
+        futures={}
+        for name,client in self.state_clients.items():
+            self.nav_states[name]="sem_servico"
+            if client.service_is_ready():
+                futures[name]=client.call_async(GetState.Request())
         deadline=time.monotonic()+3.
         while time.monotonic()<deadline and not all(f.done() for f in futures.values()):
             self.step("pre_nav")
-        return all(f.done() and f.result() is not None and
-                   f.result().current_state.id==State.PRIMARY_STATE_ACTIVE for f in futures.values())
+        for name,f in futures.items():
+            if not f.done():
+                f.cancel()
+                self.nav_states[name]="sem_resposta"
+                continue
+            try:
+                state=f.result().current_state
+                self.nav_states[name]=state.label
+            except Exception:
+                self.nav_states[name]="erro_resposta"
+        managers=[n for n in self.graph()[0] if n.startswith("lifecycle_manager")]
+        return (managers==[NAV_MANAGER] and self.nav_actions_ready and
+                all(state=="active" for state in self.nav_states.values()))
 
     def gate(self):
         pre_nav=read(self.directory/"readiness_monitor_pre_nav.json")
@@ -204,7 +223,7 @@ def execute(config):
                 atomic(directory/"monitor_ready.json",{"recorder":True});break
         else:raise TrialFailure("infraestrutura","Recorder nao descoberto antes do launch")
         phase="startup"; deadline=time.monotonic()+STARTUP_MAX
-        last_probe=0.; first_infra_healthy=None
+        last_probe=0.; first_infra_healthy=None; nav_start=None
         while time.monotonic()<deadline:
             node.step(phase)
             gate=node.gate()
@@ -220,9 +239,20 @@ def execute(config):
                 raise TrialFailure(*(gate or ("infraestrutura","Clock/sensores indisponiveis apos prontidao")))
             boot=read(directory/"bootstrap.json")
             if not boot or boot.get("status")!="ok":continue
+            pre_nav=read(directory/"readiness_monitor_pre_nav.json") or {}
+            if pre_nav.get("status")!="ok":continue
+            nav_start=nav_start if nav_start is not None else time.monotonic()
+            elapsed=time.monotonic()-nav_start
+            managers=[n for n in node.graph()[0] if n.startswith("lifecycle_manager")]
+            if len(managers)>1:
+                raise TrialFailure("infraestrutura",f"Lifecycle managers duplicados: {managers}")
+            if elapsed>=NAV_MANAGER_MAX and managers!=[NAV_MANAGER]:
+                raise TrialFailure("infraestrutura",f"Lifecycle manager Nav2 esperado ausente: {managers}")
             if time.monotonic()-last_probe<1.:continue
             last_probe=time.monotonic()
             if node.nav_ready():break
+            if elapsed>=NAV_ACTIVATION_MAX:
+                raise TrialFailure("inconclusivo",f"Nav2 nao ativo dentro do limite real; estados={node.nav_states}, actions={node.nav_actions_ready}")
         else:
             gate=node.gate()
             raise TrialFailure(*(gate or ("inconclusivo","Limite real de inicializacao; origem nao confirmada")))
@@ -230,7 +260,7 @@ def execute(config):
             raise TrialFailure("infraestrutura","Sensores/clock ausentes antes do inicio da movimentacao")
         if not node.map_known or not node.map_info or abs(node.map_info["resolution"]-.05)>1e-6:
             raise TrialFailure("inconclusivo",f"Mapa/resolucao nativa invalida: {node.map_info}")
-        if node.graph()[0].count("lifecycle_manager_navigation")!=1:
+        if [n for n in node.graph()[0] if n.startswith("lifecycle_manager")]!=[NAV_MANAGER]:
             raise TrialFailure("infraestrutura","Numero incorreto de lifecycle managers")
         outcome["status_sensorial_inicial"]=verificar_perfil_sensorial(node,trial["incertezas"]=="sim",trial["seed"])
         outcome["seed_slam_efetiva"]=verificar_seed_slam(node,trial["metodo"],trial["seed"])

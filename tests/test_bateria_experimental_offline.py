@@ -103,4 +103,34 @@ class Resume(unittest.TestCase):
         finally:
             if p.poll() is None:p.kill();p.wait()
 
+class Nav2Bringup(unittest.TestCase):
+    def test_centralized_bringup_without_second_map(self):
+        import ast
+        root=Path(__file__).resolve().parents[1]
+        tree=ast.parse((root/"src/tcc_slam_bringup/launch/navigation.launch.py").read_text())
+        matches=[]
+        for node in ast.walk(tree):
+            if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=="IncludeLaunchDescription":
+                literals={n.value for n in ast.walk(node) if isinstance(n,ast.Constant) and isinstance(n.value,str)}
+                if "bringup_launch.py" in literals and "nav2_bringup" in literals:
+                    matches.append(node)
+        self.assertEqual(len(matches),1)
+        arg=next(k.value for k in matches[0].keywords if k.arg=="launch_arguments")
+        options={k.value:v.value for k,v in zip(arg.func.value.keys,arg.func.value.values) if isinstance(v,ast.Constant)}
+        self.assertEqual(options["autostart"],"True")
+        for key in ("slam","use_localization","serve_static_map","use_speed_zones","use_keepout_zones","use_composition"):
+            self.assertEqual(options[key],"False")
+
+    def test_status_progress(self):
+        from executar_bateria_oficial import progress_message
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            atomic(d/"monitor.json",{"phase":"motion","sim_s":22.0,"start_sim_s":20.0,
+                                     "infra_fresh":True,"recorder":True,
+                                     "nav_states":{"planner_server":"active","controller_server":"inactive"}})
+            msg=progress_message(d,30.)
+            self.assertIn("experimento=2.0s",msg)
+            self.assertIn("controller_server:inactive",msg)
+            self.assertNotIn("planner_server",msg)
+
 if __name__=="__main__":unittest.main()

@@ -44,6 +44,9 @@ def fingerprint(args):
     for name in ("nav2_bringup","ros_gz_sim","ros_gz_bridge","rosbag2_transport","rosbag2_storage_mcap","rclpy"):
         p=Path(get_package_share_directory(name))/"package.xml"
         packages[name]=sha(p)
+    nav2_launch=Path(get_package_share_directory("nav2_bringup"))/"launch"
+    for script in ("bringup_launch.py","navigation_launch.py","localization_launch.py"):
+        packages["nav2/"+script]=sha(nav2_launch/script)
     try: dpkg=digest(cmd(["dpkg-query","-W","-f=${Package}=${Version}\\n"],timeout=30))
     except (OSError,subprocess.SubprocessError): dpkg=None
     return {"proveniencia":prov,"worlds":maps,"packages":packages,"dpkg_sha256":dpkg,
@@ -108,6 +111,20 @@ def sample(writer,token,started,directory):
             writer.writerow([round(now-started,3),hb.get("sim_s"),pid,f[19],name,round(cpu,4),round(rss,3),command])
         except (OSError,ValueError,IndexError):pass
 
+def progress_message(directory, elapsed):
+    """Read existing heartbeat only; no ROS calls or additional subscribers."""
+    hb=read(directory/"monitor.json",{}) or {}
+    sim=hb.get("sim_s");start=hb.get("start_sim_s")
+    sim_text=f"{sim:.1f}s" if isinstance(sim,(float,int)) else "-"
+    exp_text=(f"{max(0.,sim-start):.1f}s" if isinstance(sim,(float,int)) and
+              isinstance(start,(float,int)) else "-")
+    states=hb.get("nav_states",{})
+    nav_pending=", ".join(f"{name}:{state}" for name,state in states.items() if state!="active")
+    return (f"  fase={hb.get('phase','aguardando_monitor')} | real={elapsed:.0f}s | "
+            f"sim={sim_text} | experimento={exp_text} | "
+            f"sensores={hb.get('infra_fresh','-')} | recorder={hb.get('recorder','-')}"+
+            (f" | Nav2 pendente: {nav_pending}" if nav_pending else ""))
+
 def verified_bag(directory,trial,fp):
     man=read(directory/"manifest.json")
     if not accepted_valid(man,trial,fp):return False
@@ -162,7 +179,7 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
                         f"map:={trial['mapa']}",f"slam_method:={trial['metodo']}",
                         f"incertezas:={trial['incertezas']}",f"uncertainty_seed:={trial['seed']}",
                         f"headless:={str(not args.gui).lower()}",f"graph_output_directory:={d/'graph_output'}"],env,d/"launch.log")
-            exit_since=None
+            exit_since=None; last_progress=0.
             with (d/"recursos.csv").open("w",newline="") as resources:
                 writer=csv.writer(resources);writer.writerow(["wall_s","sim_s","pid","pid_start_ticks","processo","cpu_s_acumulados","rss_MiB","comando"])
                 while True:
@@ -180,6 +197,9 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
                     if time.monotonic()-started>args.timeout_real:
                         obs={"classificacao":"inconclusivo","motivo":"Limite real de seguranca excedido; causa nao estabelecida"};break
                     sample(writer,token,started,d);resources.flush()
+                    if time.monotonic()-last_progress>=10.:
+                        print(progress_message(d,time.monotonic()-started),flush=True)
+                        last_progress=time.monotonic()
                     time.sleep(1)
             # Allow the monitor to cancel motion and finish its own journal.
             if (d/"observacao.json").exists() and monitor.poll() is None:
@@ -211,6 +231,7 @@ def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
     atomic(d/"manifest.json",man)
     if not pause and accepted_category(man["classificacao"]):
         try:
+            print("  Simulacao encerrada; auditando integridade da bag...",flush=True)
             with (d/"auditoria.log").open("wb") as f:
                 subprocess.run([sys.executable,str(WS/"auditar_aquisicao_oficial.py"),str(d)],env=baseenv,cwd=WS,
                                stdout=f,stderr=subprocess.STDOUT,check=True,timeout=900)
