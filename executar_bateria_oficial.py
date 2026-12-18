@@ -41,12 +41,15 @@ def fingerprint(args):
         if maps[file.name]!=sha(installed/file.name):
             raise PausaBateria(f"Mundo instalado divergente: {file.name}")
     packages={}
-    for name in ("nav2_bringup","ros_gz_sim","ros_gz_bridge","rosbag2_transport","rosbag2_storage_mcap","rclpy"):
+    for name in ("nav2_bringup","nav2_controller","nav2_smoother","nav2_planner",
+                 "nav2_behaviors","nav2_velocity_smoother","nav2_collision_monitor",
+                 "nav2_route","nav2_waypoint_follower",
+                 "nav2_bt_navigator","nav2_lifecycle_manager",
+                 "ros_gz_sim","ros_gz_bridge","rosbag2_transport","rosbag2_storage_mcap","rclpy"):
         p=Path(get_package_share_directory(name))/"package.xml"
         packages[name]=sha(p)
-    nav2_launch=Path(get_package_share_directory("nav2_bringup"))/"launch"
-    for script in ("bringup_launch.py","navigation_launch.py","localization_launch.py"):
-        packages["nav2/"+script]=sha(nav2_launch/script)
+    nav2_launch=Path(get_package_share_directory("nav2_bringup"))/"launch/navigation_launch.py"
+    packages["nav2/navigation_launch.py"]=sha(nav2_launch)
     try: dpkg=digest(cmd(["dpkg-query","-W","-f=${Package}=${Version}\\n"],timeout=30))
     except (OSError,subprocess.SubprocessError): dpkg=None
     return {"proveniencia":prov,"worlds":maps,"packages":packages,"dpkg_sha256":dpkg,
@@ -120,10 +123,12 @@ def progress_message(directory, elapsed):
               isinstance(start,(float,int)) else "-")
     states=hb.get("nav_states",{})
     nav_pending=", ".join(f"{name}:{state}" for name,state in states.items() if state!="active")
+    chain_pending=", ".join(t for t,ok in hb.get("nav_velocity_chain",{}).items() if not ok)
     return (f"  fase={hb.get('phase','aguardando_monitor')} | real={elapsed:.0f}s | "
             f"sim={sim_text} | experimento={exp_text} | "
             f"sensores={hb.get('infra_fresh','-')} | recorder={hb.get('recorder','-')}"+
-            (f" | Nav2 pendente: {nav_pending}" if nav_pending else ""))
+            (f" | Nav2 pendente: {nav_pending}" if nav_pending else "")+
+            (f" | cadeia de comando pendente: {chain_pending}" if chain_pending else ""))
 
 def verified_bag(directory,trial,fp):
     man=read(directory/"manifest.json")

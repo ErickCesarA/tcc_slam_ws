@@ -196,26 +196,43 @@ def generate_launch_description():
             PathJoinSubstitution([
                 FindPackageShare("nav2_bringup"),
                 "launch",
-                "bringup_launch.py",
+                "navigation_launch.py",
             ])
         ),
         launch_arguments={
             "use_sim_time": use_sim_time,
             "params_file": nav2_params,
-            "autostart": "True",
-            # A localizacao e o mapa continuam sendo fornecidos pelo MRPT.
-            # O bringup centralizado ativa os servidores via lifecycle_manager_nav2.
-            "slam": "False",
-            "use_localization": "False",
-            "serve_static_map": "False",
-            "use_keepout_zones": "False",
-            "use_speed_zones": "False",
-            "use_composition": "False",
+            "autostart": "False",
         }.items(),
     )
 
-    # Nas versoes com gerenciador centralizado, navigation_launch.py isolado
-    # nao ativa os servidores. O bringup cria um unico lifecycle manager.
+    # ============================================================
+    # 6. LIFECYCLE MANAGER
+    # ============================================================
+
+    lifecycle_manager = Node(
+        package="nav2_lifecycle_manager",
+        executable="lifecycle_manager",
+        name="lifecycle_manager_navigation",
+        output="screen",
+        parameters=[{
+            "use_sim_time": use_sim_time,
+            "autostart": True,
+            "bond_timeout": 15.0,
+            "node_names": [
+                "controller_server",
+                "smoother_server",
+                "planner_server",
+                "route_server",
+                "behavior_server",
+                "velocity_smoother",
+                "collision_monitor",
+                "bt_navigator",
+                "waypoint_follower",
+            ],
+        }],
+    )
+
     # ============================================================
     # 7. CALLBACK: FINALIZACAO DO BOOTSTRAP
     # ============================================================
@@ -296,6 +313,8 @@ def generate_launch_description():
             ),
 
             navigation_launch,
+
+            lifecycle_manager,
 
         ]
 

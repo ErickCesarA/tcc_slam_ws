@@ -104,22 +104,54 @@ class Resume(unittest.TestCase):
             if p.poll() is None:p.kill();p.wait()
 
 class Nav2Bringup(unittest.TestCase):
-    def test_centralized_bringup_without_second_map(self):
+    def test_original_navigation_launch_and_manager(self):
         import ast
         root=Path(__file__).resolve().parents[1]
         tree=ast.parse((root/"src/tcc_slam_bringup/launch/navigation.launch.py").read_text())
-        matches=[]
-        for node in ast.walk(tree):
-            if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=="IncludeLaunchDescription":
-                literals={n.value for n in ast.walk(node) if isinstance(n,ast.Constant) and isinstance(n.value,str)}
-                if "bringup_launch.py" in literals and "nav2_bringup" in literals:
-                    matches.append(node)
-        self.assertEqual(len(matches),1)
-        arg=next(k.value for k in matches[0].keywords if k.arg=="launch_arguments")
-        options={k.value:v.value for k,v in zip(arg.func.value.keys,arg.func.value.values) if isinstance(v,ast.Constant)}
-        self.assertEqual(options["autostart"],"True")
-        for key in ("slam","use_localization","serve_static_map","use_speed_zones","use_keepout_zones","use_composition"):
-            self.assertEqual(options[key],"False")
+        expected=["controller_server","smoother_server","planner_server","route_server",
+                  "behavior_server","velocity_smoother","collision_monitor","bt_navigator",
+                  "waypoint_follower"]
+        def assignment(name):
+            return next(n.value for n in ast.walk(tree) if isinstance(n,ast.Assign)
+                and any(isinstance(t,ast.Name) and t.id==name for t in n.targets))
+        launch=assignment("navigation_launch")
+        self.assertIn("navigation_launch.py",{n.value for n in ast.walk(launch) if isinstance(n,ast.Constant)})
+        self.assertNotIn("bringup_launch.py",{n.value for n in ast.walk(launch) if isinstance(n,ast.Constant)})
+        arg=next(k.value for k in launch.keywords if k.arg=="launch_arguments")
+        opts={k.value:v for k,v in zip(arg.func.value.keys,arg.func.value.values)}
+        self.assertEqual(opts["autostart"].value,"False")
+        manager=assignment("lifecycle_manager")
+        kws={k.arg:k.value for k in manager.keywords}
+        self.assertEqual(kws["name"].value,"lifecycle_manager_navigation")
+        params=kws["parameters"].elts[0]
+        fields={k.value:v for k,v in zip(params.keys,params.values)}
+        self.assertTrue(fields["autostart"].value)
+        self.assertEqual(fields["bond_timeout"].value,15.)
+        self.assertEqual(ast.literal_eval(fields["node_names"]),expected)
+        monitor_tree=ast.parse((root/"monitor_ensaio_oficial.py").read_text())
+        monitored=next(n.value for n in ast.walk(monitor_tree) if isinstance(n,ast.Assign)
+                       and any(isinstance(t,ast.Name) and t.id=="NAV_ACTIVE" for t in n.targets))
+        self.assertEqual(list(ast.literal_eval(monitored)),expected)
+        manager_name=next(n.value for n in ast.walk(monitor_tree) if isinstance(n,ast.Assign)
+                       and any(isinstance(t,ast.Name) and t.id=="NAV_MANAGER" for t in n.targets))
+        self.assertEqual(manager_name.value,kws["name"].value)
+
+    def test_detect_original_worker_fatal_log(self):
+        import ast,types
+        root=Path(__file__).resolve().parents[1]
+        tree=ast.parse((root/"monitor_ensaio_oficial.py").read_text())
+        method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=="nav_launch_failure")
+        ns={}
+        exec(compile(ast.Module(body=[method],type_ignores=[]),"<nav log>","exec"),ns)
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            context=types.SimpleNamespace(directory=d,nav_log_pos=0,nav_log_tail="")
+            self.assertIsNone(ns["nav_launch_failure"](context))
+            (d/"launch.log").write_text("Normal initialization\n[lifecycle_manager_navigation] Failed to bring")
+            self.assertIsNone(ns["nav_launch_failure"](context))
+            with (d/"launch.log").open("a") as f:f.write(" up all requested nodes. Aborting bringup.\n")
+            self.assertIn("Failed to bring up all requested nodes",ns["nav_launch_failure"](context))
+            self.assertIsNone(ns["nav_launch_failure"](context))
 
     def test_status_progress(self):
         from executar_bateria_oficial import progress_message

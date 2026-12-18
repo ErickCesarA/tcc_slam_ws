@@ -26,12 +26,14 @@ from executar_experimento import (MonitorExperimento, verificar_perfil_sensorial
 from protocolo_oficial import CORE, DIAGNOSTICS, NODES, atomic, read, startup_classification
 
 FRESH_S = 10.0  # wall time infrastructure watchdog, not a scientific timeout
-NAV_ACTIVE = ("controller_server", "planner_server", "bt_navigator",
-              "behavior_server", "velocity_smoother", "collision_monitor")
+# Mesma lista do Lifecycle Manager do navigation.launch.py original.
+NAV_ACTIVE = ("controller_server", "smoother_server", "planner_server",
+              "route_server", "behavior_server", "velocity_smoother",
+              "collision_monitor", "bt_navigator", "waypoint_follower")
 STARTUP_MAX = 550.0
 NAV_MANAGER_MAX = 25.0  # apos a prontidao pre-Nav2
 NAV_ACTIVATION_MAX = 90.0  # limite de seguranca real, nao experimental
-NAV_MANAGER = "lifecycle_manager_nav2"
+NAV_MANAGER = "lifecycle_manager_navigation"
 CONTROLLER_START_MAX = 35.0
 
 
@@ -50,6 +52,10 @@ class Monitor(MonitorExperimento):
         self.map_info=None; self.map_known=False
         self.nav_states={name:"sem_servico" for name in NAV_ACTIVE}
         self.nav_actions_ready=False
+        self.nav_velocity_chain={}
+        self.nav_velocity_endpoints={}
+        self.nav_log_pos=0
+        self.nav_log_tail=""
         self.last_gate={}
         self.journal=(directory/"eventos_monitor.jsonl").open("a",encoding="utf-8",buffering=1)
         super().__init__(trial["movimentacao"])
@@ -141,6 +147,8 @@ class Monitor(MonitorExperimento):
                 "nodes":methods,"start_sim_s":self.event_start,
                 "event_count":len(self.eventos_monitor),
                 "nav_states":self.nav_states,"nav_actions_ready":self.nav_actions_ready,
+                "nav_velocity_chain":self.nav_velocity_chain,
+                "nav_velocity_endpoints":self.nav_velocity_endpoints,
                 "lifecycle_managers":[n for n in methods if n.startswith("lifecycle_manager")]})
             self.status_write=now
 
@@ -152,7 +160,7 @@ class Monitor(MonitorExperimento):
         if self.erro_eventos:
             raise TrialFailure("inconclusivo",self.erro_eventos)
 
-    def nav_ready(self):
+    def nav_ready(self, phase='pre_nav'):
         self.nav_actions_ready=bool(self.nav_disponivel() and self.plan_client.server_is_ready())
         futures={}
         for name,client in self.state_clients.items():
@@ -161,7 +169,7 @@ class Monitor(MonitorExperimento):
                 futures[name]=client.call_async(GetState.Request())
         deadline=time.monotonic()+3.
         while time.monotonic()<deadline and not all(f.done() for f in futures.values()):
-            self.step("pre_nav")
+            self.step(phase)
         for name,f in futures.items():
             if not f.done():
                 f.cancel()
@@ -173,8 +181,47 @@ class Monitor(MonitorExperimento):
             except Exception:
                 self.nav_states[name]="erro_resposta"
         managers=[n for n in self.graph()[0] if n.startswith("lifecycle_manager")]
+        def endpoints(topic):
+            return (
+                {p.node_name for p in self.get_publishers_info_by_topic(topic)},
+                {p.node_name for p in self.get_subscriptions_info_by_topic(topic)},
+            )
+        # Verifica apenas as ligacoes obrigatorias; recorder/observadores nao
+        # interferem na validacao. O collision_monitor deve continuar a publicar
+        # o comando final entregue ao bridge, sem bypass pelo controlador.
+        for topic,publisher,subscriber in (
+            ("/cmd_vel_nav","controller_server","velocity_smoother"),
+            ("/cmd_vel_smoothed","velocity_smoother","collision_monitor"),
+            ("/cmd_vel","collision_monitor","sensor_bridge"),
+        ):
+            pubs,subs=endpoints(topic)
+            self.nav_velocity_endpoints[topic]={"publishers":sorted(pubs),"subscribers":sorted(subs)}
+            self.nav_velocity_chain[topic]=bool(publisher in pubs and subscriber in subs)
+            if topic=="/cmd_vel":
+                # O bridge deve receber o monitor de colisao, nao o comando
+                # direto dos servidores de movimento. Entidades adicionais
+                # observadas (ex.: bootstrap em retirada DDS) ficam no log.
+                self.nav_velocity_chain[topic]=self.nav_velocity_chain[topic] and not (
+                    pubs & {"controller_server","behavior_server","velocity_smoother"})
         return (managers==[NAV_MANAGER] and self.nav_actions_ready and
                 all(state=="active" for state in self.nav_states.values()))
+
+    def nav_launch_failure(self):
+        """Reaproveita a deteccao de falha fatal do worker original."""
+        try:
+            with (self.directory/"launch.log").open("rb") as f:
+                f.seek(self.nav_log_pos)
+                raw=f.read()
+                self.nav_log_pos=f.tell()
+        except FileNotFoundError:
+            return None
+        text=self.nav_log_tail+raw.decode("utf-8",errors="replace")
+        lines=text.split("\n")
+        self.nav_log_tail=lines.pop()
+        for line in lines:
+            if "lifecycle_manager" in line and "Failed to bring up all requested nodes" in line:
+                return line.strip()
+        return None
 
     def gate(self):
         pre_nav=read(self.directory/"readiness_monitor_pre_nav.json")
@@ -250,12 +297,29 @@ def execute(config):
                 raise TrialFailure("infraestrutura",f"Lifecycle manager Nav2 esperado ausente: {managers}")
             if time.monotonic()-last_probe<1.:continue
             last_probe=time.monotonic()
+            failure=node.nav_launch_failure()
+            if failure:
+                raise TrialFailure("infraestrutura","Falha fatal de inicializacao Nav2: "+failure)
             if node.nav_ready():break
             if elapsed>=NAV_ACTIVATION_MAX:
-                raise TrialFailure("inconclusivo",f"Nav2 nao ativo dentro do limite real; estados={node.nav_states}, actions={node.nav_actions_ready}")
+                raise TrialFailure("inconclusivo",f"Nav2 nao ativo dentro do limite real; estados={node.nav_states}, actions={node.nav_actions_ready}, cmd_vel={node.nav_velocity_chain}")
         else:
             gate=node.gate()
             raise TrialFailure(*(gate or ("inconclusivo","Limite real de inicializacao; origem nao confirmada")))
+        # O worker original liberava a aquisicao apos lifecycle ativo/actions.
+        # Antes da movimentacao oficial, aguarde separadamente a descoberta
+        # dos endpoints da cadeia de comando, sem confundir com lifecycle.
+        phase="pre_motion"
+        chain_deadline=time.monotonic()+20.
+        nav_ok=True
+        while not (nav_ok and len(node.nav_velocity_chain)==3 and all(node.nav_velocity_chain.values())):
+            if time.monotonic()>=chain_deadline:
+                raise TrialFailure("infraestrutura",f"Prontidao de comando nao confirmada: estados={node.nav_states}, endpoints={node.nav_velocity_endpoints}")
+            node.step(phase)
+            nav_ok=node.nav_ready(phase)
+            failure=node.nav_launch_failure()
+            if failure:
+                raise TrialFailure("infraestrutura","Nav2 perdeu a prontidao antes da movimentacao: "+failure)
         if not node.fresh():
             raise TrialFailure("infraestrutura","Sensores/clock ausentes antes do inicio da movimentacao")
         if not node.map_known or not node.map_info or abs(node.map_info["resolution"]-.05)>1e-6:
