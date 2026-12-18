@@ -1,0 +1,163 @@
+# Etapa 3 — aquisição automatizada, candidata à validação integrada
+
+Esta atualização é incremental: deve ser aplicada na raiz do repositório Git
+existente, sobre a etapa 2. Não é um workspace novo. A execução oficial depende
+da validação integrada e da revisão dos analisadores na etapa seguinte.
+
+## Protocolo
+
+- 144 IDs canônicos (1–72 nominais, 101–172 adversos): 3 métodos × 4 mapas ×
+  2 movimentações × 2 condições × 3 repetições.
+- 24 blocos (mapa, movimentação, repetição); ordem dos blocos e dos seis ensaios
+  por bloco aleatorizada com semente fixa 20261218. A ordem não altera IDs.
+- A semente experimental é compartilhada entre os três métodos e as duas
+  condições no mesmo bloco. Os streams individuais dos sensores vêm da etapa 2.
+  Isso não significa que as mesmas leituras físicas ocorram quando trajetórias
+  divergem, nem que os algoritmos sejam determinísticos bit a bit.
+- Mesmo simulador, bootstrap, configuração Nav2, parâmetros previamente definidos
+  para cada método, perfil sensorial, modo de visualização, registro e critério
+  de duração. O gravador é iniciado antes da simulação. A etapa de prontidão
+  confirma assinaturas antes do SLAM/bootstrap; o controlador só inicia depois
+  de bootstrap e lifecycle Nav2. Os tópicos de navegação e os de diagnóstico
+  específicos de cada método são registrados conforme disponíveis.
+- Fronteiras: janela de 180 s de relógio simulado a partir do evento
+  EXPLORATION_STARTED (45 s no piloto). Não depende de achar o primeiro objetivo.
+- Rota fixa: início ROUTE_STARTED, fim ROUTE_COMPLETED ou ROUTE_FAILED;
+  limite de 60 s simulados por objetivo, 300 s simulados para a rota.
+  Registra rotas parciais. Limites reais são apenas guardas de comunicação
+  e segurança do executor; não são duração científica.
+- Nenhuma análise ATE/RPE, gráfico ou agregação enquanto o simulador está ativo.
+  Medição leve de CPU cumulativa e RSS por PID em intervalos de aproximadamente
+  1 s real, com relógio simulado associado. CPU/RSS e RTF poderão ser calculados
+  na próxima etapa; ferramentas de medição e gravação ainda consomem recursos.
+- A cada tentativa, domínio ROS isolado (por padrão 41 e descoberta localhost),
+  novo GZ_PARTITION e token exclusivo. Encerramento do controlador/monitor,
+  launch e gravador (flush), seguido da limpeza dos processos do token,
+  sem pkill global. Não inicie outros nós nesse domínio.
+- Auditoria MCAP após cada ensaio: cobertura de sensores desde bootstrap,
+  frequências mínimas fixas (LiDAR 8 Hz; IMU 40 Hz; odom, TF e GT 5 Hz
+  simulados), lacunas máximas de 1 s, pareamento de timestamps raw/relay e
+  odom/TF de 95%, igualdade de pose odom/TF, ausência de reset de clock e TF
+  duplicada, presença do status sensorial e TF estática, eventos independentes
+  conferidos contra a bag. Critérios de aquisição, não de acurácia SLAM.
+  Os limiares devem ser confirmados no piloto; não alterá-los por resultado.
+- A classificação exige evidência, não uma suposição sobre o algoritmo.
+  A ausência de um mapa/TF do método com bootstrap e infraestrutura saudável,
+  ou desaparecimento do nó SLAM com sensores saudáveis, pode ser uma falha
+  funcional. Uma rota incompleta ou fronteiras sem objetivo são resultados
+  operacionais; não se atribui automaticamente a causa ao SLAM.
+- A auditoria não exige mapa para falha funcional. Eventos ou dados insuficientes
+  impedem conclusões quantitativas. Não sintetiza dados, não substitui dados
+  faltantes por zeros e não repete um resultado por baixa qualidade do método.
+
+## Classificações e retomada
+
+| Classificação | Tratamento |
+|---|---|
+| concluido | Bag validada se aquisição íntegra; sem repetição |
+| falha_funcional | Evidência de falha do método; preserve a bag e não repita se íntegra |
+| falha_operacional | Resultado da navegação/rota; preserve a bag e não repita se íntegra |
+| infraestrutura | Tentativa rejeitada; nova tentativa com o mesmo ID e seed (até o teto) |
+| inconclusivo | Retenha evidências; revisão necessária, não repetir automaticamente |
+| interrompido | Nova tentativa possível; preserve a tentativa incompleta |
+
+Padrão: no máximo duas tentativas por ID. A bateria segue para os demais IDs
+quando esgotado o teto ou após falha inconclusiva. A falta de espaço, domínio
+ocupado, alteração de versão, integridade comprometida ou limpeza incompleta
+pausa a campanha. Ctrl+C preserva o progresso. Uma interrupção abrupta sem
+recibo fica inconclusiva, exigindo investigação. Não se sobrescreve uma bag
+aceita. Após investigar um problema de infraestrutura, pode-se retomar com
+`--tentativas-extras 1` (novo teto total 3); essa opção não reexecuta falhas
+funcionais/operacionais ou resultados inconclusivos. Se houver inconclusivos,
+não declare 144 registros oficiais válidos. Uma revisão de causa e resolução
+documentada é necessária. Não há garantia de disponibilidade contínua de
+simulador, disco, energia e middleware.
+
+## Aplicação e testes
+
+Aplique os arquivos da atualização na raiz de `~/tcc_slam_ws`, mantendo
+`.git` e o histórico. Confira `git status --short`, `git diff` e use
+`colcon build --base-paths src` para que backups de outros workspaces não
+sejam descobertos. Faça commit **somente do código**, depois de revisar.
+
+```bash
+cd ~/tcc_slam_ws
+source /opt/ros/lyrical/setup.bash
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+source install/setup.bash
+python3 -m unittest discover -s tests -v
+python3 executar_bateria_oficial.py --modo oficial --planejar
+python3 executar_bateria_oficial.py --modo piloto --planejar
+```
+
+Depois de commit limpo e sem outros launches ativos:
+
+```bash
+python3 executar_bateria_oficial.py --modo piloto --campanha piloto_etapa3
+```
+
+O piloto são 12 ensaios (mapa 1, fronteiras; mapa 2, rota fixa; três métodos;
+dois perfis), com IDs separados acima de 900. O modo padrão é headless,
+para reduzir carga de GUI; se necessário use `--gui` desde o início de
+uma nova campanha. Não misture modos entre piloto e oficial. Confirme
+compatibilidade EGL/headless na máquina. A reserva de espaço padrão é 8 GiB
+(floor; não é estimativa de espaço total). Meça tamanho real das bags piloto
+e estime a campanha inteira, incluindo margem e tentativas. Se necessário,
+ajuste a reserva antes de iniciar o piloto; ela fica congelada.
+
+Para retomar execute o mesmo comando (e mesmos argumentos); não apague as
+tentativas. Não rode os scripts legados `executar_bateria_tcc.py` ou
+`analisar_bateria.py` para produzir o resultado oficial.
+
+Diretórios locais, excluídos do Git:
+
+```text
+campanhas_tcc/<campanha>/
+  campaign.json       # ambiente, commit, hashes e configuração congelados
+  plano.json          # todos os ensaios e ordem de execução
+  resumo.json         # estado/contagem atual
+  resumo.csv
+  bags/<exp>/         # somente aquisições aprovadas em integridade
+    manifest.json
+    observacao.json
+    bootstrap.json
+    auditoria_aquisicao.json
+    eventos_monitor.json
+    eventos_monitor.jsonl
+    recursos.csv
+    dados/ground_truth/metadata.yaml + MCAP
+    launch.log, monitor.log, gravacao.log, auditoria.log, ros_logs/
+  tentativas/<id>/<n>/ # recibos e aquisições rejeitadas, se houver
+```
+
+O comprovante de aceite inclui hashes de metadados, arquivos MCAP e
+eventos monitorados. O estado do Git precisa ser limpo, a configuração
+instalada precisa coincidir com a fonte, e as versões/hashes registrados
+precisam ser compatíveis com a campanha. Recompilar ou mudar a máquina
+pode alterar os hashes; não misture as campanhas.
+
+O executor oferece modo oficial, bloqueado até a aprovação das 12
+aquisições piloto com início real de movimentação e fingerprint idêntico,
+mais uma tag Git que aponte para o HEAD:
+
+```bash
+# SOMENTE após aprovação da etapa de análise/piloto e autorização para os 144
+git tag tcc-oficial-v1
+python3 executar_bateria_oficial.py --modo oficial --campanha oficial_v1 \
+  --piloto-aprovado piloto_etapa3 --tag tcc-oficial-v1
+```
+
+## Limitações e próximos passos
+
+A compilação da etapa 2 foi confirmada pelos logs do workspace do usuário.
+A etapa 3 foi validada por testes offline e inspeção de código; o ambiente
+de desenvolvimento aqui não contém ROS 2 Lyrical/Gazebo, logo integração,
+QoS/discovery, taxas, estabilidade, tempo e resultados não foram verificados
+em simulação. A rotina de aquisição será confirmada com o piloto. Os
+analisadores anteriores esperam o protocolo legado de primeiro objetivo
+e diretórios antigos; não interpretar ainda a nova campanha por eles.
+Na etapa 4, adaptar os analisadores e comparadores à nova janela,
+incluir cobertura temporal de estimativa, taxas de sucesso, rotas parciais,
+erros e estatísticas pareadas, recursos e relatórios, e validar com o
+piloto antes de congelar a versão. O TCC deve distinguir as 144 execuções
+preliminares das novas 144 oficiais e não reutilizar os números antigos.

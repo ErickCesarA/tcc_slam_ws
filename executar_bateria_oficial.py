@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Campaign supervisor. All acquisition processes are isolated and sequential."""
+from __future__ import annotations
+import argparse
+import csv
+import fcntl
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import uuid
+from protocolo_oficial import (VERSION, COMMON, DIAGNOSTICS, make_plan, atomic, read,
+                               digest, sha, accepted_valid, accepted_category, retryable)
+
+WS=Path(__file__).resolve().parent
+ROOT=WS/"campanhas_tcc"
+class PauseCampaign(RuntimeError): pass
+
+def cmd(args, env=None, timeout=30):
+    return subprocess.run(args,cwd=WS,env=env,check=True,capture_output=True,text=True,timeout=timeout).stdout.strip()
+
+def fingerprint(args):
+    from executar_experimento import registrar_proveniencia
+    from ament_index_python.packages import get_package_share_directory
+    if Path(cmd(["git","rev-parse","--show-toplevel"])).resolve()!=WS:
+        raise PauseCampaign("Execute no repositorio original.")
+    if cmd(["git","status","--porcelain"]):
+        raise PauseCampaign("Git possui alteracoes. Revise e faca commit antes da aquisicao.")
+    worlds=WS/"src/tcc_slam_description/worlds"
+    prov=registrar_proveniencia(WS,worlds/"tcc_world.sdf")
+    installed=Path(get_package_share_directory("tcc_slam_description"))/"worlds"
+    maps={}
+    for file in sorted(worlds.glob("tcc_world*.sdf")):
+        maps[file.name]=sha(file)
+        if maps[file.name]!=sha(installed/file.name):
+            raise PauseCampaign(f"Mundo instalado divergente: {file.name}")
+    packages={}
+    for name in ("nav2_bringup","ros_gz_sim","ros_gz_bridge","rosbag2_transport","rosbag2_storage_mcap","rclpy"):
+        p=Path(get_package_share_directory(name))/"package.xml"
+        packages[name]=sha(p)
+    try: dpkg=digest(cmd(["dpkg-query","-W","-f=${Package}=${Version}\\n"],timeout=30))
+    except (OSError,subprocess.SubprocessError): dpkg=None
+    return {"proveniencia":prov,"worlds":maps,"packages":packages,"dpkg_sha256":dpkg,
+            "host":platform.node(),"machine":platform.machine(),"cpu_count":os.cpu_count(),
+            "environment":{k:os.environ.get(k) for k in ("ROS_DISTRO","RMW_IMPLEMENTATION","CYCLONEDDS_URI","FASTRTPS_DEFAULT_PROFILES_FILE","AMENT_PREFIX_PATH","ROS_SECURITY_ENABLE")},
+            "headless":not args.gui,"domain":args.domain,"timeout_real":args.timeout_real,
+            "min_livre_gb":args.min_livre_gb,"version":VERSION}
+
+def available_space():return shutil.disk_usage(ROOT).free/1024**3
+
+def token_pids(token):
+    # Linux process ownership is identified by the unique token, not process name.
+    needle=("TCC_RUN_TOKEN="+token).encode()
+    pids=[]
+    for p in Path("/proc").iterdir():
+        if not p.name.isdigit():continue
+        try:
+            if needle in (p/"environ").read_bytes().split(b"\0"):pids.append(int(p.name))
+        except (OSError,PermissionError):pass
+    return pids
+
+def stop(proc, timeout=12):
+    if proc is None:return
+    for sig,wait in ((signal.SIGINT,timeout),(signal.SIGTERM,4),(signal.SIGKILL,3)):
+        try:os.killpg(proc.pid,sig)
+        except ProcessLookupError:pass
+        try:proc.wait(timeout=wait)
+        except subprocess.TimeoutExpired:continue
+        return
+    raise PauseCampaign("Nao foi possivel finalizar processo filho.")
+
+def scrub(token):
+    for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGKILL):
+        pids=token_pids(token)
+        if not pids:return
+        for pid in pids:
+            try:os.kill(pid,sig)
+            except ProcessLookupError:pass
+        time.sleep(1)
+    if token_pids(token):raise PauseCampaign("Processos da tentativa ainda ativos. Campanha pausada.")
+
+def launch(args,env,log):
+    with log.open("wb") as f:
+        return subprocess.Popen(args,cwd=WS,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+
+def graph_empty(env):
+    listing=cmd(["ros2","node","list","--no-daemon"],env,timeout=20)
+    if any(l.strip().startswith("/") and not l.strip().startswith("/_ros2") for l in listing.splitlines()):
+        raise PauseCampaign("Dominio ROS ocupado; encerre o launch/bags externos ou escolha dominio exclusivo:\n"+listing)
+
+def sample(writer,token,started,directory):
+    now=time.monotonic()
+    hb=read(directory/"monitor.json",{}) or {}
+    for pid in token_pids(token):
+        try:
+            raw=Path(f"/proc/{pid}/stat").read_text()
+            name=raw[raw.index("(")+1:raw.rindex(")")]
+            f=raw[raw.rindex(")")+2:].split()
+            cpu=(int(f[11])+int(f[12]))/os.sysconf("SC_CLK_TCK")
+            rss=int(f[21])*os.sysconf("SC_PAGE_SIZE")/1024**2
+            command=Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0",b" ").decode(errors="replace")
+            writer.writerow([round(now-started,3),hb.get("sim_s"),pid,f[19],name,round(cpu,4),round(rss,3),command])
+        except (OSError,ValueError,IndexError):pass
+
+def verified_bag(directory,trial,fp):
+    man=read(directory/"manifest.json")
+    if not accepted_valid(man,trial,fp):return False
+    audit=man["auditoria_aquisicao"];bag=directory/"dados/ground_truth"
+    try:
+        if sha(bag/"metadata.yaml")!=audit["metadata_sha256"]:return False
+        for item in audit["bag_files"]:
+            p=bag/item["name"]
+            if not p.resolve().is_relative_to(bag.resolve()) or p.stat().st_size!=item["bytes"] or sha(p)!=item["sha256"]:return False
+        return bool(audit["bag_files"]) and sha(directory/"eventos_monitor.json")==man["eventos_monitor_sha256"]
+    except (OSError,KeyError,ValueError):return False
+
+def manifest_for(trial,fp,provenance,idx,token):
+    m=trial["mapa"]; route=WS/f"src/tcc_slam_exploration/routes/mapa_{m}.json"
+    return {"experimento":trial["id"],"slam_method":trial["metodo"],"map_id":m,
+            "world_name":"tcc_world"+(f"_{m}" if m>1 else ""),"modo_experimento":trial["movimentacao"],
+            "duracao_configurada_s":trial["duracao"],"nome_pasta":trial["pasta"],
+            "criterio_encerramento":"route_completed_or_failed" if trial["duracao"] is None else "duracao_simulada",
+            "rota_id":m if trial["duracao"] is None else None,"rota_sha256":sha(route) if trial["duracao"] is None else None,
+            "perfil_sensores":"adverso" if trial["incertezas"]=="sim" else "nominal",
+            "incertezas":trial["incertezas"]=="sim","seed_incertezas":trial["seed"] if trial["incertezas"]=="sim" else None,
+            "seed_experimental":trial["seed"],"experimento_nominal":trial["id_nominal"] if trial["incertezas"]=="sim" else None,
+            "plano_experimento":trial,"fingerprint_sha256":fp,"tentativa":idx,"run_token":token,
+            "estado_execucao":"iniciado","versao_protocolo":VERSION,"versao_aquisicao":"oficial_v1",
+            **provenance["proveniencia"]}
+
+def acquire(args,trial,fp,provenance,attempt,idx,baseenv):
+    d=attempt/"ensaio";d.mkdir(parents=True)
+    (d/"dados").mkdir();(d/"ros_logs").mkdir()
+    token=uuid.uuid4().hex
+    env={**baseenv,"TCC_RUN_TOKEN":token,"GZ_PARTITION":"tcc_"+token,
+         "ROS_LOG_DIR":str(d/"ros_logs"),"TCC_PHASE_REPORT_DIR":str(d),
+         "TCC_BOOTSTRAP_REPORT":str(d/"bootstrap.json"),"TCC_REQUIRE_RECORDER":"1"}
+    atomic(attempt/"token.json",{"token":token})
+    man=manifest_for(trial,fp,provenance,idx,token);atomic(d/"manifest.json",man)
+    atomic(d/"config.json",{"trial":trial,"directory":str(d)})
+    obs={"classificacao":"inconclusivo","motivo":"Observacao ausente"}
+    recorder=monitor=sim=None;started=time.monotonic();pause=None
+    try:
+        rec_cmd=["ros2","bag","record","-s","mcap","--output",str(d/"dados/ground_truth"),
+                 "--include-hidden-topics","--topics",*COMMON,*DIAGNOSTICS[trial["metodo"]]]
+        recorder=launch(rec_cmd,env,d/"gravacao.log")
+        monitor=launch([sys.executable,str(WS/"monitor_ensaio_oficial.py"),"--config",str(d/"config.json")],env,d/"monitor.log")
+        deadline=time.monotonic()+45
+        while not (d/"monitor_ready.json").exists():
+            if recorder.poll() is not None:obs={"classificacao":"infraestrutura","motivo":"Recorder encerrou na inicializacao"};break
+            if monitor.poll() is not None:obs=read(d/"observacao.json",obs);break
+            if time.monotonic()>deadline:obs={"classificacao":"infraestrutura","motivo":"Recorder nao pronto"};break
+            time.sleep(.2)
+        else:
+            sim=launch(["ros2","launch","tcc_slam_bringup","navigation.launch.py",
+                        f"map:={trial['mapa']}",f"slam_method:={trial['metodo']}",
+                        f"incertezas:={trial['incertezas']}",f"uncertainty_seed:={trial['seed']}",
+                        f"headless:={str(not args.gui).lower()}",f"graph_output_directory:={d/'graph_output'}"],env,d/"launch.log")
+            exit_since=None
+            with (d/"recursos.csv").open("w",newline="") as resources:
+                writer=csv.writer(resources);writer.writerow(["wall_s","sim_s","pid","pid_start_ticks","processo","cpu_s_acumulados","rss_MiB","comando"])
+                while True:
+                    if available_space()<args.min_livre_gb:
+                        obs={"classificacao":"interrompido","motivo":"Espaco livre abaixo da reserva"};pause="Espaco insuficiente";break
+                    if recorder.poll() is not None:
+                        obs={"classificacao":"infraestrutura","motivo":"Recorder terminou durante aquisicao"};break
+                    if monitor.poll() is not None:
+                        obs=read(d/"observacao.json",obs);break
+                    if sim.poll() is not None:
+                        exit_since=exit_since or time.monotonic()
+                        if time.monotonic()-exit_since>5:
+                            obs=read(d/"observacao.json",{"classificacao":"inconclusivo","motivo":"Launch terminou sem evidencia causal"})
+                            break
+                    if time.monotonic()-started>args.timeout_real:
+                        obs={"classificacao":"inconclusivo","motivo":"Limite real de seguranca excedido; causa nao estabelecida"};break
+                    sample(writer,token,started,d);resources.flush()
+                    time.sleep(1)
+            # Allow the monitor to cancel motion and finish its own journal.
+            if (d/"observacao.json").exists() and monitor.poll() is None:
+                try:monitor.wait(timeout=8)
+                except subprocess.TimeoutExpired:pass
+            if exit_since and obs.get("classificacao")=="infraestrutura" and not any((read(d/f,{}) or {}).get("status")=="failed" for f in ("navigation_gate_pre_slam.json","readiness_monitor_pre_slam.json","readiness_monitor_pre_nav.json")):
+                obs={"classificacao":"inconclusivo","motivo":"Launch terminou; causa da perda da infraestrutura nao demonstrada"}
+    except KeyboardInterrupt:
+        obs={"classificacao":"interrompido","motivo":"Interrupcao solicitada pelo usuario"};pause="Interrompido pelo usuario"
+    except Exception as ex:
+        obs={"classificacao":"inconclusivo","motivo":f"Supervisor: {type(ex).__name__}: {ex}"}
+        if isinstance(ex,PauseCampaign):pause=str(ex)
+    finally:
+        try:
+            # Stop motion first, then simulator, then flush the recorder.
+            stop(monitor);stop(sim);stop(recorder,30);scrub(token)
+        except (PauseCampaign,KeyboardInterrupt) as ex:
+            pause=f"Limpeza de processos incompleta: {ex}";obs={"classificacao":"interrompido","motivo":pause}
+    man.update(observacao=obs,classificacao=obs["classificacao"],motivo_encerramento=obs["motivo"],
+               wall_total_s=time.monotonic()-started,bootstrap=read(d/"bootstrap.json"),
+               status_sensorial_inicial=obs.get("status_sensorial_inicial"),status_sensorial_final=obs.get("status_sensorial_final"),
+               seed_slam_efetiva=obs.get("seed_slam_efetiva"),
+               inicio_simulado_s=obs.get("inicio_simulado_s"),fim_previsto_simulado_s=obs.get("fim_previsto_simulado_s"),
+               fim_observado_simulado_s=obs.get("fim_observado_simulado_s"),
+               rota_concluida=obs.get("rota_concluida"),
+               perfil_sensorial_sha256=(obs.get("status_sensorial_inicial") or {}).get("profile_sha256"),
+               perfil_sensorial_parametros=(obs.get("status_sensorial_inicial") or {}).get("profile"),
+               consumidores_sensores_antes_gravacao=obs.get("consumidores_sensores"))
+    atomic(d/"manifest.json",man)
+    if not pause and accepted_category(man["classificacao"]):
+        try:
+            with (d/"auditoria.log").open("wb") as f:
+                subprocess.run([sys.executable,str(WS/"auditar_aquisicao_oficial.py"),str(d)],env=baseenv,cwd=WS,
+                               stdout=f,stderr=subprocess.STDOUT,check=True,timeout=900)
+            audit=read(d/"auditoria_aquisicao.json")
+            man["auditoria_aquisicao"]=audit
+            if audit["status"]=="ok":
+                bag=d/"dados/ground_truth"
+                for item in audit["bag_files"]:item["sha256"]=sha(bag/item["name"])
+                man.update(status_etapa3="validado",estado_execucao="gravacao_concluida",registro_pre_bootstrap=True,
+                           eventos_monitor_sha256=sha(d/"eventos_monitor.json"))
+            else:man.update(classificacao=audit["category"],motivo_encerramento=audit["reason"])
+        except KeyboardInterrupt:
+            man.update(classificacao="interrompido",motivo_encerramento="Interrompido durante auditoria");pause="Interrompido pelo usuario"
+        except Exception as ex:
+            man.update(classificacao="inconclusivo",motivo_encerramento=f"Auditoria nao finalizada: {ex}")
+    if man.get("status_etapa3")!="validado":man.update(status_etapa3="nao_validado",estado_execucao="tentativa_nao_validada")
+    atomic(d/"manifest.json",man)
+    atomic(attempt/"recibo.json",{"classificacao":man["classificacao"],"motivo":man["motivo_encerramento"],"validado":man["status_etapa3"]=="validado"})
+    return man,pause
+
+def attempt_dirs(camp,trial):
+    return sorted((camp/"tentativas"/str(trial["id"])).glob("[0-9][0-9][0-9]"))
+
+def recover(camp,trial,fp):
+    dest=camp/"bags"/trial["pasta"]
+    if dest.exists():
+        if not verified_bag(dest,trial,fp):raise PauseCampaign(f"Bag aceita divergente/corrompida: {dest}")
+        return read(dest/"manifest.json")["classificacao"]
+    dirs=attempt_dirs(camp,trial)
+    if not dirs:return None
+    for attempt in dirs:
+        d=attempt/"ensaio"
+        if verified_bag(d,trial,fp):
+            dest.parent.mkdir(parents=True,exist_ok=True);d.rename(dest)
+            return read(dest/"manifest.json")["classificacao"]
+    last=dirs[-1]
+    token=read(last/"token.json",{}).get("token")
+    if token and token_pids(token):raise PauseCampaign(f"Tentativa anterior ainda ativa: {last}. Encerre antes de retomar.")
+    return read(last/"recibo.json",{}).get("classificacao","inconclusivo")
+
+def summary(camp,plan):
+    rows=[]
+    for t in plan:
+        dest=camp/"bags"/t["pasta"];attempts=attempt_dirs(camp,t)
+        if dest.exists():status=read(dest/"manifest.json")["classificacao"]
+        elif attempts:status=read(attempts[-1]/"recibo.json",{}).get("classificacao","inconclusivo")
+        else:status="pendente"
+        rows.append({**t,"status":status,"tentativas":len(attempts),"validado":dest.exists()})
+    from collections import Counter
+    counts=dict(Counter(r["status"] for r in rows))
+    atomic(camp/"resumo.json",{"total_planejado":len(plan),"total_validado":sum(r["validado"] for r in rows),"contagens":counts,"experimentos":rows})
+    with (camp/"resumo.csv.tmp").open("w",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    (camp/"resumo.csv.tmp").replace(camp/"resumo.csv")
+    return counts
+
+def name(value):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}",value):raise argparse.ArgumentTypeError("Nome de campanha invalido")
+    return value
+
+def pilot_check(args,fp):
+    if not args.tag or not args.piloto_aprovado:raise PauseCampaign("Oficial exige --tag e --piloto-aprovado.")
+    if cmd(["git","rev-parse","--verify",args.tag+"^{commit}"])!=cmd(["git","rev-parse","HEAD"]):
+        raise PauseCampaign("Tag nao corresponde ao commit atual.")
+    if cmd(["git","tag","--list",args.tag])!=args.tag:raise PauseCampaign("Informe uma tag Git real.")
+    pilot=ROOT/args.piloto_aprovado;meta=read(pilot/"campaign.json",{})
+    if meta.get("modo")!="piloto" or meta.get("fingerprint_sha256")!=fp:
+        raise PauseCampaign("Piloto deve ter o mesmo codigo, ambiente e configuracao.")
+    for trial in make_plan("piloto"):
+        d=pilot/"bags"/trial["pasta"]
+        if not verified_bag(d,trial,fp):raise PauseCampaign(f"Piloto sem bag valida: {trial['id']}")
+        obs=read(d/"manifest.json")["observacao"]
+        if obs.get("inicio_evento_tipo") not in ("EXPLORATION_STARTED","ROUTE_STARTED"):
+            raise PauseCampaign(f"Piloto nao demonstrou movimentacao: {trial['id']}")
+
+def run(args,plan):
+    ROOT.mkdir(exist_ok=True)
+    lock=(WS/".tcc_bateria.lock").open("a+")
+    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:raise PauseCampaign("Outra campanha ja esta em execucao.")
+    with lock:
+        provenance=fingerprint(args);fp=digest(provenance)
+        if args.modo=="oficial":pilot_check(args,fp)
+        camp=ROOT/args.campanha
+        meta={"modo":args.modo,"version":VERSION,"fingerprint_sha256":fp,"proveniencia":provenance,
+              "plano_sha256":digest(plan),"tag":args.tag,"piloto_aprovado":args.piloto_aprovado,
+              "max_tentativas":args.max_tentativas}
+        if camp.exists():
+            if read(camp/"campaign.json")!=meta or read(camp/"plano.json")!=plan:
+                raise PauseCampaign("Campanha existente com configuracao diferente; nao sera alterada.")
+        else:
+            camp.mkdir();atomic(camp/"plano.json",plan);atomic(camp/"campaign.json",meta)
+        env={**os.environ,"ROS_DOMAIN_ID":str(args.domain),"ROS_AUTOMATIC_DISCOVERY_RANGE":"LOCALHOST","PYTHONUNBUFFERED":"1"}
+        env.pop("ROS_LOCALHOST_ONLY",None)
+        env.pop("ROS_STATIC_PEERS",None)
+        # The run token scopes cleanup, and Gazebo partition scopes discovery.
+        graph_empty(env)
+        for trial in plan:
+            status=recover(camp,trial,fp)
+            if accepted_category(status) or (status and not retryable(status)):continue
+            while len(attempt_dirs(camp,trial))<args.max_tentativas+args.tentativas_extras:
+                if available_space()<args.min_livre_gb:raise PauseCampaign("Espaco livre insuficiente; preserve as bags antes de retomar.")
+                if digest(fingerprint(args))!=fp:raise PauseCampaign("Codigo/ambiente mudou durante a campanha.")
+                graph_empty(env)
+                idx=len(attempt_dirs(camp,trial))+1
+                attempt=camp/"tentativas"/str(trial["id"])/f"{idx:03d}"
+                print(f"[{trial['ordem']}/{len(plan)}] {trial['pasta']} {trial['incertezas']} tentativa {idx}",flush=True)
+                man,pause=acquire(args,trial,fp,provenance,attempt,idx,env)
+                # Do not promote if the provenance changes between start and finish.
+                if man.get("status_etapa3")=="validado":
+                    if digest(fingerprint(args))!=fp:
+                        man.update(status_etapa3="nao_validado",classificacao="inconclusivo",motivo_encerramento="Ambiente mudou durante o ensaio")
+                        atomic(attempt/"ensaio/manifest.json",man)
+                        atomic(attempt/"recibo.json",{"classificacao":"inconclusivo","motivo":man["motivo_encerramento"],"validado":False})
+                        raise PauseCampaign("Ambiente mudou durante o ensaio; investigue antes de retomar.")
+                    recover(camp,trial,fp)
+                print("  "+man["classificacao"]+": "+str(man["motivo_encerramento"]),flush=True)
+                print(summary(camp,plan),flush=True)
+                if pause:raise PauseCampaign(pause)
+                if not retryable(man["classificacao"]):break
+            # All exhausted attempts remain preserved; continue independent trials.
+        counts=summary(camp,plan);print("Resumo:",counts)
+        valid=read(camp/"resumo.json")["total_validado"]
+        return 0 if valid==len(plan) else 2
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--modo",choices=["piloto","oficial"],default="piloto")
+    p.add_argument("--campanha",type=name)
+    p.add_argument("--planejar",action="store_true",help="Imprime plano JSON sem iniciar ROS")
+    p.add_argument("--domain",type=int,default=41)
+    p.add_argument("--gui",action="store_true",help="Executa todos os ensaios com GUI, em vez de headless")
+    p.add_argument("--tag")
+    p.add_argument("--piloto-aprovado",type=name)
+    p.add_argument("--max-tentativas",type=int,default=2)
+    p.add_argument("--tentativas-extras",type=int,default=0,help="Aumenta o teto apenas para pendentes ou tentativas de infraestrutura/interrompidas; nao repete falhas do metodo")
+    p.add_argument("--timeout-real",type=int,default=3600)
+    p.add_argument("--min-livre-gb",type=float,default=8)
+    a=p.parse_args();plan=make_plan(a.modo)
+    if a.planejar:print(json.dumps(plan,ensure_ascii=False,indent=2));return 0
+    if not a.campanha:p.error("--campanha obrigatorio")
+    if not 0<=a.domain<=101 or a.max_tentativas<1 or a.tentativas_extras<0 or a.timeout_real<600 or a.min_livre_gb<1:p.error("Limites invalidos")
+    try:return run(a,plan)
+    except (PauseCampaign,KeyboardInterrupt,OSError,RuntimeError,subprocess.SubprocessError) as e:
+        print(f"Campanha pausada: {e}",file=sys.stderr);return 2
+if __name__=="__main__":raise SystemExit(main())

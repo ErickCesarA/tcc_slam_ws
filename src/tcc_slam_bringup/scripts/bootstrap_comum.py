@@ -69,6 +69,10 @@ class Bootstrap(Node):
             for i in self.get_subscriptions_info_by_topic("/landmark_observations")
         ):
             return False
+        if os.environ.get("TCC_REQUIRE_RECORDER")=="1":
+            if not any(i.node_name=="rosbag2_recorder" for i in
+                       self.get_subscriptions_info_by_topic("/cmd_vel")):
+                return False
         return bool(self.clock is not None and self.clock > 0 and self.fresh()
                     and self.pub.get_subscription_count() >= 1)
 
@@ -128,7 +132,12 @@ def main():
             node.command(0.)
             rclpy.spin_once(node, timeout_sec=.05)
         start = node.clock
-        report.update(start_sim_s=start, start_gt_xyz=node.pose())
+        report.update(start_sim_s=start, start_gt_xyz=node.pose(),status="running")
+        target=os.environ.get("TCC_BOOTSTRAP_REPORT")
+        if target:
+            path=Path(target);tmp=path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(report,indent=2)+"\n")
+            tmp.replace(path)
         while rclpy.ok() and node.clock-start < MOVE_S+SETTLE_S:
             if time.monotonic() >= deadline or not node.fresh():
                 raise RuntimeError("clock/sensores pararam durante bootstrap")
@@ -146,6 +155,7 @@ def main():
             raise RuntimeError(f"Deslocamento comum fora da faixa piloto: {distance:.3f} m")
         report["status"] = "ok"
     except (RuntimeError, KeyboardInterrupt) as exc:
+        report["status"]="failed"
         report["reason"] = str(exc)
     finally:
         if rclpy.ok():

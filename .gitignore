@@ -46,3 +46,8 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+
+# Official campaign outputs and local archives
+/campanhas_tcc/
+/.tcc_bateria.lock
+/*.zip

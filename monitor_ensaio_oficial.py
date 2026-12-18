@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""ROS child: observe infra, record independent event journal, control one trial.
+The supervisor owns the recorder and simulator, not this node.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+
+import rclpy
+from rclpy.qos import qos_profile_sensor_data
+from nav_msgs.msg import Odometry, OccupancyGrid
+from sensor_msgs.msg import LaserScan, Imu
+from lifecycle_msgs.srv import GetState
+from lifecycle_msgs.msg import State
+from action_msgs.srv import CancelGoal
+from rclpy.action import ActionClient
+from nav2_msgs.action import ComputePathToPose
+from executar_experimento import (MonitorExperimento, verificar_perfil_sensorial,
+                                  verificar_seed_slam)
+from protocolo_oficial import CORE, DIAGNOSTICS, NODES, atomic, read, startup_classification
+
+FRESH_S = 10.0  # wall time infrastructure watchdog, not a scientific timeout
+NAV_ACTIVE = ("controller_server", "planner_server", "bt_navigator",
+              "behavior_server", "velocity_smoother", "collision_monitor")
+STARTUP_MAX = 550.0
+CONTROLLER_START_MAX = 35.0
+
+
+class TrialFailure(RuntimeError):
+    def __init__(self, category, reason):
+        super().__init__(reason); self.category=category
+
+
+class Monitor(MonitorExperimento):
+    def __init__(self, trial, directory):
+        self.trial=trial; self.directory=directory
+        self.clock_wall=0.; self.last_wall={}; self.first_clock=None
+        self.event_start=None; self.event_start_kind=None
+        self.event_terminal=None; self.first_goal=None
+        self.last_event_ts=None; self.status_write=0.
+        self.map_info=None; self.map_known=False
+        self.last_gate={}
+        self.journal=(directory/"eventos_monitor.jsonl").open("a",encoding="utf-8",buffering=1)
+        super().__init__(trial["movimentacao"])
+        self.coletando_eventos=True
+        for topic,cls in (("/scan",LaserScan),("/raw/scan",LaserScan),
+                          ("/odom",Odometry),("/raw/odom",Odometry),
+                          ("/imu/data",Imu),("/raw/imu/data",Imu),
+                          ("/ground_truth/odom",Odometry)):
+            self.create_subscription(cls,topic,lambda msg,t=topic:self.touch(t,msg),qos_profile_sensor_data)
+        from rclpy.qos import QoSProfile, DurabilityPolicy
+        self.create_subscription(OccupancyGrid,"/map",self.on_map,
+                                 QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.plan_client=ActionClient(self,ComputePathToPose,"/compute_path_to_pose")
+        self.state_clients={name:self.create_client(GetState,f"/{name}/get_state") for name in NAV_ACTIVE}
+
+    def touch(self, topic, msg):
+        if msg.header.stamp.sec or msg.header.stamp.nanosec:
+            self.last_wall[topic]=time.monotonic()
+
+    def on_map(self, msg):
+        self.map_info={"frame":msg.header.frame_id,"resolution":float(msg.info.resolution),
+                       "width":int(msg.info.width),"height":int(msg.info.height)}
+        self.map_known=(msg.header.frame_id=="map" and msg.info.width>0 and msg.info.height>0
+                        and len(msg.data)==msg.info.width*msg.info.height and any(v>=0 for v in msg.data))
+
+    def clock_callback(self,msg):
+        old=self.tempo_simulado
+        super().clock_callback(msg)
+        if old is None or self.tempo_simulado>old:
+            self.clock_wall=time.monotonic()
+        if self.first_clock is None and self.tempo_simulado>0:
+            self.first_clock=self.tempo_simulado
+
+    def event_callback(self,msg):
+        # Existing event protocol ACK; do not use legacy first-goal window.
+        try:
+            e=json.loads(msg.data); name=e["event"]
+            if not isinstance(name,str): raise ValueError("event")
+        except (KeyError,TypeError,ValueError):
+            self.erro_eventos="Evento invalido"; return
+        if name=="EVENTS_READY_PROBE":
+            super().event_callback(msg); return
+        try:
+            t=float(e["timestamp"])
+            if not math.isfinite(t) or t<0: raise ValueError()
+        except (KeyError,TypeError,ValueError):
+            self.erro_eventos=f"Timestamp invalido: {name}"; return
+        if self.last_event_ts is not None and t < self.last_event_ts-1e-6:
+            self.erro_eventos="Eventos fora de ordem temporal"
+        self.last_event_ts=t
+        self.eventos_monitor.append(e)
+        self.journal.write(json.dumps(e,allow_nan=False,ensure_ascii=False)+"\n")
+        expected="EXPLORATION_STARTED" if self.movimentacao=="fronteiras" else "ROUTE_STARTED"
+        if name==expected:
+            if self.event_start is not None:
+                self.erro_eventos="Evento inicial duplicado"
+            else:
+                self.event_start=t; self.event_start_kind=name
+        if name=="GOAL_SENT" and self.first_goal is None:
+            if e.get("goal_id")!=1 or (self.movimentacao=="rota_fixa" and e.get("waypoint_index")!=1):
+                self.erro_eventos="Primeiro GOAL_SENT nao corresponde ao objetivo 1"
+            self.first_goal=t
+        if name in ("ROUTE_COMPLETED","ROUTE_FAILED"):
+            if self.event_terminal is not None:
+                self.erro_eventos="Evento terminal duplicado"
+            self.event_terminal=e
+
+    def fresh(self):
+        now=time.monotonic()
+        return (self.tempo_simulado is not None and now-self.clock_wall < FRESH_S
+                and all(now-self.last_wall.get(t,0)<FRESH_S for t in
+                        ("/scan","/raw/scan","/odom","/raw/odom","/imu/data","/raw/imu/data","/ground_truth/odom")))
+
+    def graph(self):
+        names=[name for name,_ in self.get_node_names_and_namespaces()]
+        recorder=names.count("rosbag2_recorder")==1
+        return names,recorder
+
+    def recorder_subscribed(self, topics):
+        return all(any(x.node_name=="rosbag2_recorder" for x in
+            self.get_subscriptions_info_by_topic(t)) for t in topics)
+
+    def heartbeat(self, phase):
+        now=time.monotonic()
+        if now-self.status_write>=1.0:
+            methods,recorder=self.graph()
+            atomic(self.directory/"monitor.json",{"phase":phase,"sim_s":self.tempo_simulado,
+                "wall_monotonic":now,"infra_fresh":self.fresh(),"recorder":recorder,
+                "nodes":methods,"start_sim_s":self.event_start,
+                "event_count":len(self.eventos_monitor)})
+            self.status_write=now
+
+    def step(self, phase):
+        rclpy.spin_once(self,timeout_sec=.05)
+        self.heartbeat(phase)
+        if self.erro_clock:
+            raise TrialFailure("infraestrutura","Retrocesso no /clock")
+        if self.erro_eventos:
+            raise TrialFailure("inconclusivo",self.erro_eventos)
+
+    def nav_ready(self):
+        if not (self.nav_disponivel() and self.plan_client.server_is_ready()):
+            return False
+        if not all(c.service_is_ready() for c in self.state_clients.values()):
+            return False
+        futures={name:c.call_async(GetState.Request()) for name,c in self.state_clients.items()}
+        deadline=time.monotonic()+3.
+        while time.monotonic()<deadline and not all(f.done() for f in futures.values()):
+            self.step("pre_nav")
+        return all(f.done() and f.result() is not None and
+                   f.result().current_state.id==State.PRIMARY_STATE_ACTIVE for f in futures.values())
+
+    def gate(self):
+        pre_nav=read(self.directory/"readiness_monitor_pre_nav.json")
+        pre_slam=read(self.directory/"navigation_gate_pre_slam.json")
+        boot=read(self.directory/"bootstrap.json")
+        for g in (read(self.directory/"readiness_monitor_pre_slam.json"),pre_slam,pre_nav):
+            if g and g.get("status")=="failed":
+                return startup_classification(g,boot),f"gate {g.get('mode')}: {g.get('missing')}"
+        if boot and boot.get("status")=="failed":
+            return "inconclusivo","Pre-condicao comum bootstrap: "+str(boot.get("reason"))
+        return None
+
+    def cancel_nav(self):
+        clients=[self.create_client(CancelGoal,f"{name}/_action/cancel_goal")
+                 for name in ("/navigate_to_pose","/compute_path_to_pose")]
+        futures=[c.call_async(CancelGoal.Request()) for c in clients if c.service_is_ready()]
+        deadline=time.monotonic()+1.
+        while futures and not all(f.done() for f in futures) and time.monotonic()<deadline:
+            rclpy.spin_once(self,timeout_sec=.05)
+        for c in clients:self.destroy_client(c)
+
+
+def stop_child(proc):
+    if proc is None or proc.poll() is not None: return
+    try:
+        proc.send_signal(signal.SIGINT);proc.wait(timeout=3)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+        try:proc.wait(timeout=2)
+        except subprocess.TimeoutExpired:proc.kill();proc.wait()
+    except ProcessLookupError:pass
+
+
+def execute(config):
+    directory=Path(config["directory"]); trial=config["trial"]
+    outcome={"classificacao":"inconclusivo","motivo":"monitor nao finalizado",
+             "inicio_simulado_s":None,"fim_previsto_simulado_s":None}
+    movement=None; node=None; motion_start=None; phase="recorder"
+    rclpy.init()
+    try:
+        node=Monitor(trial,directory)
+        deadline=time.monotonic()+30
+        while time.monotonic()<deadline:
+            node.step(phase)
+            if node.graph()[1]:
+                atomic(directory/"monitor_ready.json",{"recorder":True});break
+        else:raise TrialFailure("infraestrutura","Recorder nao descoberto antes do launch")
+        phase="startup"; deadline=time.monotonic()+STARTUP_MAX
+        last_probe=0.; first_infra_healthy=None
+        while time.monotonic()<deadline:
+            node.step(phase)
+            gate=node.gate()
+            if gate:
+                raise TrialFailure(*gate)
+            if not node.graph()[1]:
+                raise TrialFailure("infraestrutura","Recorder desapareceu na inicializacao")
+            if node.fresh():
+                first_infra_healthy=first_infra_healthy or time.monotonic()
+            elif first_infra_healthy and time.monotonic()-first_infra_healthy>FRESH_S:
+                # A launch may have just shut down after writing a gate report.
+                gate=node.gate()
+                raise TrialFailure(*(gate or ("infraestrutura","Clock/sensores indisponiveis apos prontidao")))
+            boot=read(directory/"bootstrap.json")
+            if not boot or boot.get("status")!="ok":continue
+            if time.monotonic()-last_probe<1.:continue
+            last_probe=time.monotonic()
+            if node.nav_ready():break
+        else:
+            gate=node.gate()
+            raise TrialFailure(*(gate or ("inconclusivo","Limite real de inicializacao; origem nao confirmada")))
+        if not node.fresh():
+            raise TrialFailure("infraestrutura","Sensores/clock ausentes antes do inicio da movimentacao")
+        if not node.map_known or not node.map_info or abs(node.map_info["resolution"]-.05)>1e-6:
+            raise TrialFailure("inconclusivo",f"Mapa/resolucao nativa invalida: {node.map_info}")
+        if node.graph()[0].count("lifecycle_manager_navigation")!=1:
+            raise TrialFailure("infraestrutura","Numero incorreto de lifecycle managers")
+        outcome["status_sensorial_inicial"]=verificar_perfil_sensorial(node,trial["incertezas"]=="sim",trial["seed"])
+        outcome["seed_slam_efetiva"]=verificar_seed_slam(node,trial["metodo"],trial["seed"])
+        outcome["mapa_inicial_info"]=node.map_info
+        outcome["consumidores_sensores"]={t:sorted({i.node_name for i in node.get_subscriptions_info_by_topic(t)})
+                                         for t in ("/scan","/odom","/imu/data")}
+        required=CORE+("/map","/exploration/events")+tuple(DIAGNOSTICS[trial["metodo"]][:3 if trial["metodo"]=="ekf" else 2])
+        deadline=time.monotonic()+30
+        while not node.recorder_subscribed(required):
+            node.step("pre_motion")
+            if not node.graph()[1] or time.monotonic()>=deadline:
+                raise TrialFailure("infraestrutura","Assinaturas essenciais do recorder nao confirmadas")
+        if not node.fresh():
+            raise TrialFailure("infraestrutura","Sensores/clock ausentes na liberacao")
+        phase="motion"; motion_start=node.tempo_simulado
+        exe="fixed_route" if trial["movimentacao"]=="rota_fixa" else "frontier_explorer"
+        cmd=["ros2","run","tcc_slam_exploration",exe,"--ros-args","-p","use_sim_time:=true",
+             "-p","require_event_ack:=true"]
+        if exe=="fixed_route":
+            cmd += ["-p",f"map_id:={trial['mapa']}","-p",f"goal_timeout_sim_s:={trial['goal_timeout_sim_s']}",
+                    "-p",f"route_timeout_sim_s:={trial['route_timeout_sim_s']}"]
+        movement=subprocess.Popen(cmd,stdout=None,stderr=None)
+        deadline_start=time.monotonic()+CONTROLLER_START_MAX
+        method_missing_since=None
+        nav_missing_since=None
+        while rclpy.ok():
+            node.step(phase)
+            names,recorder=node.graph()
+            if not recorder or not node.fresh():
+                raise TrialFailure("infraestrutura","Recorder, clock ou sensores deixaram de atualizar")
+            if not set(NODES[trial["metodo"]])<=set(names):
+                method_missing_since=method_missing_since or time.monotonic()
+                if time.monotonic()-method_missing_since>=3.:
+                    raise TrialFailure("falha_funcional","No do metodo SLAM desapareceu com infraestrutura sensorial ativa")
+            else: method_missing_since=None
+            if node.event_terminal and trial["movimentacao"]=="rota_fixa":
+                t=float(node.event_terminal["timestamp"]);kind=node.event_terminal["event"]
+                if node.event_start is None:
+                    raise TrialFailure("inconclusivo",f"{kind} sem ROUTE_STARTED; origem nao demonstrada")
+                outcome.update(classificacao="concluido" if kind=="ROUTE_COMPLETED" else "falha_operacional",
+                    motivo=node.event_terminal.get("reason",kind),fim_previsto_simulado_s=t)
+                break
+            if node.event_start is None and time.monotonic()>=deadline_start:
+                raise TrialFailure("inconclusivo","Controlador nao enviou evento inicial; causa indeterminada")
+            if movement.poll() is not None:
+                raise TrialFailure("inconclusivo","Controlador encerrou sem evento terminal verificavel")
+            if not node.nav_disponivel():
+                nav_missing_since=nav_missing_since or time.monotonic()
+                if time.monotonic()-nav_missing_since>10.:
+                    raise TrialFailure("inconclusivo","Action Nav2 indisponivel, causa nao demonstrada")
+            else:nav_missing_since=None
+            if node.event_start is None:continue
+            elapsed=node.tempo_simulado-node.event_start
+            if trial["movimentacao"]=="fronteiras" and elapsed>=trial["duracao"]:
+                end=node.event_start+trial["duracao"]
+                no_goal=node.first_goal is None or node.first_goal>end
+                outcome.update(classificacao="falha_operacional" if no_goal else "concluido",
+                    motivo="sem_objetivo" if no_goal else "janela_concluida",
+                    fim_previsto_simulado_s=end)
+                break
+            if trial["movimentacao"]=="rota_fixa" and elapsed>trial["route_timeout_sim_s"]+15.:
+                raise TrialFailure("inconclusivo","Limite simulado excedido sem evento terminal")
+    except TrialFailure as exc:
+        outcome.update(classificacao=exc.category,motivo=str(exc))
+    except (KeyboardInterrupt,rclpy.executors.ExternalShutdownException):
+        outcome.update(classificacao="interrompido",motivo="monitor interrompido")
+    except Exception as exc:
+        outcome.update(classificacao="inconclusivo",motivo=f"{type(exc).__name__}: {exc}")
+        import traceback;traceback.print_exc()
+    finally:
+        if node:
+            outcome["fase"]=phase
+            if outcome["classificacao"] in ("concluido","falha_funcional","falha_operacional"):
+                start=node.event_start
+                kind=node.event_start_kind
+                if start is None:
+                    boot=read(directory/"bootstrap.json") or {}
+                    start=motion_start if motion_start is not None else boot.get("start_sim_s")
+                    kind="CONTROLLER_LAUNCH" if motion_start is not None else "BOOTSTRAP"
+                end=outcome["fim_previsto_simulado_s"]
+                if end is None:end=node.tempo_simulado
+                outcome.update(inicio_simulado_s=start,inicio_evento_tipo=kind,
+                               fim_previsto_simulado_s=end,fim_observado_simulado_s=node.tempo_simulado,
+                               inicio_exploracao_s=node.event_start,primeiro_goal_s=node.first_goal,
+                               rota_concluida=(node.event_terminal or {}).get("event")=="ROUTE_COMPLETED" if trial["movimentacao"]=="rota_fixa" else None)
+                if start is None or end is None or end<=start:
+                    outcome.update(classificacao="inconclusivo",motivo="Intervalo observado invalido")
+            outcome["status_sensorial_final"]=node.status_incertezas
+            outcome["eventos_monitor_quantidade"]=len(node.eventos_monitor)
+            outcome["infra_fresh_final"]=node.fresh()
+            outcome["ultimo_clock_s"]=node.tempo_simulado
+            node.journal.flush();os.fsync(node.journal.fileno());node.journal.close()
+            atomic(directory/"eventos_monitor.json",{"versao":1,"eventos":node.eventos_monitor})
+            # Persist observation before cancellation/cleanup (no success inferred from process return).
+            atomic(directory/"observacao.json",outcome)
+            stop_child(movement)
+            if rclpy.ok() and motion_start is not None:
+                try:node.cancel_nav()
+                except Exception:pass
+            node.destroy_node()
+        else:atomic(directory/"observacao.json",outcome)
+        if rclpy.ok():rclpy.shutdown()
+    return 0
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--config",required=True,type=Path)
+    return execute(read(ap.parse_args().config))
+
+if __name__=="__main__":raise SystemExit(main())
