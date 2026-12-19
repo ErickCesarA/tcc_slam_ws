@@ -1,3 +1,4 @@
+#include <Eigen/Core>
 /*                    _
                      | |    Mobile Robot Programming Toolkit (MRPT)
  _ __ ___  _ __ _ __ | |_
