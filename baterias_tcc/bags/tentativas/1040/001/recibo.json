@@ -1,5 +1,0 @@
-{
-  "classificacao": "infraestrutura",
-  "motivo": "Falha fatal de inicializacao Nav2: [lifecycle_manager-25] [ERROR] [1797616583.931267384] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.",
-  "validado": false
-}

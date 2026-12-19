@@ -1,5 +1,0 @@
-waypoint_index,x,y,inicio_s,fim_s,min_distancia_gt_m,visitado_gt,alcancado_nav2,erro_na_chegada_nav2_m,chegada_confirmada_gt
-1,0.0,-1.0,36.5,72.642,0.8418683324316661,False,True,0.8418683324316661,False
-2,1.15,-1.0,72.642,79.574,0.8417550277077855,False,True,1.1103278764421116,False
-3,1.15,-3.65,79.574,100.436,2.9518883905807938,False,True,2.9674207290930847,False
-4,3.95,-3.65,100.436,135.231,1.9973766318875001,False,False,,

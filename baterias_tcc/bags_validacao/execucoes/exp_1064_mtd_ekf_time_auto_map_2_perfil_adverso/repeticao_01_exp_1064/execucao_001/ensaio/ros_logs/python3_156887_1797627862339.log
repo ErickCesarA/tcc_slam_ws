@@ -1,6 +1,0 @@
-[INFO] [1797627862.618686001] [navigation_gate_pre_slam]: Monitor iniciado: pre_slam
-[INFO] [1797627863.613578149] [navigation_gate_pre_slam]: Aguardando: clock, ground_truth, scan, odom, tf_odom_lidar
-[INFO] [1797627864.613473116] [navigation_gate_pre_slam]: Aguardando: clock
-[INFO] [1797627865.613408328] [navigation_gate_pre_slam]: Aguardando: clock
-[INFO] [1797627866.613415198] [navigation_gate_pre_slam]: Aguardando: clock
-[INFO] [1797627867.613533526] [navigation_gate_pre_slam]: Todas as condições foram atendidas.

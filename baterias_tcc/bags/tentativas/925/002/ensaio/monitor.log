@@ -1,7 +1,0 @@
-[INFO] [1797615229.570019884] [frontier_explorer]: Frontier Explorer V5 iniciado: ganho peso=0.75, alcance=3.00 m, raios=64.
-[INFO] [1797615231.100646993] [frontier_explorer]: Evento: EXPLORATION_PERFORMANCE | {'map_revision': 0, 'map_messages': 0, 'map_changes': 0, 'unchanged_maps': 0, 'frontier_scans': 0, 'frontier_cache_hits': 0, 'frontier_ms_mean': 0.0, 'frontier_ms_max': 0.0, 'candidate_calls': 0, 'candidate_ms_mean': 0.0, 'gain_calls': 0, 'gain_ms_mean': 0.0, 'safe_cell_checks': 0, 'cached': True, 'vectorized': True}
-[INFO] [1797615232.027454433] [frontier_explorer]: Evento: EXPLORATION_STARTED | {'version': '5.0', 'reevaluation_enabled': True, 'reevaluation_period_s': 8.0, 'switch_improvement_fraction': 0.3, 'information_gain_weight': 0.75, 'information_gain_radius_m': 3.0, 'optimize_frontier_detection': True, 'cache_frontiers': True}
-[INFO] [1797615232.027752993] [frontier_explorer]: Aguardando mapa de ocupacao /map...
-[INFO] [1797615242.027245312] [frontier_explorer]: Aguardando mapa de ocupacao /map...
-[INFO] [1797615245.027445350] [frontier_explorer]: Evento: EXPLORATION_PERFORMANCE | {'map_revision': 0, 'map_messages': 0, 'map_changes': 0, 'unchanged_maps': 0, 'frontier_scans': 0, 'frontier_cache_hits': 0, 'frontier_ms_mean': 0.0, 'frontier_ms_max': 0.0, 'candidate_calls': 0, 'candidate_ms_mean': 0.0, 'gain_calls': 0, 'gain_ms_mean': 0.0, 'safe_cell_checks': 0, 'cached': True, 'vectorized': True}
-[ros2run]: Received signal:  Interrupt

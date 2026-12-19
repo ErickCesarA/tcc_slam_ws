@@ -1,8 +1,0 @@
-[INFO] [1797615737.806246654] [collision_monitor]: 
-	collision_monitor lifecycle node launched. 
-	Waiting on external lifecycle transitions to activate
-	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[WARN] [1797615738.289747664] [collision_monitor.rclcpp]: failed to send response to /collision_monitor/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:164, at ./src/rcl/service.c:392
-[INFO] [1797615827.437517376] [rclcpp]: signal_handler(signum=2)
-[INFO] [1797615827.437603641] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
-[INFO] [1797615827.437697149] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.

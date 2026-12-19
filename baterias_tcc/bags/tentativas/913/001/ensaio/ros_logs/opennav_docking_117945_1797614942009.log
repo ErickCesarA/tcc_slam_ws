@@ -1,8 +1,0 @@
-[INFO] [1797614942.087967848] [docking_server]: 
-	docking_server lifecycle node launched. 
-	Waiting on external lifecycle transitions to activate
-	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[INFO] [1797614942.088252834] [docking_server]: Creating docking_server
-[INFO] [1797614996.250176608] [rclcpp]: signal_handler(signum=2)
-[INFO] [1797614996.250226974] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
-[INFO] [1797614996.251277104] [docking_server]: Destroying bond (docking_server) to lifecycle manager.

@@ -1,5 +1,0 @@
-{
-  "classificacao": "inconclusivo",
-  "motivo": "Nav2 nao ativo dentro do limite real; estados={'controller_server': 'inactive', 'smoother_server': 'unconfigured', 'planner_server': 'unconfigured', 'route_server': 'unconfigured', 'behavior_server': 'unconfigured', 'velocity_smoother': 'unconfigured', 'collision_monitor': 'unconfigured', 'bt_navigator': 'unconfigured', 'waypoint_follower': 'unconfigured'}, actions=False, cmd_vel={'/cmd_vel_nav': False, '/cmd_vel_smoothed': False, '/cmd_vel': False}",
-  "validado": false
-}

@@ -1,3 +1,0 @@
-[INFO] [1797627710.272493698] [ground_truth_odom]: Assinado em: /world/tcc_world_2/pose/info
-[INFO] [1797627710.272564163] [ground_truth_odom]: Modelo monitorado: tcc_robot
-[INFO] [1797627846.293507445] [rclcpp]: signal_handler(signum=2)

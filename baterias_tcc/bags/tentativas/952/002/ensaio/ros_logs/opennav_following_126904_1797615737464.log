@@ -1,8 +1,0 @@
-[INFO] [1797615738.148108250] [following_server]: 
-	following_server lifecycle node launched. 
-	Waiting on external lifecycle transitions to activate
-	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[INFO] [1797615738.148202722] [following_server]: Creating following_server
-[INFO] [1797615827.437550401] [rclcpp]: signal_handler(signum=2)
-[INFO] [1797615827.437614221] [following_server]: Running Nav2 LifecycleNode rcl preshutdown (following_server)
-[INFO] [1797615827.437692633] [following_server]: Destroying bond (following_server) to lifecycle manager.

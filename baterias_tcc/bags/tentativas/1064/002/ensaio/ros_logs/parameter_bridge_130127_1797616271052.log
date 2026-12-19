@@ -1,2 +1,0 @@
-[INFO] [1797616271.068857222] [tf_bridge]: Creating GZ->ROS Bridge: [/model/tcc_robot/tf (gz.msgs.Pose_V) -> /model/tcc_robot/tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
-[INFO] [1797616401.394878593] [rclcpp]: signal_handler(signum=2)

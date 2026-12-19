@@ -1,9 +1,0 @@
-[INFO] [1797616440.686254361] [waypoint_follower]: 
-	waypoint_follower lifecycle node launched. 
-	Waiting on external lifecycle transitions to activate
-	See https://design.ros2.org/articles/node_lifecycle.html for more information.
-[INFO] [1797616440.688119383] [waypoint_follower]: Creating
-[WARN] [1797616441.130929757] [waypoint_follower.rclcpp]: failed to send response to /waypoint_follower/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:164, at ./src/rcl/service.c:392
-[INFO] [1797616530.519605064] [rclcpp]: signal_handler(signum=2)
-[INFO] [1797616530.520224381] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
-[INFO] [1797616530.520304611] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
