@@ -6,9 +6,42 @@ NOMES={'graph':'GraphSLAM','rbpf':'RBPF-SLAM','ekf':'EKF-SLAM','fronteiras':'Fro
 def grupos(offset=0):
     return {(m,p,w):list(range(offset+1+36*p+12*q+3*(w-1),offset+4+36*p+12*q+3*(w-1))) for p in range(2) for q,m in enumerate(METODOS) for w in range(1,5)}
 EXPECTED={i:(m,MODOS[p],w,j+1) for offset in (0,100) for (m,p,w),ids in grupos(offset).items() for j,i in enumerate(ids)}
+REPETICOES_PADRAO = 3
+CONDICOES_POR_PERFIL = len(METODOS) * len(MODOS) * 4
+
+def validar_repeticoes(repeticoes):
+    if type(repeticoes) is not int or repeticoes < 1:
+        raise ValueError("Numero de repeticoes deve ser um inteiro positivo.")
+    return repeticoes
+
+def offset_adverso(repeticoes):
+    # Primeiro multiplo de 100 que comporta todos os IDs nominais.
+    n = CONDICOES_POR_PERFIL * validar_repeticoes(repeticoes)
+    return ((n + 99) // 100) * 100
+
+def matriz_oficial(repeticoes=REPETICOES_PADRAO):
+    """Matriz parametrica: ID, fatores, repeticao, perfil e par nominal.
+    EXPECTED e grupos() continuam reservados aos scripts historicos.
+    """
+    validar_repeticoes(repeticoes)
+    offset = offset_adverso(repeticoes)
+    for adverso in (False, True):
+        for p, modo in enumerate(MODOS):
+            for q, metodo in enumerate(METODOS):
+                for mapa in range(1, 5):
+                    inicio = 1 + (p * len(METODOS) * 4 + q * 4 + mapa - 1) * repeticoes
+                    for rep in range(1, repeticoes + 1):
+                        nominal = inicio + rep - 1
+                        yield (nominal + (offset if adverso else 0),
+                               metodo, modo, mapa, rep, adverso, nominal)
+
+def seed_condicao(modo, w, rep, base=1000):
+    # Independente de metodo/perfil, do ID e da quantidade total de repeticoes.
+    return int.from_bytes(hashlib.sha256(f'{base}|{w}|{modo}|{rep}'.encode()).digest()[:4],'big')
+
 def seed(i,base=1000):
     m,modo,w,rep=EXPECTED[i]
-    return int.from_bytes(hashlib.sha256(f'{base}|{w}|{modo}|{rep}'.encode()).digest()[:4],'big')
+    return seed_condicao(modo,w,rep,base)
 def plano(tipo):
     if tipo=='incertezas':
         return [('incertezas',f'{m}_{MODOS[p]}_m{w}',[('Nominal',ids),('Adverso',[i+100 for i in ids])]) for (m,p,w),ids in grupos().items()]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comparacoes estratificadas e pareadas; o mesmo programa serve a 12 ou 144 ensaios."""
+"""Comparacoes estratificadas e pareadas; o mesmo programa serve ao piloto e a baterias oficiais com N repeticoes."""
 from __future__ import annotations
 import argparse
 from html import escape
@@ -213,13 +213,13 @@ def main():
     charts=[]
     for m in CORE:
         file=m+".png";chart(stats,m,out/file);charts.append(f'<h3>{escape(METRICS[m])}</h3><img src="{file}" alt="{escape(METRICS[m])}">')
-    cols=["id","metodo","mapa","movimentacao","incertezas","classificacao","aquisicao_validada",
+    cols=["id","metodo","mapa","movimentacao","incertezas","repeticao","classificacao","aquisicao_validada",
           "analise_status","validacao_sensorial_status","validacao_sensorial_falhas","validacao_sensorial_avisos","pendencias_analise","motivo_encerramento","movimento_efetivo_gt",*CORE]
     display=df.reindex(columns=cols).sort_values("id")
     valid=int(df.aquisicao_validada.map(boolval).sum())
     aptos=int(df.apto_metricas_completas.map(boolval).sum())
     title=f"Bateria {a.bateria} — {meta['modo']}"
-    note=("Piloto: uma repeticao e mapas diferentes por movimentacao. Nao estima variabilidade entre repeticoes nem isola o efeito da movimentacao; nao use como resultado oficial." if meta["modo"]=="piloto" else "Oficial: medias por repeticoes comuns, DP amostral somente quando n≥2.")
+    note=("Piloto: uma repeticao e mapas diferentes por movimentacao. Nao estima variabilidade entre repeticoes nem isola o efeito da movimentacao; nao use como resultado oficial." if meta["modo"]=="piloto" else f"Oficial: {len(plan)//48} repeticoes planejadas por condicao; medias por repeticoes comuns, DP amostral somente quando n≥2.")
     html=f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>{escape(title)}</title>
 <style>body{{font:15px system-ui,sans-serif;margin:28px;color:#123}}table{{border-collapse:collapse;font-size:12px}}td,th{{border:1px solid #ddd;padding:7px;text-align:left}}th{{background:#edf3fa}}.scroll{{overflow:auto}}img{{max-width:100%;display:block}}h2{{margin-top:35px}}</style>
 <h1>{escape(title)}</h1><p>{valid}/{len(df)} aquisicoes verificadas; {aptos}/{len(df)} ensaios concluidos aptos em todos os criterios de analise.</p>
@@ -231,6 +231,7 @@ def main():
 <p>Recursos: RSS soma de processos pode incluir paginas compartilhadas; CPU observada subestima processos entre amostras. RTF e diagnostico da execucao, nao tempo computacional isolado do SLAM. As metricas de trajetoria usam alinhamento inicial SE(2), grade de 5 Hz, sem extrapolacao. As rotas fisicas sao verificadas por ground truth.</p>'''
     (out/"relatorio_comparativo.html").write_text(html,encoding="utf-8")
     atomic(out/"comparacao_manifest.json",{"resumo_sha256":sha(analysis/"resumo_analise.csv"),
+           "total":len(plan),"repeticoes":1 if meta["modo"]=="piloto" else len(plan)//48,
            "comparador_sha256":sha(Path(__file__)),"relatorio_sha256":sha(out/"relatorio_comparativo.html")})
     print(f"Relatorio: {out/'relatorio_comparativo.html'}")
     print(f"{valid}/{len(df)} aquisicoes validadas; {aptos}/{len(df)} aptos em todas as metricas")

@@ -4,7 +4,8 @@ import hashlib
 import json
 import random
 from pathlib import Path
-from matriz_tcc import EXPECTED, seed
+from matriz_tcc import (EXPECTED, seed, matriz_oficial, seed_condicao,
+                        validar_repeticoes, REPETICOES_PADRAO)
 from experimento_paths import nome_experimento
 
 LEGACY_VERSION = "bateria_oficial_v1"
@@ -61,21 +62,33 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"),
                                      ensure_ascii=False, allow_nan=False).encode()).hexdigest()
 
-def make_plan(mode, version=VERSION):
-    if version not in SUPPORTED_VERSIONS:raise ValueError("versao invalida")
+def repetitions_for_mode(mode, repeticoes=None):
     if mode not in ("piloto", "oficial"):
         raise ValueError("modo invalido")
+    n = validar_repeticoes(repeticoes if repeticoes is not None else
+                           (1 if mode == "piloto" else REPETICOES_PADRAO))
+    if mode == "piloto" and n != 1:
+        raise ValueError("O piloto tem uma repeticao fixa (12 ensaios); --repeticoes vale para o modo oficial.")
+    return n
+
+def make_plan(mode, version=VERSION, repeticoes=None):
+    if version not in SUPPORTED_VERSIONS:raise ValueError("versao invalida")
+    n = repetitions_for_mode(mode, repeticoes)
+    if version == LEGACY_VERSION and mode == "oficial" and n != REPETICOES_PADRAO:
+        raise ValueError("O protocolo legado possui tres repeticoes fixas.")
+    # O piloto mantem seus IDs e seeds historicos, independente de N oficial.
+    rows = matriz_oficial(REPETICOES_PADRAO if mode == "piloto" else n)
     blocks = {}
-    for i,(method,motion,mapid,rep) in EXPECTED.items():
+    for i,method,motion,mapid,rep,adverse,nominal in rows:
         if mode == "piloto" and (rep != 1 or mapid != (1 if motion == "fronteiras" else 2)):
             continue
         blocks.setdefault((mapid,motion,rep), []).append({
             "id":i if mode=="oficial" else 900+i,
             "id_canonico":i,
             "metodo":method,"movimentacao":motion,"mapa":mapid,"repeticao":rep,
-            "incertezas":"sim" if i>100 else "nao",
-            "seed":seed(i, SEED_BASE),
-            "id_nominal":(i-100 if i>100 else i)+(900 if mode=="piloto" else 0),
+            "incertezas":"sim" if adverse else "nao",
+            "seed":seed_condicao(motion, mapid, rep, SEED_BASE),
+            "id_nominal":nominal+(900 if mode=="piloto" else 0),
             "duracao":(FRONTIER_S if mode=="oficial" else PILOT_FRONTIER_S) if motion=="fronteiras" else None,
             "goal_timeout_sim_s":ROUTE_GOAL_S,"route_timeout_sim_s":ROUTE_MAX_S
         })
@@ -142,6 +155,6 @@ def execution_directory(camp,trial,number):
     label=f"execucao_{number:03d}" if "grupo" in trial else f"{number:03d}"
     return execution_root(camp,trial)/label
 
-def valid_plan(mode,version,plan):
+def valid_plan(mode,version,plan,repeticoes=None):
     # Nomes, IDs, relacao de pareamento e sementes devem ser os planejados.
-    return plan==make_plan(mode,version)
+    return plan==make_plan(mode,version,repeticoes)

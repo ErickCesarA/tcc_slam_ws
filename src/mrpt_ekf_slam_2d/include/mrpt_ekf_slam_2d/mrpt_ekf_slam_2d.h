@@ -13,6 +13,7 @@
 #pragma once
 
 #include <mrpt/slam/CRangeBearingKFSLAM2D.h>
+#include "mrpt_ekf_slam_2d/ekf_initial_prediction.hpp"
 #include <mrpt/system/filesystem.h>
 #include <mrpt/system/string_utils.h>
 #include <mrpt/config/CConfigFile.h>
@@ -80,7 +81,7 @@ public:
     mrpt::obs::CObservationOdometry::Ptr _odometry);
 
 protected:
-  CRangeBearingKFSLAM2D mapping;        ///< EKF slam 2d class
+  mrpt_ekf_slam_2d::EKFInitialPrediction mapping;  ///< MRPT EKF with initial prediction
 
   mrpt::system::TTimeStamp
     timeLastUpdate_;              ///< last update of the pose and map

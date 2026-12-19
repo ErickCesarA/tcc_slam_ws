@@ -1,0 +1,17 @@
+piloto,experimento,detector,scans,com_landmark,com_canto_compat,observacoes,compativeis,reproducao_anterior_divergencias
+piloto_definitivo,exp_1025_mtd_ekf_time_45_map_1_perfil_adverso,anterior,784,256,199,300,215,0
+piloto_definitivo,exp_1025_mtd_ekf_time_45_map_1_perfil_adverso,corrigido,784,735,728,1420,1271,0
+piloto_definitivo,exp_925_mtd_ekf_time_45_map_1_perfil_nominal,anterior,816,119,119,119,119,0
+piloto_definitivo,exp_925_mtd_ekf_time_45_map_1_perfil_nominal,corrigido,816,816,816,2298,2298,0
+piloto_definitivo,exp_1064_mtd_ekf_time_auto_map_2_perfil_adverso,anterior,1347,584,465,737,547,0
+piloto_definitivo,exp_1064_mtd_ekf_time_auto_map_2_perfil_adverso,corrigido,1347,1328,1326,3340,3147,0
+piloto_definitivo,exp_964_mtd_ekf_time_auto_map_2_perfil_nominal,anterior,1094,16,16,17,17,0
+piloto_definitivo,exp_964_mtd_ekf_time_auto_map_2_perfil_nominal,corrigido,1094,1094,1094,3653,3652,0
+piloto_predicao_ekf,exp_1025_mtd_ekf_time_45_map_1_perfil_adverso,anterior,818,284,214,345,235,0
+piloto_predicao_ekf,exp_1025_mtd_ekf_time_45_map_1_perfil_adverso,corrigido,818,759,751,1413,1284,0
+piloto_predicao_ekf,exp_925_mtd_ekf_time_45_map_1_perfil_nominal,anterior,819,120,120,121,121,0
+piloto_predicao_ekf,exp_925_mtd_ekf_time_45_map_1_perfil_nominal,corrigido,819,819,819,2522,2522,0
+piloto_predicao_ekf,exp_1064_mtd_ekf_time_auto_map_2_perfil_adverso,anterior,1595,643,504,798,588,0
+piloto_predicao_ekf,exp_1064_mtd_ekf_time_auto_map_2_perfil_adverso,corrigido,1595,1551,1542,3819,3517,0
+piloto_predicao_ekf,exp_964_mtd_ekf_time_auto_map_2_perfil_nominal,anterior,1943,83,83,83,83,0
+piloto_predicao_ekf,exp_964_mtd_ekf_time_auto_map_2_perfil_nominal,corrigido,1943,1943,1943,5651,5651,0

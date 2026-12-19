@@ -13,7 +13,7 @@ import traceback
 import numpy as np
 import pandas as pd
 from executar_bateria_oficial import name, verified_bag
-from protocolo_oficial import read, atomic, digest, sha, accepted_category, SUPPORTED_VERSIONS, valid_plan, execution_dirs
+from protocolo_oficial import read, atomic, digest, sha, accepted_category, SUPPORTED_VERSIONS, valid_plan, execution_dirs, repetitions_for_mode
 
 WS=Path(__file__).resolve().parent
 SRC=WS/"src/tcc_slam_analysis"
@@ -28,11 +28,15 @@ def load_bateria(path):
         raise ValueError("Versao/modo de aquisicao nao reconhecidos")
     if digest(plan)!=meta["plano_sha256"] or digest(meta["proveniencia"])!=meta["fingerprint_sha256"]:
         raise ValueError("Plano ou proveniencia divergente do hash registrado")
-    if len(plan)!=(12 if meta["modo"]=="piloto" else 144):
+    # Baterias antigas, sem o campo, mantem 3 repeticoes oficiais e 1 piloto.
+    if "repeticoes" in meta and type(meta["repeticoes"]) is not int:
+        raise ValueError("Numero de repeticoes invalido no manifesto da bateria")
+    n=repetitions_for_mode(meta["modo"],meta.get("repeticoes"))
+    if len(plan)!=(12 if meta["modo"]=="piloto" else 48*n):
         raise ValueError("Numero de ensaios diferente do protocolo")
     if len({t["id"] for t in plan})!=len(plan) or len({t["pasta"] for t in plan})!=len(plan):
         raise ValueError("Ensaios duplicados no plano")
-    if not valid_plan(meta["modo"],meta["version"],plan):
+    if not valid_plan(meta["modo"],meta["version"],plan,n):
         raise ValueError("Plano diverge da matriz/caminhos previstos")
     return meta,plan
 
@@ -169,7 +173,7 @@ def main():
            "git_head_aquisicao":meta["proveniencia"]["proveniencia"]["git_commit"],
            "sha256_codigo_analise":{str(p.relative_to(WS)):sha(p) for p in code},
            "grade_hz":5,"cobertura_min_pct":95,"lacuna_max_s":.5,
-           "alinhamento":"SE2 inicial; SLAM/odom pareadas","total":len(plan)})
+           "alinhamento":"SE2 inicial; SLAM/odom pareadas","total":len(plan),"repeticoes":repetitions_for_mode(meta["modo"],meta.get("repeticoes"))})
     rows=[]
     for i,t in enumerate(plan,1):
         row=analyse_trial(path,out,t,meta["fingerprint_sha256"],i,len(plan))

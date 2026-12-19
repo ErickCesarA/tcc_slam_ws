@@ -290,7 +290,7 @@ void EKFslamWrapper::landmarkCallback(
   timeLastUpdate_ = landmark->timestamp;
 
   tictac_.Tic();
-  mapping.processActionObservation(action, sf);
+  mapping.processLiveActionObservation(action, sf, *landmark);
   t_exec_ = tictac_.Tac();
   last_scan_stamp_ns_ = scan_stamp_ns;
   mapping.getCurrentState(robotPose_, LMs_, LM_IDs_, fullState_, fullCov_);

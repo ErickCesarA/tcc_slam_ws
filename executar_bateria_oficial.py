@@ -17,7 +17,7 @@ import time
 import uuid
 from protocolo_oficial import (VERSION, COMMON, DIAGNOSTICS, make_plan, atomic, read,
                                digest, sha, accepted_valid, accepted_category, retryable,
-                               execution_dirs, execution_directory)
+                               execution_dirs, execution_directory, repetitions_for_mode)
 
 WS=Path(__file__).resolve().parent
 ROOT=WS/"baterias_tcc"
@@ -390,9 +390,12 @@ def run(args,plan):
         camp=ROOT/args.bateria
         meta={"modo":args.modo,"version":VERSION,"fingerprint_sha256":fp,"proveniencia":provenance,
               "plano_sha256":digest(plan),"tag":args.tag,"piloto_aprovado":args.piloto_aprovado,
-              "max_execucoes":args.max_execucoes}
+              "max_execucoes":args.max_execucoes,"repeticoes":repetitions_for_mode(args.modo,args.repeticoes)}
         if camp.exists():
-            if read(camp/"bateria.json")!=meta or read(camp/"plano.json")!=plan:
+            previous=read(camp/"bateria.json")
+            if isinstance(previous,dict) and "repeticoes" not in previous:
+                previous={**previous,"repeticoes":repetitions_for_mode(previous.get("modo"))}
+            if previous!=meta or read(camp/"plano.json")!=plan:
                 raise PausaBateria("Bateria existente com configuracao diferente; nao sera alterada.")
         else:
             camp.mkdir();atomic(camp/"plano.json",plan);atomic(camp/"bateria.json",meta)
@@ -434,6 +437,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--modo",choices=["piloto","oficial"],default="piloto")
     p.add_argument("--bateria",type=name)
+    p.add_argument("--repeticoes",type=int,default=None,help="Repeticoes por condicao no modo oficial (padrao: 3). Piloto fixo: 1 (12 ensaios).")
     p.add_argument("--planejar",action="store_true",help="Imprime plano JSON sem iniciar ROS")
     p.add_argument("--domain",type=int,default=41)
     p.add_argument("--gui",action="store_true",help="Executa todos os ensaios com GUI, em vez de headless")
@@ -444,7 +448,12 @@ def main():
     p.add_argument("--execucoes-extras",type=int,default=0,help="Aumenta o teto apenas para pendentes ou execucoes de infraestrutura/interrompidas; nao repete falhas do metodo")
     p.add_argument("--timeout-real",type=int,default=3600)
     p.add_argument("--min-livre-gb",type=float,default=8)
-    a=p.parse_args();plan=make_plan(a.modo)
+    a=p.parse_args()
+    try:
+        a.repeticoes=repetitions_for_mode(a.modo,a.repeticoes)
+        plan=make_plan(a.modo,repeticoes=a.repeticoes)
+    except ValueError as e:
+        p.error(str(e))
     if a.planejar:print(json.dumps(plan,ensure_ascii=False,indent=2));return 0
     if not a.bateria:p.error("--bateria obrigatorio")
     if not 0<=a.domain<=101 or a.max_execucoes<1 or a.execucoes_extras<0 or a.max_execucoes+a.execucoes_extras>999 or a.timeout_real<600 or a.min_livre_gb<1:p.error("Limites invalidos")

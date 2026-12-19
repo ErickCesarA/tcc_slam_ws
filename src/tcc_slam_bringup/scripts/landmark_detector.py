@@ -159,43 +159,49 @@ class LandmarkDetector(Node):
         _, _, _, errors = self.fit_line(points)
 
         max_error = float(np.max(errors))
-        split_index = int(np.argmax(errors))
 
-        # Dividir apenas quando ambos os segmentos
-        # resultantes possuem pontos suficientes.
-        can_split = (
-            split_index >= minimum - 1
-            and len(points) - split_index >= minimum
-        )
+        if max_error <= threshold:
+            length = np.linalg.norm(points[-1] - points[0])
+            return [points] if length >= min_length else []
 
-        if max_error > threshold and can_split:
-
-            # Compartilhar o ponto de separacao
-            # preserva a continuidade geometrica.
-            left_points = points[:split_index + 1]
-
-            right_points = points[split_index:]
-
-            left_lines = self.split_lines(left_points)
-
-            right_lines = self.split_lines(right_points)
-
-            return left_lines + right_lines
-
-        # Se a reta ainda apresenta erro elevado
-        # e nao pode ser dividida, nao devemos
-        # considera-la automaticamente valida.
-        if max_error > threshold:
+        # Uma reta invalida precisa ser dividida se houver suporte para
+        # duas retas. O maior residuo da PCA pode estar numa extremidade
+        # (por exemplo, um canto em L com lados de comprimentos distintos).
+        # Nesse caso, o criterio antigo descartava todo o agrupamento.
+        if len(points) < 2 * minimum - 1:
             return []
 
-        length = np.linalg.norm(
-            points[-1] - points[0]
+        # Selecionar a divisao admissivel que minimiza a soma dos erros
+        # ortogonais quadraticos das duas retas PCA, compartilhando o
+        # ponto de divisao. Usamos momentos cumulativos para avaliar
+        # todas as divisoes em O(n), sem refazer uma PCA para cada uma.
+        x, y = (points - points[0]).T
+        moments = np.column_stack((x, y, x*x, y*y, x*y))
+        prefix = np.vstack((np.zeros(5), np.cumsum(moments, axis=0)))
+        candidates = np.arange(minimum - 1, len(points) - minimum + 1)
+
+        def squared_orthogonal_error(m, count):
+            xx = m[:, 2] - m[:, 0]**2 / count
+            yy = m[:, 3] - m[:, 1]**2 / count
+            xy = m[:, 4] - m[:, 0]*m[:, 1] / count
+            # O menor autovalor da matriz de dispersao 2x2 corresponde
+            # ao SSE ortogonal da reta PCA. Limitar arredondamento negativo.
+            return np.maximum(0.0, 0.5*(xx + yy - np.hypot(xx - yy, 2*xy)))
+
+        left = prefix[candidates + 1]
+        right = prefix[-1] - prefix[candidates]
+        scores = (
+            squared_orthogonal_error(left, candidates + 1)
+            + squared_orthogonal_error(right, len(points) - candidates)
+        )
+        split_index = int(candidates[np.argmin(scores)])
+        # A mesma tolerancia e comprimento minimo continuam valendo em
+        # cada filho; nenhum segmento invalido e aceito por conveniencia.
+        return (
+            self.split_lines(points[:split_index + 1])
+            + self.split_lines(points[split_index:])
         )
 
-        if length < min_length:
-            return []
-
-        return [points]
     # ======================================================
     # 6. AGRUPAMENTO DOS PONTOS DO LIDAR
     # ======================================================
@@ -265,6 +271,25 @@ class LandmarkDetector(Node):
 
         if current:
             clusters.append(np.asarray(current))
+
+        # Em uma varredura de 360 graus, os extremos do vetor angular
+        # sao vizinhos fisicos. Unir apenas agrupamentos realmente
+        # contiguos, sem atravessar raios invalidos ou saltos geometricos.
+        angular_step = abs(float(scan.angle_increment))
+        full_circle = (
+            angular_step > 0.0
+            and angular_step * len(ranges)
+            >= 2.0 * math.pi - 1.5 * angular_step
+        )
+        if (
+            full_circle and len(clusters) > 1
+            and valid[0] and valid[-1]
+            and np.linalg.norm(clusters[-1][-1] - clusters[0][0]) <= gap
+        ):
+            clusters = [
+                np.concatenate((clusters[-1], clusters[0]), axis=0),
+                *clusters[1:-1],
+            ]
 
         return clusters
 
@@ -363,11 +388,9 @@ class LandmarkDetector(Node):
         return intersection
 
 
-    def detect_corners(self, clusters):
+    def detect_corners(self, clusters, all_cluster_lines=None):
 
         corners = []
-
-        all_cluster_lines = []
 
         separation = float(
             self.get_parameter(
@@ -397,11 +420,8 @@ class LandmarkDetector(Node):
         # 1. Identificar linhas de cada agrupamento
         # ==================================================
 
-        for cluster in clusters:
-
-            lines = self.split_lines(cluster)
-
-            all_cluster_lines.append(lines)
+        if all_cluster_lines is None:
+            all_cluster_lines = [self.split_lines(cluster) for cluster in clusters]
 
         # ==================================================
         # 2. Cantos dentro do mesmo agrupamento
@@ -604,23 +624,17 @@ class LandmarkDetector(Node):
         # 2. Identificar segmentos de reta
         # ==========================================
 
-        total_lines = 0
-        clusters_with_multiple_lines = 0
-
-        for cluster in clusters:
-
-            lines = self.split_lines(cluster)
-
-            total_lines += len(lines)
-
-            if len(lines) >= 2:
-                clusters_with_multiple_lines += 1
+        all_cluster_lines = [self.split_lines(cluster) for cluster in clusters]
+        total_lines = sum(len(lines) for lines in all_cluster_lines)
+        clusters_with_multiple_lines = sum(
+            len(lines) >= 2 for lines in all_cluster_lines
+        )
 
         # ==========================================
         # 3. Detectar cantos
         # ==========================================
 
-        corners = self.detect_corners(clusters)
+        corners = self.detect_corners(clusters, all_cluster_lines)
 
         # ==========================================
         # 4. Publicar

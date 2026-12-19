@@ -1,7 +1,7 @@
 # Análise das baterias experimentais
 
 O mesmo processamento offline atende à bateria piloto de 12 ensaios e à
-oficial de 144. Os scripts abrem somente as gravações aceitas, sem iniciar
+oficial de 48 × N ensaios. O número de repetições é lido de `bateria.json` e conferido com o plano congelado; não é necessário repeti-lo no comando de análise. Os scripts abrem somente as gravações aceitas, sem iniciar
 Gazebo, Nav2, SLAM ou alterar os arquivos de aquisição.
 
 ## Executar
@@ -87,7 +87,7 @@ falhas, cobertura e a consistência das condições antes de aprová-lo.
 ## Proveniência e Git
 
 A versão de aquisição original está gravada nos manifests e não é
-reescrita. O manifesto de análise registra a versão e hash dos scripts de processamento. A versão v2 corrige a auditoria, altera a prontidão Nav2 e o início experimental. Portanto é obrigatório executar um novo piloto a partir de um commit limpo. O supervisor confirma a identidade do commit, ambiente, hashes do plano, das bags, da análise e do relatório comparativo antes de aceitar a tag oficial. Não modifique o código entre piloto e oficial. Nenhum dado precisa ser movido nem se deve editar manualmente o manifest.
+reescrita. O manifesto de análise registra a versão e hash dos scripts de processamento. Após alterações no código de aquisição ou análise, é obrigatório executar um novo piloto a partir de um commit limpo antes de iniciar a coleta oficial. O supervisor confirma a identidade do commit, ambiente, hashes do plano, das bags, da análise e do relatório comparativo antes de aceitar a tag oficial. Não modifique o código entre piloto e oficial. Nenhum dado precisa ser movido nem se deve editar manualmente o manifest.
 
 Os testes offline verificam as regras de comparação, janela, pareamento
 e cobertura. A decodificação de MCAP e os resultados reais exigem o
